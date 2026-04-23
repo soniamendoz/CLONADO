@@ -41,30 +41,136 @@
   color:#777;
 }
 
-/* ESTADISTICAS */
-.estadisticas{
+/* FILTROS */
+.filtros{
   display:flex;
-  gap:30px;
+  gap:10px;
+  margin-top:5px;
 }
 
-.stat{
-  text-align:center;
+.filtros select{
+  background:#463e35;
+  border:none;
+  color:#ccc;
+  padding:6px 10px;
+  border-radius:6px;
+  font-size:12px;
 }
 
-/* NUMEROS */
+/* GRID ESTADISTICAS */
+.grid-estadisticas{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:20px;
+}
+
+/* CARD */
+.card{
+  background:#212121;
+  border:1px solid #2e2e2e;
+  border-radius:12px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+
+
+/* TEXTO */
+.titulo-card{
+  font-size:12px;
+  color:#777;
+}
+
 .numero{
-  display:block;
-  font-size:22px;
+  font-size:20px;
   font-weight:600;
+  color:#e0e0e0;
 }
 
-.label{
+/*iconos*/
+.icono{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  display:flex;
+  align-items:center;     /* centra vertical */
+  justify-content:center; /* centra horizontal */
+}
+
+/*COLOR DE ICONOS */
+.azul{ background:#1a3a5c; color: #377cc7; }
+.rojo{ background:#3a1515; color: #d32f2f; }
+.verde{ background:#0f302a; color: #388e3c; }
+.violeta{ background:#30203a; color: #7b1fa2; }
+
+
+/* SECCION MESAS */
+
+/* CONTENEDOR GRANDE */
+.contenedor-mesas{
+  background:#1f1f1f;
+  border:1px solid #2e2e2e;
+  border-radius:14px;
+  padding:18px;
+  margin:20px;
+  
+}
+
+/* HEADER */
+.header-mesas{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:15px;
+  color:#ccc;
+
+}
+
+.header-mesas h3{
+  font-size:14px;
+  font-weight:500;
+}
+
+/* GRID */
+.grid-mesas{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+/* CARDS */
+.mesa-card{
+  background:#2a2a2a;
+  border-radius:10px;
+  padding:14px;
+}
+
+/* TEXTOS */
+.mesa-card h4{
+  font-size:13px;
+  color:#ddd;
+  margin-bottom:3px;
+}
+
+.sub{
   font-size:11px;
   color:#777;
-  letter-spacing:1px;
+  margin-bottom:10px;
+}
+
+/* FILAS */
+.fila{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-bottom:6px;
+  color:#aaa;
 }
 
 /* COLORES */
-.naranja{ color:#e07030; }
-.azul{ color:#4a9edd; }
-.violeta{ color:#a070e0; }
+.verde{ color:#3bdd8c; }
+.violeta{ color:#7f4bd3; }
+
