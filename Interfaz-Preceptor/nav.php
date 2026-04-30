@@ -19,7 +19,7 @@
     <div class="nav__grupo">
       <p class="nav__seccion-titulo">Principal</p>
 
-      <a href="inicio/inicio.html" class="nav__item nav__item--activo">
+      <a href="inicio/inicio.html" class="nav__item">
         <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
           <rect x="1" y="1" width="6" height="6" rx="1"/>
           <rect x="9" y="1" width="6" height="6" rx="1"/>
