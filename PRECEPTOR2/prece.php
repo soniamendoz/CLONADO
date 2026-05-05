@@ -18,7 +18,7 @@
     <!-- Grupo principal -->
     <div class="nav__grupo">
       <p class="nav__seccion-titulo">Principal</p>
-
+      
       <div class="nav__item" onclick="switchPage('inicio', this)">
         <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
           <rect x="1" y="1" width="6" height="6" rx="1"/>
@@ -87,7 +87,7 @@
   </nav>
 
   <!====== SECCION INICIO =======>
-  <div class="main-content" id="PAGINA-INICIO">
+<div class="main-content"  id="page-inicio">
 
   <!-- HEADER -->
   <div class="header">
@@ -102,42 +102,63 @@
     </div>
 
     <div class="filtros">
-      <button>Todos los cursos</button>
-      <button>Periodo actual</button>
+  <select class="select-curso">
+    <option value="">Todos los cursos</option>
+    <option>1° Año</option>
+    <option>2° Año</option>
+    <option>3° Año</option>
+    <option>4° Año</option>
+    <option>5° Año</option>
+    <option>6° Año</option>
+  </select>
+</div>
+  </div>
+
+  
+<!-- ESTADISTICAS -->
+<div class="grid-estadisticas">
+
+  <div class="card">
+    <div class="icono azul"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-icon lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos inscriptos</p>
+      <p class="numero">128</p>
     </div>
   </div>
 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="card azul">
-      <p>Alumnos inscriptos</p>
-      <h3>128</h3>
-    </div>
-
-    <div class="card rojo">
-      <p>Alumnos dados de baja</p>
-      <h3>12</h3>
-    </div>
-
-    <div class="card verde">
-      <p>Alumnos presentados</p>
-      <h3>95</h3>
-    </div>
-
-    <div class="card violeta">
-      <p>Alumnos aprobados</p>
-      <h3>78</h3>
+  <div class="card">
+    <div class="icono rojo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-minus-icon lucide-user-minus"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos dados de baja</p>
+      <p class="numero">12</p>
     </div>
   </div>
+
+  <div class="card">
+    <div class="icono verde"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check-icon lucide-user-check"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos presentados</p>
+      <p class="numero">95</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icono violeta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-star-icon lucide-circle-star"><circle cx="12" cy="12" r="10"/><path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos aprobados</p>
+      <p class="numero">78</p>
+    </div>
+  </div>
+</div>
 
   <!-- MESAS -->
   <div class="mesas">
-    <h3>Mesas de Examen</h3>
+    <h3>Proximas Mesas</h3>
 
     <div class="mesas-grid">
 
       <div class="mesa-card">
-        <h4 class="morado">Mesa 1: Matemáticas</h4>
+        <h4>Mesa 1: Matemáticas</h4>
         <p>Viernes 10:00 · Matemáticas 2°</p>
         <div class="datos">
           <span>Presentados <b>34</b></span>
@@ -146,7 +167,7 @@
       </div>
 
       <div class="mesa-card">
-        <h4 class="celeste">Mesa 2: Física</h4>
+        <h4 >Mesa 2: Física</h4>
         <p>Sábado 09:30 · Física 2°</p>
         <div class="datos">
           <span>Presentados <b>29</b></span>
@@ -155,7 +176,7 @@
       </div>
 
       <div class="mesa-card">
-        <h4 class="verde">Mesa 3: Química</h4>
+        <h4>Mesa 3: Química</h4>
         <p>Viernes 14:00 · Química 2°</p>
         <div class="datos">
           <span>Presentados <b>26</b></span>
@@ -166,7 +187,126 @@
     </div>
   </div>
 
+
+
 </div>
+
+
+
+<!====== SECCION MESAS DE EXAMEN =======>
+<div class="tabla-mesas"  id="page-mesas-examen">
+
+  <div class="tabla-header">
+    <h2>Mesas de Examen</h2>
+    <button class="btn-nueva">+ Nueva Mesa</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Mesa</th>
+        <th>Materia</th>
+        <th>Curso</th>
+        <th>Fecha</th>
+        <th>Hora</th>
+        <th>Presentados</th>
+        <th>Aprobados</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Mesa 1</td>
+        <td class="materia azul">Matemáticas</td>
+        <td>2° A</td>
+        <td>Vie 27/03</td>
+        <td>10:00</td>
+        <td class="num azul">34</td>
+        <td class="num verde">28</td>
+        <td><span class="estado finalizada">Finalizada</span></td>
+      </tr>
+
+      <tr>
+        <td>Mesa 2</td>
+        <td class="materia celeste">Física</td>
+        <td>2° B</td>
+        <td>Sáb 28/03</td>
+        <td>09:30</td>
+        <td class="num azul">29</td>
+        <td class="num verde">23</td>
+        <td><span class="estado finalizada">Finalizada</span></td>
+      </tr>
+
+      <tr>
+        <td>Mesa 3</td>
+        <td class="materia verde">Química</td>
+        <td>2° A</td>
+        <td>Vie 27/03</td>
+        <td>14:00</td>
+        <td class="num azul">26</td>
+        <td class="num verde">20</td>
+        <td><span class="estado finalizada">Finalizada</span></td>
+      </tr>
+
+      <tr>
+        <td>Mesa 4</td>
+        <td class="materia morado">Historia</td>
+        <td>3° C</td>
+        <td>Lun 30/03</td>
+        <td>11:00</td>
+        <td>—</td>
+        <td>—</td>
+        <td><span class="estado pendiente">Pendiente</span></td>
+      </tr>
+
+      <tr>
+        <td>Mesa 5</td>
+        <td class="materia azul">Literatura</td>
+        <td>1° B</td>
+        <td>Mar 31/03</td>
+        <td>08:30</td>
+        <td>—</td>
+        <td>—</td>
+        <td><span class="estado proxima">Próxima</span></td>
+      </tr>
+
+      <tr>
+        <td>Mesa 6</td>
+        <td class="materia verde">Geografía</td>
+        <td>3° A</td>
+        <td>Mié 01/04</td>
+        <td>10:00</td>
+        <td>—</td>
+        <td>—</td>
+        <td><span class="estado proxima">Próxima</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+function switchPage(page, el) {
+
+  // Quitar activo del menú
+  document.querySelectorAll('.nav__item')
+    .forEach(i => i.classList.remove('active'));
+
+  // Activar el clickeado
+  el.classList.add('active');
+
+  // Ocultar todas las páginas
+  document.querySelectorAll('.page')
+    .forEach(p => p.classList.remove('active'));
+
+  // Mostrar la página correcta
+  const pagina = document.getElementById('page-' + page);
+  if (pagina) {
+    pagina.classList.add('active');
+  }
+
+}
+</script>
 
 </body>
 </html>
