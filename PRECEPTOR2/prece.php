@@ -87,7 +87,7 @@
   </nav>
 
   <!====== SECCION INICIO =======>
-<div class="main-content"  id="page-inicio">
+<div class="main-content page active" id="page-inicio">
 
   <!-- HEADER -->
   <div class="header">
@@ -148,45 +148,77 @@
       <p class="titulo-card">Alumnos aprobados</p>
       <p class="numero">78</p>
     </div>
+   </div>
   </div>
-</div>
 
-  <!-- MESAS -->
-  <div class="mesas">
-    <h3>Proximas Mesas</h3>
+  <!-- SECCION MESAS -->
+<div class="seccion-materias">
 
-    <div class="mesas-grid">
+  <!-- HEADER -->
+  <div class="materias-header">
+    <h3>Mis Materias</h3>
+    <a href="#">Ver todo</a>
+  </div>
 
-      <div class="mesa-card">
-        <h4>Mesa 1: Matemáticas</h4>
-        <p>Viernes 10:00 · Matemáticas 2°</p>
-        <div class="datos">
-          <span>Presentados <b>34</b></span>
-          <span>Aprobados <b>28</b></span>
+  <!-- GRID -->
+  <div class="mesas-grid">
+
+    <!-- MATEMATICA -->
+    <div class="mesa-card">
+
+      <div class="mesa-info">
+        <div class="linea-color linea-naranja"></div>
+
+        <div>
+          <h4>Matemática</h4>
+          <p>4° Año · 8 alumnos inscriptos</p>
         </div>
       </div>
 
-      <div class="mesa-card">
-        <h4 >Mesa 2: Física</h4>
-        <p>Sábado 09:30 · Física 2°</p>
-        <div class="datos">
-          <span>Presentados <b>29</b></span>
-          <span>Aprobados <b>23</b></span>
-        </div>
-      </div>
-
-      <div class="mesa-card">
-        <h4>Mesa 3: Química</h4>
-        <p>Viernes 14:00 · Química 2°</p>
-        <div class="datos">
-          <span>Presentados <b>26</b></span>
-          <span>Aprobados <b>20</b></span>
-        </div>
+      <div class="badge-alumnos badge-naranja">
+        8 alumnos
       </div>
 
     </div>
-  </div>
 
+    <!-- FISICA -->
+    <div class="mesa-card">
+
+      <div class="mesa-info">
+        <div class="linea-color linea-azul"></div>
+
+        <div>
+          <h4>Física</h4>
+          <p>4° Año · 6 alumnos inscriptos</p>
+        </div>
+      </div>
+
+      <div class="badge-alumnos badge-azul">
+        6 alumnos
+      </div>
+
+    </div>
+
+    <!-- ALGEBRA -->
+    <div class="mesa-card">
+
+      <div class="mesa-info">
+        <div class="linea-color linea-verde"></div>
+
+        <div>
+          <h4>Álgebra</h4>
+          <p>5° Año · 4 alumnos inscriptos</p>
+        </div>
+      </div>
+
+      <div class="badge-alumnos badge-verde">
+        4 alumnos
+      </div>
+
+    </div>
+
+  </div>
+</div>
 
 
 </div>
@@ -194,13 +226,14 @@
 
 
 <!====== SECCION MESAS DE EXAMEN =======>
-<div class="tabla-mesas"  id="page-mesas-examen">
+<div class="main-content page" id="page-mesas-examen">
 
-  <div class="tabla-header">
-    <h2>Mesas de Examen</h2>
-    <button class="btn-nueva">+ Nueva Mesa</button>
+ <div class="header">
+    <h1>Mesas de Examen</h1>
   </div>
 
+
+  <button class="btn-nueva">+ Nueva Mesa</button>
   <table>
     <thead>
       <tr>
@@ -288,23 +321,25 @@
 <script>
 function switchPage(page, el) {
 
-  // Quitar activo del menú
-  document.querySelectorAll('.nav__item')
-    .forEach(i => i.classList.remove('active'));
+  // Quitar active del menú
+  document.querySelectorAll('.nav__item').forEach(item => {
+    item.classList.remove('active');
+  });
 
-  // Activar el clickeado
+  // Activar item seleccionado
   el.classList.add('active');
 
-  // Ocultar todas las páginas
-  document.querySelectorAll('.page')
-    .forEach(p => p.classList.remove('active'));
+  // Ocultar páginas
+  document.querySelectorAll('.page').forEach(seccion => {
+    seccion.classList.remove('active');
+  });
 
-  // Mostrar la página correcta
+  // Mostrar página seleccionada
   const pagina = document.getElementById('page-' + page);
+
   if (pagina) {
     pagina.classList.add('active');
   }
-
 }
 </script>
 
