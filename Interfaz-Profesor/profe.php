@@ -318,14 +318,8 @@
 <!-- ========== FIN SECCIÓN INICIO ========== -->
 
 
-<!-- ========== SECCIÓN ALUMNOS (placeholder) ========== -->
-<div class="main-content page" id="page-alumnos">
-  <div class="page-header">
-    <h1 class="page-titulo">Alumnos — <span id="alumnos-materia-nombre">Matemática</span></h1>
-    <div class="page-header__linea"></div>
-  </div>
-  <p style="color:#7a5a45; padding:10px 0;">Acá irá el listado de alumnos.</p>
-</div>
+
+
 
 
 <!-- ========== SECCIÓN EXÁMENES (placeholder) ========== -->
@@ -335,15 +329,6 @@
     <div class="page-header__linea"></div>
   </div>
   <p style="color:#7a5a45; padding:10px 0;">Acá irá el listado de exámenes.</p>
-</div>
-
-<!-- ========== SECCIÓN TEMAS A EVALUAR (placeholder) ========== -->
-<div class="main-content page" id="page-temas">
-  <div class="page-header">
-    <h1 class="page-titulo">Temas a Evaluar</h1>
-    <div class="page-header__linea"></div>
-  </div>
-  <p style="color:#7a5a45; padding:10px 0;">Acá irán los temas a evaluar.</p>
 </div>
 
 <!-- ========== SECCIÓN REGISTRAR NOTAS (placeholder) ========== -->
@@ -365,42 +350,9 @@
 </div>
 
 
-<!-- ========== JS ========== -->
-<script>
-  function mostrarPagina(pageId) {
-    document.querySelectorAll('.page').forEach(function(p) {
-      p.classList.remove('active');
-    });
-    var pagina = document.getElementById('page-' + pageId);
-    if (pagina) pagina.classList.add('active');
-  }
 
-  function activarNav(pageId) {
-    document.querySelectorAll('.nav__item').forEach(function(i) {
-      i.classList.remove('nav__item--activo');
-      if (i.dataset.page === pageId) i.classList.add('nav__item--activo');
-    });
-  }
 
-  function navegarA(pageId) {
-    activarNav(pageId);
-    mostrarPagina(pageId);
-  }
 
-  function irASeccion(pageId, nombreMateria) {
-    var el = document.getElementById('alumnos-materia-nombre');
-    if (el) el.textContent = nombreMateria;
-    navegarA(pageId);
-  }
-
-  document.querySelectorAll('.nav__item[data-page]').forEach(function(item) {
-    item.addEventListener('click', function() {
-      navegarA(this.dataset.page);
-    });
-  });
-
-  navegarA('inicio');
-</script>
 
 <!-- ========== SECCIÓN MIS MATERIAS ========== -->
 <div class="main-content page" id="page-mis-materias">
@@ -558,9 +510,591 @@
         </button>
       </div>
     </div>
-
   </div>
 </div>
+
+
+
+<!-- ========== SECCIÓN ALUMNOS ========== -->
+<div class="main-content page" id="page-alumnos">
+  <div class="page-header">
+    <h1 class="page-titulo">Alumnos Inscriptos</h1>
+    <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
+  </div>
+
+  <!-- FILTROS + BUSCADOR -->
+  <div class="alumnos-toolbar">
+    <div class="alumnos-filtros">
+      <button class="filtro-btn filtro-btn--activo" data-materia="todas">Todas las materias</button>
+      <button class="filtro-btn" data-materia="Matemática">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+          <path d="M5 5h6M5 8h6M5 11h4"/>
+        </svg>
+        Matemática
+      </button>
+      <button class="filtro-btn" data-materia="Física">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="8" r="3"/>
+          <path d="M8 1v2M8 13v2M1 8h2M13 8h2"/>
+        </svg>
+        Física
+      </button>
+      <button class="filtro-btn" data-materia="Álgebra">
+        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+          <path d="M5 5h6M5 8h4M5 11h3"/>
+        </svg>
+        Álgebra
+      </button>
+    </div>
+    <div class="alumnos-buscador">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="buscador-icono">
+        <circle cx="6.5" cy="6.5" r="4.5"/>
+        <path d="M10 10l3 3"/>
+      </svg>
+      <input type="text" class="buscador-input" id="buscador-alumno" placeholder="Buscar alumno...">
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="alumnos-tabla-wrap">
+    <table class="alumnos-tabla">
+      <thead>
+        <tr>
+          <th>Alumno</th>
+          <th>DNI</th>
+          <th>Año</th>
+          <th>Materia</th>
+          <th>Turno</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-alumnos-body">
+        <!-- Generado por JS -->
+      </tbody>
+    </table>
+    <!-- PAGINACION -->
+    <div class="alumnos-paginacion">
+      <span class="paginacion-info" id="paginacion-info">Mostrando 1 a 10 de 12 alumnos inscriptos</span>
+      <div class="paginacion-botones" id="paginacion-botones"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE -->
+  <div class="modal-overlay" id="modal-overlay" onclick="cerrarModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-titulo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="8" cy="5" r="3"/>
+            <path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/>
+          </svg>
+          Detalle del Alumno
+        </span>
+        <button class="modal-cerrar" onclick="cerrarModal()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 2l12 12M14 2L2 14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-avatar-wrap">
+        <div class="modal-avatar" id="modal-avatar"></div>
+        <div class="modal-nombre" id="modal-nombre"></div>
+        <div class="modal-dni" id="modal-dni"></div>
+      </div>
+      <div class="modal-datos">
+        <div class="modal-dato-row">
+          <span class="modal-dato-label">Materia</span>
+          <span class="modal-dato-valor" id="modal-materia"></span>
+        </div>
+        <div class="modal-dato-row">
+          <span class="modal-dato-label">Año</span>
+          <span class="modal-dato-valor" id="modal-anio"></span>
+        </div>
+        <div class="modal-dato-row">
+          <span class="modal-dato-label">Turno</span>
+          <span class="modal-dato-valor" id="modal-turno"></span>
+        </div>
+        <div class="modal-dato-row">
+          <span class="modal-dato-label">Nota del examen</span>
+          <span class="modal-dato-valor modal-nota" id="modal-nota"></span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn-cerrar" onclick="cerrarModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- ========== SECCIÓN TEMAS A EVALUAR ========== -->
+<div class="main-content page" id="page-temas">
+  <div class="page-header">
+    <h1 class="page-titulo">Temas a Evaluar</h1>
+    <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
+    <button class="btn-nuevo-tema" onclick="abrirModalTema()">+ Nuevo Tema</button>
+  </div>
+
+  <!-- GRILLA DE MATERIAS CON TEMAS -->
+  <div class="temas-grilla" id="temas-grilla">
+
+    <!-- Card Matemática -->
+    <div class="tema-card">
+      <div class="tema-card__cabecera">
+        <div class="tema-card__titulo-wrap">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#f08a3c; flex-shrink:0;">
+            <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+            <path d="M5 5h6M5 8h6M5 11h4"/>
+          </svg>
+          <span class="tema-card__materia">Matemática</span>
+          <span class="tema-card__anio tema-card__anio--naranja">4° Año</span>
+        </div>
+      </div>
+      <ul class="tema-lista" id="lista-Matemática">
+        <li class="tema-item" data-materia="Matemática">
+          <span class="tema-num">1</span>
+          <span class="tema-texto">Ecuaciones de segundo grado</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+        <li class="tema-item" data-materia="Matemática">
+          <span class="tema-num">2</span>
+          <span class="tema-texto">Sistemas de ecuaciones lineales</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+        <li class="tema-item" data-materia="Matemática">
+          <span class="tema-num">3</span>
+          <span class="tema-texto">Funciones cuadráticas y su representación</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+        <li class="tema-item" data-materia="Matemática">
+          <span class="tema-num">4</span>
+          <span class="tema-texto">Trigonometría básica (seno, coseno, tangente)</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+        <li class="tema-item" data-materia="Matemática">
+          <span class="tema-num">5</span>
+          <span class="tema-texto">Números complejos</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <div class="tema-card__footer">
+        <span class="tema-count" id="count-Matemática">5 temas cargados</span>
+        <span class="tema-examen tema-examen--naranja">Examen: 04 ABR</span>
+      </div>
+    </div>
+
+    <!-- Card Física -->
+    <div class="tema-card">
+      <div class="tema-card__cabecera">
+        <div class="tema-card__titulo-wrap">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#4a8cf0; flex-shrink:0;">
+            <circle cx="8" cy="8" r="3"/>
+            <path d="M8 1v2M8 13v2M1 8h2M13 8h2"/>
+          </svg>
+          <span class="tema-card__materia">Física</span>
+          <span class="tema-card__anio tema-card__anio--azul">4° Año</span>
+        </div>
+      </div>
+      <ul class="tema-lista" id="lista-Física">
+        <li class="tema-item" data-materia="Física">
+          <span class="tema-num">1</span>
+          <span class="tema-texto">Cinemática: movimiento rectilíneo uniforme</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+        <li class="tema-item" data-materia="Física">
+          <span class="tema-num">2</span>
+          <span class="tema-texto">Leyes de Newton</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+        <li class="tema-item" data-materia="Física">
+          <span class="tema-num">3</span>
+          <span class="tema-texto">Energía cinética y potencial</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <div class="tema-card__footer">
+        <span class="tema-count" id="count-Física">3 temas cargados</span>
+        <span class="tema-examen tema-examen--azul">Examen: 18 ABR</span>
+      </div>
+    </div>
+
+    <!-- Card Álgebra -->
+    <div class="tema-card">
+      <div class="tema-card__cabecera">
+        <div class="tema-card__titulo-wrap">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="color:#4acf7a; flex-shrink:0;">
+            <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+            <path d="M5 5h6M5 8h4M5 11h3"/>
+          </svg>
+          <span class="tema-card__materia">Álgebra</span>
+          <span class="tema-card__anio tema-card__anio--verde">5° Año</span>
+        </div>
+      </div>
+      <ul class="tema-lista" id="lista-Álgebra">
+        <li class="tema-item" data-materia="Álgebra">
+          <span class="tema-num">1</span>
+          <span class="tema-texto">Logaritmos</span>
+          <button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M2 2l12 12M14 2L2 14"/>
+            </svg>
+          </button>
+        </li>
+      </ul>
+      <div class="tema-card__footer">
+        <span class="tema-count" id="count-Álgebra">1 tema cargado</span>
+        <span class="tema-examen tema-examen--verde">Examen: 02 MAY</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TOAST: Tema eliminado -->
+  <div class="toast-eliminado" id="toast-eliminado">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5M3 4l1 9a1 1 0 001 1h6a1 1 0 001-1l1-9"/>
+    </svg>
+    Tema eliminado
+  </div>
+
+  <!-- MODAL AGREGAR TEMA -->
+  <div class="modal-overlay" id="modal-tema-overlay" onclick="cerrarModalTema()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-titulo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+            <path d="M5 5h6M5 8h4M5 11h3"/>
+          </svg>
+          Agregar Tema
+        </span>
+        <button class="modal-cerrar" onclick="cerrarModalTema()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 2l12 12M14 2L2 14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-datos" style="margin-bottom:1.2rem;">
+        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:1rem;">
+          <label style="font-size:12px; color:#7a5a45; font-weight:600;">Materia</label>
+          <select id="tema-materia-select" class="tema-select">
+            <option value="Matemática">Matemática</option>
+            <option value="Física">Física</option>
+            <option value="Álgebra">Álgebra</option>
+          </select>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <label style="font-size:12px; color:#7a5a45; font-weight:600;">Tema a Evaluar</label>
+          <input type="text" id="tema-input" class="tema-input-field" placeholder="Ej: Ecuaciones de segundo grado...">
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="modal-btn-cerrar" onclick="cerrarModalTema()">Cancelar</button>
+        <button class="btn-agregar-tema" onclick="agregarTema()">Agregar Tema</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+
+<script>
+  /* ===== DATOS DE ALUMNOS ===== */
+  var alumnos = [
+    { nombre:'Lucía Rodríguez',    iniciales:'LR', color:'#f08a3c', dni:'45.678.901', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripta', nota:9  },
+    { nombre:'Martín Pérez',       iniciales:'MP', color:'#4a8cf0', dni:'46.123.456', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripto', nota:6  },
+    { nombre:'Carlos Flores',      iniciales:'CF', color:'#4acf7a', dni:'44.987.654', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripto', nota:7  },
+    { nombre:'Valentina González', iniciales:'VG', color:'#9b59b6', dni:'47.234.567', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripta', nota:8  },
+    { nombre:'Ana Suárez',         iniciales:'AS', color:'#4acf7a', dni:'45.111.222', anio:'4° Año', materia:'Física',     turno:'Mañana', estado:'Inscripta', nota:3  },
+    { nombre:'Roberto Díaz',       iniciales:'RD', color:'#f08a3c', dni:'46.555.333', anio:'4° Año', materia:'Física',     turno:'Tarde',  estado:'Inscripto', nota:5  },
+    { nombre:'Juan López',         iniciales:'JL', color:'#9b59b6', dni:'47.888.999', anio:'5° Año', materia:'Álgebra',   turno:'Tarde',  estado:'Inscripto', nota:'—' },
+    { nombre:'Sofía Martínez',     iniciales:'SM', color:'#e74c3c', dni:'48.012.345', anio:'5° Año', materia:'Álgebra',   turno:'Mañana', estado:'Inscripta', nota:'—' },
+    { nombre:'Diego Romero',       iniciales:'DR', color:'#4a8cf0', dni:'45.321.654', anio:'4° Año', materia:'Matemática', turno:'Tarde', estado:'Inscripto', nota:4  },
+    { nombre:'Camila Torres',      iniciales:'CT', color:'#f08a3c', dni:'46.789.012', anio:'4° Año', materia:'Física',    turno:'Tarde',  estado:'Inscripta', nota:9  },
+    { nombre:'Nicolás Herrera',    iniciales:'NH', color:'#4acf7a', dni:'47.456.789', anio:'5° Año', materia:'Álgebra',   turno:'Mañana', estado:'Inscripto', nota:6  },
+    { nombre:'Florencia Vega',     iniciales:'FV', color:'#9b59b6', dni:'48.123.456', anio:'5° Año', materia:'Álgebra',   turno:'Tarde',  estado:'Inscripta', nota:7  },
+  ];
+
+  var paginaActual = 1;
+  var porPagina = 10;
+  var filtroActual = 'todas';
+  var busquedaActual = '';
+
+  function alumnosFiltrados() {
+    return alumnos.filter(function(a) {
+      var matchMateria = filtroActual === 'todas' || a.materia === filtroActual;
+      var matchBusqueda = a.nombre.toLowerCase().includes(busquedaActual.toLowerCase());
+      return matchMateria && matchBusqueda;
+    });
+  }
+
+  function colorMateria(m) {
+    if (m === 'Matemática') return 'chip--naranja';
+    if (m === 'Física')     return 'chip--azul';
+    return 'chip--verde';
+  }
+
+  function renderTabla() {
+    var lista = alumnosFiltrados();
+    var total = lista.length;
+    var totalPaginas = Math.ceil(total / porPagina);
+    if (paginaActual > totalPaginas) paginaActual = 1;
+    var desde = (paginaActual - 1) * porPagina;
+    var hasta = Math.min(desde + porPagina, total);
+    var pagina = lista.slice(desde, hasta);
+
+    var tbody = document.getElementById('tabla-alumnos-body');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    pagina.forEach(function(a, idx) {
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><div class="tabla-alumno-celda">' +
+          '<div class="nota-row__avatar" style="background:' + a.color + ';width:32px;height:32px;font-size:11px;">' + a.iniciales + '</div>' +
+          '<span>' + a.nombre + '</span>' +
+        '</div></td>' +
+        '<td>' + a.dni + '</td>' +
+        '<td>' + a.anio + '</td>' +
+        '<td><span class="chip ' + colorMateria(a.materia) + '">' + a.materia + '</span></td>' +
+        '<td>' + a.turno + '</td>' +
+        '<td><span class="estado-badge">' +
+          '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4 4 8-8"/></svg>' +
+          ' ' + a.estado +
+        '</span></td>' +
+        '<td><button class="btn-ver" onclick="abrirModal(' + (desde + idx) + ', \'' + filtroActual + '\', \'' + busquedaActual + '\')">Ver</button></td>';
+      tbody.appendChild(tr);
+    });
+
+    /* Info paginación */
+    var info = document.getElementById('paginacion-info');
+    if (info) info.textContent = total === 0
+      ? 'Sin resultados'
+      : 'Mostrando ' + (desde + 1) + ' a ' + hasta + ' de ' + total + ' alumnos inscriptos';
+
+    /* Botones paginación */
+    var cont = document.getElementById('paginacion-botones');
+    if (!cont) return;
+    cont.innerHTML = '';
+
+    var btnAnterior = document.createElement('button');
+    btnAnterior.className = 'pag-btn' + (paginaActual === 1 ? ' pag-btn--dis' : '');
+    btnAnterior.textContent = 'Anterior';
+    btnAnterior.disabled = paginaActual === 1;
+    btnAnterior.onclick = function() { paginaActual--; renderTabla(); };
+    cont.appendChild(btnAnterior);
+
+    for (var i = 1; i <= totalPaginas; i++) {
+      (function(num) {
+        var b = document.createElement('button');
+        b.className = 'pag-btn' + (num === paginaActual ? ' pag-btn--activo' : '');
+        b.textContent = num;
+        b.onclick = function() { paginaActual = num; renderTabla(); };
+        cont.appendChild(b);
+      })(i);
+    }
+
+    var btnSig = document.createElement('button');
+    btnSig.className = 'pag-btn' + (paginaActual === totalPaginas || totalPaginas === 0 ? ' pag-btn--dis' : '');
+    btnSig.textContent = 'Siguiente';
+    btnSig.disabled = paginaActual === totalPaginas || totalPaginas === 0;
+    btnSig.onclick = function() { paginaActual++; renderTabla(); };
+    cont.appendChild(btnSig);
+  }
+
+  /* Filtros */
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.filtro-btn')) {
+      var btn = e.target.closest('.filtro-btn');
+      document.querySelectorAll('.filtro-btn').forEach(function(b) { b.classList.remove('filtro-btn--activo'); });
+      btn.classList.add('filtro-btn--activo');
+      filtroActual = btn.dataset.materia;
+      paginaActual = 1;
+      renderTabla();
+    }
+  });
+
+  /* Buscador */
+  document.addEventListener('input', function(e) {
+    if (e.target.id === 'buscador-alumno') {
+      busquedaActual = e.target.value;
+      paginaActual = 1;
+      renderTabla();
+    }
+  });
+
+  /* Modal */
+  var _listaModal = [];
+  function abrirModal(idxGlobal, filtro, busqueda) {
+    var lista = alumnos.filter(function(a) {
+      var matchMateria = filtro === 'todas' || a.materia === filtro;
+      var matchBusqueda = a.nombre.toLowerCase().includes(busqueda.toLowerCase());
+      return matchMateria && matchBusqueda;
+    });
+    var a = lista[idxGlobal];
+    if (!a) return;
+    document.getElementById('modal-avatar').textContent = a.iniciales;
+    document.getElementById('modal-avatar').style.background = a.color;
+    document.getElementById('modal-nombre').textContent = a.nombre;
+    document.getElementById('modal-dni').textContent = 'DNI: ' + a.dni;
+    document.getElementById('modal-materia').textContent = a.materia;
+    document.getElementById('modal-anio').textContent = a.anio;
+    document.getElementById('modal-turno').textContent = a.turno;
+    var notaEl = document.getElementById('modal-nota');
+    notaEl.textContent = a.nota;
+    notaEl.style.color = typeof a.nota === 'number' ? '#f08a3c' : '#7a5a45';
+    document.getElementById('modal-overlay').classList.add('modal-overlay--activo');
+  }
+
+  function cerrarModal() {
+    document.getElementById('modal-overlay').classList.remove('modal-overlay--activo');
+  }
+
+  /* ===== NAVEGACIÓN ===== */
+  function mostrarPagina(pageId) {
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+    var pagina = document.getElementById('page-' + pageId);
+    if (pagina) pagina.classList.add('active');
+    if (pageId === 'alumnos') renderTabla();
+  }
+
+  function activarNav(pageId) {
+    document.querySelectorAll('.nav__item').forEach(function(i) {
+      i.classList.remove('nav__item--activo');
+      if (i.dataset.page === pageId) i.classList.add('nav__item--activo');
+    });
+  }
+
+  function navegarA(pageId) {
+    activarNav(pageId);
+    mostrarPagina(pageId);
+  }
+
+  function irASeccion(pageId, nombreMateria) {
+    navegarA(pageId);
+  }
+
+  document.querySelectorAll('.nav__item[data-page]').forEach(function(item) {
+    item.addEventListener('click', function() { navegarA(this.dataset.page); });
+  });
+
+
+  /* ===== TEMAS A EVALUAR ===== */
+  function eliminarTema(btn) {
+    var li = btn.closest('.tema-item');
+    var materia = li.dataset.materia;
+    li.remove();
+    actualizarContador(materia);
+    mostrarToast();
+  }
+
+  function actualizarContador(materia) {
+    var lista = document.getElementById('lista-' + materia);
+    var counter = document.getElementById('count-' + materia);
+    if (!lista || !counter) return;
+    var items = lista.querySelectorAll('.tema-item');
+    // renumerar
+    items.forEach(function(item, i) {
+      item.querySelector('.tema-num').textContent = i + 1;
+    });
+    var n = items.length;
+    counter.textContent = n === 1 ? '1 tema cargado' : n + ' temas cargados';
+  }
+
+  function mostrarToast() {
+    var t = document.getElementById('toast-eliminado');
+    t.classList.add('toast-visible');
+    setTimeout(function() { t.classList.remove('toast-visible'); }, 2500);
+  }
+
+  function abrirModalTema() {
+    document.getElementById('tema-input').value = '';
+    document.getElementById('modal-tema-overlay').classList.add('modal-overlay--activo');
+  }
+
+  function cerrarModalTema() {
+    document.getElementById('modal-tema-overlay').classList.remove('modal-overlay--activo');
+  }
+
+  function agregarTema() {
+    var materia = document.getElementById('tema-materia-select').value;
+    var texto = document.getElementById('tema-input').value.trim();
+    if (!texto) return;
+    var lista = document.getElementById('lista-' + materia);
+    if (!lista) return;
+    var n = lista.querySelectorAll('.tema-item').length + 1;
+    var li = document.createElement('li');
+    li.className = 'tema-item';
+    li.dataset.materia = materia;
+    li.innerHTML =
+      '<span class="tema-num">' + n + '</span>' +
+      '<span class="tema-texto">' + texto + '</span>' +
+      '<button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">' +
+        '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">' +
+          '<path d="M2 2l12 12M14 2L2 14"/>' +
+        '</svg>' +
+      '</button>';
+    lista.appendChild(li);
+    actualizarContador(materia);
+    cerrarModalTema();
+  }
+
+
+  navegarA('inicio');
+</script>
+
 
 </body>
 </html>
