@@ -808,6 +808,14 @@
     Tema eliminado
   </div>
 
+   <!-- TOAST: Tema agregado -->
+  <div class="toast-agregado" id="toast-agregado">
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M2 8l4 4 8-8"/>
+  </svg>
+  Tema agregado
+  </div>
+
   <!-- MODAL AGREGAR TEMA -->
   <div class="modal-overlay" id="modal-tema-overlay" onclick="cerrarModalTema()">
     <div class="modal-card" onclick="event.stopPropagation()">
@@ -1069,28 +1077,34 @@
   }
 
   function agregarTema() {
-    var materia = document.getElementById('tema-materia-select').value;
-    var texto = document.getElementById('tema-input').value.trim();
-    if (!texto) return;
-    var lista = document.getElementById('lista-' + materia);
-    if (!lista) return;
-    var n = lista.querySelectorAll('.tema-item').length + 1;
-    var li = document.createElement('li');
-    li.className = 'tema-item';
-    li.dataset.materia = materia;
-    li.innerHTML =
-      '<span class="tema-num">' + n + '</span>' +
-      '<span class="tema-texto">' + texto + '</span>' +
-      '<button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">' +
-        '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">' +
-          '<path d="M2 2l12 12M14 2L2 14"/>' +
-        '</svg>' +
-      '</button>';
-    lista.appendChild(li);
-    actualizarContador(materia);
-    cerrarModalTema();
-  }
+  var materia = document.getElementById('tema-materia-select').value;
+  var texto = document.getElementById('tema-input').value.trim();
+  if (!texto) return;
+  var lista = document.getElementById('lista-' + materia);
+  if (!lista) return;
+  var n = lista.querySelectorAll('.tema-item').length + 1;
+  var li = document.createElement('li');
+  li.className = 'tema-item';
+  li.dataset.materia = materia;
+  li.innerHTML =
+    '<span class="tema-num">' + n + '</span>' +
+    '<span class="tema-texto">' + texto + '</span>' +
+    '<button class="tema-eliminar" onclick="eliminarTema(this)" title="Eliminar">' +
+      '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">' +
+        '<path d="M2 2l12 12M14 2L2 14"/>' +
+      '</svg>' +
+    '</button>';
+  lista.appendChild(li);
+  actualizarContador(materia);
+  cerrarModalTema();
+  mostrarToastAgregado();
+}
 
+function mostrarToastAgregado() {
+  var t = document.getElementById('toast-agregado');
+  t.classList.add('toast-visible');
+  setTimeout(function() { t.classList.remove('toast-visible'); }, 2500);
+}
 
   navegarA('inicio');
 </script>
