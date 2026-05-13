@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preceptor</title>
-    <link rel="stylesheet" href="prece.css">
+    <link rel="stylesheet" href="PRECE.CSS">
 </head>
 <body>
 
@@ -88,6 +88,7 @@
 
   </nav>  
   
+
    <!====== SECCION INICIO =======>
 <div class="main-content page active" id="page-inicio">
 
@@ -153,6 +154,7 @@
   </div>
 
   <!-- SECCION MESAS -->
+
 <div class="seccion-materias">
 
   <!-- HEADER -->
@@ -223,15 +225,176 @@
 
 </div>
 
+
+
  <!====== SECCION MESAS DE EXAMEN =======>
 <div class="main-content page" id="page-mesas-examen">
 
   <!-- HEADER -->
   <div class="header">
     <h1>Mesas de Examen</h1>
+     <button class="btn-nueva">
+      + Nueva Mesa
+    </button>
   </div>
+
+
+  <div class="tabla-contenedor">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>MESA</th>
+          <th>MATERIA</th>
+          <th>CURSO</th>
+          <th>FECHA</th>
+          <th>HORA</th>
+          <th>PRESENTADOS</th>
+          <th>APROBADOS</th>
+          <th>ESTADO</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Mesa 1</td>
+
+          <td class="materia">
+            <span class="punto naranja"></span>
+            Matemáticas
+          </td>
+
+          <td>2° A</td>
+          <td>Vie 27/03</td>
+          <td>10:00</td>
+
+          <td class="numero naranja-text">
+            34
+          </td>
+
+          <td class="numero verde-text">
+            28
+          </td>
+
+          <td>
+            <span class="estado finalizada">
+              Finalizada
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Mesa 2</td>
+
+          <td class="materia">
+            <span class="punto azul"></span>
+            Física
+          </td>
+
+          <td>2° B</td>
+          <td>Sáb 28/03</td>
+          <td>09:30</td>
+
+          <td class="numero naranja-text">
+            29
+          </td>
+
+          <td class="numero verde-text">
+            23
+          </td>
+
+          <td>
+            <span class="estado finalizada">
+              Finalizada
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Mesa 3</td>
+
+          <td class="materia">
+            <span class="punto verde"></span>
+            Química
+          </td>
+
+          <td>2° A</td>
+          <td>Vie 27/03</td>
+          <td>14:00</td>
+
+          <td class="numero naranja-text">
+            26
+          </td>
+
+          <td class="numero verde-text">
+            20
+          </td>
+
+          <td>
+            <span class="estado finalizada">
+              Finalizada
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Mesa 4</td>
+
+          <td class="materia">
+            <span class="punto violeta"></span>
+            Historia
+          </td>
+
+          <td>3° C</td>
+          <td>Lun 30/03</td>
+          <td>11:00</td>
+
+          <td>—</td>
+          <td>—</td>
+
+          <td>
+            <span class="estado pendiente">
+              Pendiente
+            </span>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Mesa 5</td>
+
+          <td class="materia">
+            <span class="punto celeste"></span>
+            Literatura
+          </td>
+
+          <td>1° B</td>
+          <td>Mar 31/03</td>
+          <td>08:30</td>
+
+          <td>—</td>
+          <td>—</td>
+
+          <td>
+            <span class="estado proxima">
+              Próxima
+            </span>
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
   </div>
+
+
+  
 </div>
+
+
+
 
  <!====== SECCION ALUMNOS =======>
 <div class="main-content page" id="page-alumnos">
