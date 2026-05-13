@@ -95,6 +95,16 @@
   <!-- HEADER -->
   <div class="header">
     <h1>Inicio</h1>
+
+    <!-- CAMPANITA -->
+        <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
   </div>
 
   <div class="saludo-card">
@@ -151,246 +161,158 @@
       <p class="numero">78</p>
     </div>
    </div>
-  </div>
-
-  <!-- SECCION MESAS -->
-
-<div class="seccion-materias">
-
-  <!-- HEADER -->
-  <div class="materias-header">
-    <h3>Mis Materias</h3>
-    <a href="#">Ver todo</a>
-  </div>
-
-  <!-- GRID -->
-  <div class="mesas-grid">
-
-    <!-- MATEMATICA -->
-    <div class="mesa-card">
-
-      <div class="mesa-info">
-        <div class="linea-color linea-naranja"></div>
-
-        <div>
-          <h4>Matemática</h4>
-          <p>4° Año · 8 alumnos inscriptos</p>
-        </div>
-      </div>
-
-      <div class="badge-alumnos badge-naranja">
-        8 alumnos
-      </div>
-
-    </div>
-
-    <!-- FISICA -->
-    <div class="mesa-card">
-
-      <div class="mesa-info">
-        <div class="linea-color linea-azul"></div>
-
-        <div>
-          <h4>Física</h4>
-          <p>4° Año · 6 alumnos inscriptos</p>
-        </div>
-      </div>
-
-      <div class="badge-alumnos badge-azul">
-        6 alumnos
-      </div>
-
-    </div>
-
-    <!-- ALGEBRA -->
-    <div class="mesa-card">
-
-      <div class="mesa-info">
-        <div class="linea-color linea-verde"></div>
-
-        <div>
-          <h4>Álgebra</h4>
-          <p>5° Año · 4 alumnos inscriptos</p>
-        </div>
-      </div>
-
-      <div class="badge-alumnos badge-verde">
-        4 alumnos
-      </div>
-
-    </div>
-
-  </div>
-</div>
 
 </div>
 
+<div class="inicio-grilla">
+
+<!-- Panel Próximos Exámenes -->
+ <div class="panel">
+   <div class="panel__cabecera">
+    <span class="panel__titulo">
+     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
+     <rect x="2" y="3" width="12" height="11" rx="1"/>
+     <path d="M5 3V1M11 3V1M2 7h12"/>
+       </svg>
+         Próximos Exámenes
+       </span>
+      <a href="#" class="panel__ver-todo" onclick="navegarA('examenes'); return false;">Ver todo</a>
+    </div>
+    <div class="panel__lista">
+
+     <div class="examen-row">
+        <div class="examen-row__fecha">
+          <span class="examen-row__dia">04</span>
+          <span class="examen-row__mes">ABR</span>
+          </div>
+          <div class="examen-row__info">
+            <span class="examen-row__nombre">Matemática (Previa)</span>
+            <span class="examen-row__sub">08:00 hs · Aula 12 · 8 alumnos</span>
+          </div>
+          <span class="chip chip--naranja">13 días</span>
+        </div>
+
+        <div class="examen-row">
+          <div class="examen-row__fecha">
+            <span class="examen-row__dia">18</span>
+            <span class="examen-row__mes">ABR</span>
+          </div>
+          <div class="examen-row__info">
+            <span class="examen-row__nombre">Física (Previa)</span>
+            <span class="examen-row__sub">10:00 hs · Aula 7 · 6 alumnos</span>
+          </div>
+          <span class="chip chip--azul">27 días</span>
+        </div>
+
+        <div class="examen-row">
+          <div class="examen-row__fecha">
+            <span class="examen-row__dia">02</span>
+            <span class="examen-row__mes">MAY</span>
+          </div>
+          <div class="examen-row__info">
+            <span class="examen-row__nombre">Álgebra (Previa)</span>
+            <span class="examen-row__sub">09:00 hs · Aula 3 · 4 alumnos</span>
+          </div>
+          <span class="chip chip--verde">41 días</span>
+        </div>
+
+      </div>
+    </div>
+<!-- Notas resientes -->
+     <div class="panel">
+      <div class="panel__cabecera">
+        <span class="panel__titulo">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
+          <circle cx="6" cy="5" r="3"/>
+          <path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
+        </svg>
+          Alumnos inscriptos recientemente
+        </span>
+        <a href="#" class="panel__ver-todo" onclick="navegarA('Alumnos'); return false;">Ver todo</a>
+      </div>
+
+      <div class="panel__lista">
+
+        <div class="nota-row">
+          <div class="nota-row__avatar" style="background:#f08a3c;">LR</div>
+          <div class="nota-row__info">
+            <span class="nota-row__nombre">Lucía Rodríguez</span>
+            <span class="nota-row__sub">Matemática · 04 ABR</span>
+          </div>
+        </div>
+
+        <div class="nota-row">
+          <div class="nota-row__avatar" style="background:#4a8cf0;">MP</div>
+          <div class="nota-row__info">
+            <span class="nota-row__nombre">Martín Pérez</span>
+            <span class="nota-row__sub">Matemática · 04 ABR</span>
+          </div>
+        </div>
+
+        <div class="nota-row">
+          <div class="nota-row__avatar" style="background:#4acf7a;">AS</div>
+          <div class="nota-row__info">
+            <span class="nota-row__nombre">Ana Suárez</span>
+            <span class="nota-row__sub">Física · 18 ABR</span>
+          </div>
+        </div>
+
+        <div class="nota-row">
+          <div class="nota-row__avatar" style="background:#9b59b6;">JL</div>
+          <div class="nota-row__info">
+            <span class="nota-row__nombre">Juan López</span>
+            <span class="nota-row__sub">Álgebra · 02 MAY</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+ </div>
+
+</div>
 
 
- <!====== SECCION MESAS DE EXAMEN =======>
+<!====== SECCION MESAS DE EXAMEN =======>
 <div class="main-content page" id="page-mesas-examen">
 
   <!-- HEADER -->
   <div class="header">
+
     <h1>Mesas de Examen</h1>
-     <button class="btn-nueva">
-      + Nueva Mesa
-    </button>
-  </div>
 
+    <!-- DERECHA -->
+    <div class="header-acciones">
 
-  <div class="tabla-contenedor">
+      <!-- BOTON NUEVA -->
+      <button class="btn-nueva">
+        + Nueva Mesa
+      </button>
 
-    <table>
+      <!-- CAMPANITA -->
+      <button class="btn-campana" title="Notificaciones">
 
-      <thead>
-        <tr>
-          <th>MESA</th>
-          <th>MATERIA</th>
-          <th>CURSO</th>
-          <th>FECHA</th>
-          <th>HORA</th>
-          <th>PRESENTADOS</th>
-          <th>APROBADOS</th>
-          <th>ESTADO</th>
-        </tr>
-      </thead>
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             width="20"
+             height="20">
 
-      <tbody>
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
 
-        <tr>
-          <td>Mesa 1</td>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
 
-          <td class="materia">
-            <span class="punto naranja"></span>
-            Matemáticas
-          </td>
+        </svg>
 
-          <td>2° A</td>
-          <td>Vie 27/03</td>
-          <td>10:00</td>
+        <span class="btn-campana__dot"></span>
 
-          <td class="numero naranja-text">
-            34
-          </td>
+      </button>
 
-          <td class="numero verde-text">
-            28
-          </td>
-
-          <td>
-            <span class="estado finalizada">
-              Finalizada
-            </span>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Mesa 2</td>
-
-          <td class="materia">
-            <span class="punto azul"></span>
-            Física
-          </td>
-
-          <td>2° B</td>
-          <td>Sáb 28/03</td>
-          <td>09:30</td>
-
-          <td class="numero naranja-text">
-            29
-          </td>
-
-          <td class="numero verde-text">
-            23
-          </td>
-
-          <td>
-            <span class="estado finalizada">
-              Finalizada
-            </span>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Mesa 3</td>
-
-          <td class="materia">
-            <span class="punto verde"></span>
-            Química
-          </td>
-
-          <td>2° A</td>
-          <td>Vie 27/03</td>
-          <td>14:00</td>
-
-          <td class="numero naranja-text">
-            26
-          </td>
-
-          <td class="numero verde-text">
-            20
-          </td>
-
-          <td>
-            <span class="estado finalizada">
-              Finalizada
-            </span>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Mesa 4</td>
-
-          <td class="materia">
-            <span class="punto violeta"></span>
-            Historia
-          </td>
-
-          <td>3° C</td>
-          <td>Lun 30/03</td>
-          <td>11:00</td>
-
-          <td>—</td>
-          <td>—</td>
-
-          <td>
-            <span class="estado pendiente">
-              Pendiente
-            </span>
-          </td>
-        </tr>
-
-        <tr>
-          <td>Mesa 5</td>
-
-          <td class="materia">
-            <span class="punto celeste"></span>
-            Literatura
-          </td>
-
-          <td>1° B</td>
-          <td>Mar 31/03</td>
-          <td>08:30</td>
-
-          <td>—</td>
-          <td>—</td>
-
-          <td>
-            <span class="estado proxima">
-              Próxima
-            </span>
-          </td>
-        </tr>
-
-      </tbody>
-
-    </table>
+    </div>
 
   </div>
 
-
-  
 </div>
 
 
@@ -402,6 +324,17 @@
   <!-- HEADER -->
   <div class="header">
     <h1>Alumnos</h1>
+
+    <!-- CAMPANITA -->
+        <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button> 
+
   </div>
 </div>
  
@@ -412,6 +345,17 @@
   <!-- HEADER -->
   <div class="header">
     <h1>Reportes</h1>
+
+    <!-- CAMPANITA -->
+        <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
+
   </div>
 </div>
 
@@ -421,6 +365,17 @@
   <!-- HEADER -->
   <div class="header">
     <h1>Mi Perfil</h1>
+
+    <!-- CAMPANITA -->
+        <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
+
   </div>
 </div>
 

@@ -314,310 +314,368 @@ body {
 .verde{ background: #0f302a; color: #388e3c; }
 .violeta{ background: #30203a; color: #7b1fa2; }
 
-
-/* MESAS */
-
-/*  seccion principal  */
-.seccion-materias {
-  background: #1a1410;
-  border: 1px solid #2a1a12;
-  border-radius: 18px;
-  padding: 22px;
-  margin-top: 22px;
+/*  GRILLA DOS PANELES  */
+.inicio-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
 }
 
-/* HEADER */
-.materias-header {
+/*  PANEL  */
+.panel {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.panel__cabecera {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 1rem;
 }
 
-.materias-header h3 {
+.panel__titulo {
+  font-size: 14px;
+  font-weight: 600;
   color: #f3c3a3;
-  font-size: 24px;
 }
 
-.materias-header a {
+.panel__ver-todo {
+  font-size: 12px;
   color: #f08a3c;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
-.materias-header a:hover {
-  color: #ffb070;
-}
-.mesas {
-  background: #1a1410;
-  border: 1px solid #2a1a12;
-  border-radius: 16px;
-  padding: 22px;
-  margin-top: 20px;
+.panel__ver-todo:hover {
+  text-decoration: underline;
 }
 
-.mesas h3 {
-  color: #f3c3a3;
-  margin-bottom: 18px;
-  font-size: 22px;
-}
-
-/* GRID */
-.mesas-grid {
+.panel__lista {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 0.75rem;
 }
 
-/* CARD */
-.mesa-card {
-  background: #271b16;
-  border: 1px solid #2f170d;
-  border-radius: 16px;
-  padding: 1.5% 2%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: .2s ease;
-}
-
-.mesa-card:hover {
-  transform: translateY(-2px);
-  border-color: #f08a3c55;
-  box-shadow: 0 0 15px rgba(240, 138, 60, 0.08);
-}
-
-/* IZQUIERDA */
-.mesa-info {
+/*  FILA MATERIA  */
+.materia-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  transition: background .2s;
 }
 
-.linea-color {
-  width: 4px;
-  height: 52px;
-  border-radius: 10px;
+.materia-row:hover {
+  background: #1f120c;
 }
 
-/* colores */
-.linea-naranja {
-  background: #ff8c42;
+.materia-row__barra {
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  flex-shrink: 0;
 }
 
-.linea-azul {
-  background: #3b82f6;
+.materia-row__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
 }
 
-.linea-verde {
-  background: #22c55e;
-}
-
-/* TITULO */
-.mesa-info h4 {
-  color: #f5d2b8;
-  font-size: 24px;
-  margin-bottom: 4px;
-}
-
-/* TEXTO */
-.mesa-info p {
-  color: #8f6d59;
-  font-size: 15px;
-}
-
-/* BADGE */
-.badge-alumnos {
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 14px;
+.materia-row__nombre {
+  font-size: 13.5px;
   font-weight: 600;
+  color: #f3c3a3;
 }
 
-/* colores badges */
-.badge-naranja {
-  background: #3a1d08;
-  color: #ff8c42;
-  border: 1px solid #7a3b11;
+.materia-row__sub {
+  font-size: 11px;
+  color: #7a5a45;
 }
 
-.badge-azul {
-  background: #0d2147;
-  color: #4da3ff;
-  border: 1px solid #1e4f9a;
+/*  FILA EXAMEN  */
+.examen-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
 }
 
-.badge-verde {
-  background: #0d2d1b;
-  color: #4ade80;
-  border: 1px solid #166534;
+.examen-row__fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34px;
+}
+
+.examen-row__dia {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f08a3c;
+  line-height: 1;
+}
+
+.examen-row__mes {
+  font-size: 9px;
+  color: #7a5a45;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.examen-row__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.examen-row__nombre {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.examen-row__sub {
+  font-size: 11px;
+  color: #7a5a45;
+}
+
+/*  CHIPS / BADGES  */
+.chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chip--naranja {
+  background: #3a1d0c;
+  color: #f08a3c;
+  border: 1px solid #5a2e10;
+}
+
+.chip--azul {
+  background: #0c1a3a;
+  color: #4a8cf0;
+  border: 1px solid #10295a;
+}
+
+.chip--verde {
+  background: #0c2a1a;
+  color: #4acf7a;
+  border: 1px solid #104a25;
+}
+
+/*  NAV ITEM ACTIVO (JS)  */
+.nav__item--activo {
+  background: linear-gradient(90deg, #2a1508, #3a1d0c) !important;
+  color: #ff9b4a !important;
+  border-radius: 8px;
+  margin: 0 10px;
+  padding: 9px 14px !important;
+  box-shadow: 0 0 10px rgba(240, 138, 60, 0.15);
 }
 
 
-
-/* ========= SECCION MESAS DE EXAMEN =========*/
-
-.tabla-mesas{
-  background:#16100d;
-  border:1px solid #2a1a12;
-  border-radius:22px;
-  padding:25px;
-  margin-top:25px;
+/*  CAMPANITA  */
+.page-header {
+  position: relative;
+  padding: 1.4rem 0 0;
+  margin-bottom: 1.5rem;
 }
 
-/* HEADER */
-.tabla-header{
+.btn-campana {
+  position: absolute;
+  top: 1.2rem;
+  right: 0;
+  background: #2a1508;
+  border: 1px solid #3a2010;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #c7a58c;
+  transition: background .2s;
+  position: absolute;
+}
+
+.btn-campana:hover {
+  background: #3a1d0c;
+  color: #f08a3c;
+}
+
+.btn-campana__dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background: #f08a3c;
+  border-radius: 50%;
+  border: 1px solid #1a0f0a;
+}
+
+/*  FILA DE NOTA  */
+.nota-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.nota-row__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.nota-row__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.nota-row__nombre {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.nota-row__sub {
+  font-size: 11px;
+  color: #7a5a45;
+}
+
+/* ========= HEADER ========= */
+
+.header{
   display:flex;
+
   justify-content:space-between;
+
   align-items:center;
-  margin-bottom:25px;
+
+  margin-bottom:20px;
 }
 
-.tabla-header h2{
-  color:#f3c3a3;
-  font-size:32px;
-  font-weight:700;
+/* DERECHA HEADER */
+
+.header-acciones{
+  display:flex;
+
+  align-items:center;
+
+  gap:14px;
 }
 
-/* BOTON */
+/* BOTON NUEVO */
+
 .btn-nueva{
   background:linear-gradient(135deg,#f08a3c,#ff9d4d);
-  color:white;
+
+  color:#fff;
+
   border:none;
-  padding:13px 20px;
+
+  padding:13px 22px;
+
   border-radius:14px;
+
   font-size:14px;
+
   font-weight:600;
+
   cursor:pointer;
-  transition:.2s;
+
+  transition:.2s ease;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
 }
 
 .btn-nueva:hover{
   transform:translateY(-2px);
-  box-shadow:0 0 15px rgba(240,138,60,.3);
+
+  box-shadow:0 0 15px rgba(240,138,60,.35);
 }
 
-/* CONTENEDOR */
-.tabla-contenedor{
-  overflow-x:auto;
-  border-radius:18px;
-  border:1px solid #2a1a12;
-}
+/* BOTON CAMPANA */
 
-/* TABLA */
-table{
-  width:100%;
-  border-collapse:collapse;
-  background:#140d0a;
-}
+.btn-campana{
+  width:46px;
 
-/* HEAD */
-thead{
-  background:#1d130f;
-}
+  height:46px;
 
-th{
-  text-align:left;
-  padding:22px 26px;
-  color:#9f7457;
-  font-size:13px;
-  letter-spacing:.08em;
-  font-weight:700;
-}
+  border-radius:50%;
 
-/* FILAS */
-tbody tr{
-  border-top:1px solid #241710;
+  border:1px solid #3a2214;
+
+  background:#1a1108;
+
+  color:#f08a3c;
+
+  cursor:pointer;
+
+  position:relative;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
   transition:.2s ease;
 }
 
-tbody tr:hover{
-  background:#1d1410;
+.btn-campana:hover{
+  background:#24160d;
 }
 
-/* COLUMNAS */
-td{
-  padding:28px 26px;
-  color:#f1d2bd;
-  font-size:18px;
-}
+/* PUNTO ROJO */
 
-/* MATERIA */
-.materia{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:600;
-}
+.btn-campana__dot{
+  width:8px;
 
-/* PUNTOS */
-.punto{
-  width:10px;
-  height:10px;
+  height:8px;
+
   border-radius:50%;
-  display:inline-block;
+
+  background:#ff4d4d;
+
+  position:absolute;
+
+  top:10px;
+
+  right:10px;
 }
 
-.naranja{
-  background:#ff8c42;
-}
-
-.azul{
-  background:#4d8fff;
-}
-
-.verde{
-  background:#4ade80;
-}
-
-.violeta{
-  background:#c084fc;
-}
-
-.celeste{
-  background:#60a5fa;
-}
-
-/* NUMEROS */
-.numero{
-  font-weight:700;
-}
-
-.naranja-text{
-  color:#ff9b45;
-}
-
-.verde-text{
-  color:#4ade80;
-}
-
-/* ESTADOS */
-.estado{
-  padding:10px 18px;
-  border-radius:999px;
-  font-size:14px;
-  font-weight:600;
-  display:inline-block;
-}
-
-/* FINALIZADA */
-.finalizada{
-  background:rgba(34,197,94,.12);
-  color:#4ade80;
-  border:1px solid rgba(34,197,94,.25);
-}
-
-/* PENDIENTE */
-.pendiente{
-  background:rgba(245,158,11,.12);
-  color:#fbbf24;
-  border:1px solid rgba(245,158,11,.25);
-}
-
-/* PROXIMA */
-.proxima{
-  background:rgba(59,130,246,.12);
-  color:#60a5fa;
-  border:1px solid rgba(59,130,246,.25);
-}
