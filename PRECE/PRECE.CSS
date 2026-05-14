@@ -573,109 +573,23 @@ body {
   color: #7a5a45;
 }
 
-/* ========= HEADER ========= */
-
-.header{
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
-  margin-bottom:20px;
+/* ========= MESAS DE EXAMEN ========= */
+.btn-nuevo-mesa {
+  position: absolute;
+  top: 1.2rem;
+  right: 50px;
+  background: #f08a3c;
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background .2s;
 }
 
-/* DERECHA HEADER */
-
-.header-acciones{
-  display:flex;
-
-  align-items:center;
-
-  gap:14px;
+.btn-nuevo-tema:hover {
+  background: #ff9b4a;
 }
-
-/* BOTON NUEVO */
-
-.btn-nueva{
-  background:linear-gradient(135deg,#f08a3c,#ff9d4d);
-
-  color:#fff;
-
-  border:none;
-
-  padding:13px 22px;
-
-  border-radius:14px;
-
-  font-size:14px;
-
-  font-weight:600;
-
-  cursor:pointer;
-
-  transition:.2s ease;
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:center;
-}
-
-.btn-nueva:hover{
-  transform:translateY(-2px);
-
-  box-shadow:0 0 15px rgba(240,138,60,.35);
-}
-
-/* BOTON CAMPANA */
-
-.btn-campana{
-  width:46px;
-
-  height:46px;
-
-  border-radius:50%;
-
-  border:1px solid #3a2214;
-
-  background:#1a1108;
-
-  color:#f08a3c;
-
-  cursor:pointer;
-
-  position:relative;
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:center;
-
-  transition:.2s ease;
-}
-
-.btn-campana:hover{
-  background:#24160d;
-}
-
-/* PUNTO ROJO */
-
-.btn-campana__dot{
-  width:8px;
-
-  height:8px;
-
-  border-radius:50%;
-
-  background:#ff4d4d;
-
-  position:absolute;
-
-  top:10px;
-
-  right:10px;
-}
-
