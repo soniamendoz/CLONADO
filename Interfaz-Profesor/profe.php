@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="profe.css">
-    <title>Document</title>
+    <title>Interfaz Profesor</title>
 </head>
 <body>
     
@@ -322,15 +322,6 @@
 
 
 
-<!-- ========== SECCIÓN EXÁMENES (placeholder) ========== -->
-<div class="main-content page" id="page-examenes">
-  <div class="page-header">
-    <h1 class="page-titulo">Exámenes</h1>
-    <div class="page-header__linea"></div>
-  </div>
-  <p style="color:#7a5a45; padding:10px 0;">Acá irá el listado de exámenes.</p>
-</div>
-
 <!-- ========== SECCIÓN REGISTRAR NOTAS (placeholder) ========== -->
 <div class="main-content page" id="page-notas">
   <div class="page-header">
@@ -339,16 +330,6 @@
   </div>
   <p style="color:#7a5a45; padding:10px 0;">Acá irá el registro de notas.</p>
 </div>
-
-<!-- ========== SECCIÓN MI PERFIL (placeholder) ========== -->
-<div class="main-content page" id="page-perfil">
-  <div class="page-header">
-    <h1 class="page-titulo">Mi Perfil</h1>
-    <div class="page-header__linea"></div>
-  </div>
-  <p style="color:#7a5a45; padding:10px 0;">Acá irá el perfil del profesor.</p>
-</div>
-
 
 
 
@@ -639,6 +620,117 @@
 
 
 
+
+<!-- ========== SECCIÓN EXÁMENES ========== -->
+<div class="main-content page" id="page-examenes">
+  <div class="page-header">
+    <h1 class="page-titulo">Exámenes</h1>
+    <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="examenes-filtros">
+    <button class="filtro-examen filtro-examen--activo" data-filtro="todos">Todos</button>
+    <button class="filtro-examen" data-filtro="proximo">Próximos</button>
+    <button class="filtro-examen" data-filtro="finalizado">Finalizados</button>
+  </div>
+
+  <!-- TABLA -->
+  <div class="alumnos-tabla-wrap">
+    <table class="alumnos-tabla">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Materia</th>
+          <th>Aula</th>
+          <th>Horario</th>
+          <th>Alumnos</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-examenes-body"></tbody>
+    </table>
+    <div class="alumnos-paginacion">
+      <span class="paginacion-info" id="examenes-info"></span>
+      <div class="paginacion-botones" id="examenes-botones"></div>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVO EXAMEN -->
+  <div class="modal-overlay" id="modal-examen-overlay" onclick="cerrarModalExamen()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-titulo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="12" height="11" rx="1"/>
+            <path d="M5 3V1M11 3V1M2 7h12"/>
+          </svg>
+          Nuevo Examen
+        </span>
+        <button class="modal-cerrar" onclick="cerrarModalExamen()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 2l12 12M14 2L2 14"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-datos" style="margin-bottom:1rem;">
+
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:1rem;">
+          <label style="font-size:12px;color:#7a5a45;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Materia</label>
+          <select id="examen-materia" class="tema-select">
+            <option value="Matemática">Matemática · 4° Año</option>
+            <option value="Física">Física · 4° Año</option>
+            <option value="Álgebra">Álgebra · 5° Año</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1rem;">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;color:#7a5a45;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Fecha del Examen</label>
+            <input type="date" id="examen-fecha" class="tema-input-field">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <label style="font-size:12px;color:#7a5a45;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Horario</label>
+            <input type="time" id="examen-hora" class="tema-input-field">
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label style="font-size:12px;color:#7a5a45;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">Aula</label>
+          <input type="text" id="examen-aula" class="tema-input-field" placeholder="Ej: Aula 12">
+        </div>
+
+      </div>
+
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="modal-btn-cerrar" onclick="cerrarModalExamen()">Cancelar</button>
+        <button class="btn-agregar-tema" onclick="agregarExamen()">Crear Examen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-agregado" id="toast-examen-agregado">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M2 8l4 4 8-8"/>
+    </svg>
+    Examen creado
+  </div>
+
+</div>
+
+
+
+
+
 <!-- ========== SECCIÓN TEMAS A EVALUAR ========== -->
 <div class="main-content page" id="page-temas">
   <div class="page-header">
@@ -853,8 +945,62 @@
       </div>
     </div>
   </div>
-
 </div>
+
+
+
+
+
+<!-- ========== SECCIÓN MI PERFIL ========== -->
+<div class="main-content page" id="page-perfil">
+  <div class="page-header">
+    <h1 class="page-titulo">Mi Perfil</h1>
+    <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
+  </div>
+
+  <!-- CARD PRINCIPAL -->
+  <div class="perfil-card-principal">
+    <div class="perfil-avatar">PP</div>
+    <div class="perfil-info">
+      <h2 class="perfil-nombre">Profe Perea</h2>
+      <p class="perfil-sub">Profesor · EduPrevias</p>
+    </div>
+  </div>
+
+  <!-- GRILLA DE DATOS -->
+  <div class="perfil-grilla">
+
+    <div class="perfil-dato">
+      <span class="perfil-dato__label">Nombre Completo</span>
+      <span class="perfil-dato__valor">Profe Perea</span>
+    </div>
+
+    <div class="perfil-dato">
+      <span class="perfil-dato__label">DNI</span>
+      <span class="perfil-dato__valor">30.456.789</span>
+    </div>
+
+    <div class="perfil-dato">
+      <span class="perfil-dato__label">Correo Electrónico</span>
+      <span class="perfil-dato__valor">profe.perea@escuela.edu</span>
+    </div>
+
+    <div class="perfil-dato">
+      <span class="perfil-dato__label">Teléfono</span>
+      <span class="perfil-dato__valor">+54 9 11 5678-9012</span>
+    </div>
+
+  </div>
+</div>
+
+
 
 
 
@@ -1105,6 +1251,153 @@ function mostrarToastAgregado() {
   t.classList.add('toast-visible');
   setTimeout(function() { t.classList.remove('toast-visible'); }, 2500);
 }
+
+
+
+/* ===== EXÁMENES ===== */
+  var examenes = [
+    { fecha:'04 ABR 2026', fechaISO:'2026-04-04', materia:'Matemática', aula:'Aula 12', horario:'08:00 hs', alumnos:'8 inscriptos', estado:'proximo' },
+    { fecha:'18 ABR 2026', fechaISO:'2026-04-18', materia:'Física',     aula:'Aula 7',  horario:'10:00 hs', alumnos:'6 inscriptos', estado:'proximo' },
+    { fecha:'02 MAY 2026', fechaISO:'2026-05-02', materia:'Álgebra',    aula:'Aula 3',  horario:'09:00 hs', alumnos:'4 inscriptos', estado:'proximo' },
+    { fecha:'15 MAR 2026', fechaISO:'2026-03-15', materia:'Matemática', aula:'Aula 12', horario:'08:00 hs', alumnos:'10 inscriptos', estado:'finalizado' },
+    { fecha:'01 MAR 2026', fechaISO:'2026-03-01', materia:'Física',     aula:'Aula 7',  horario:'10:00 hs', alumnos:'7 inscriptos', estado:'finalizado' },
+  ];
+
+  var examenPagina = 1;
+  var examenPorPagina = 6;
+  var examenFiltro = 'todos';
+
+  function examenesFiltrados() {
+    return examenes.filter(function(e) {
+      return examenFiltro === 'todos' || e.estado === examenFiltro;
+    });
+  }
+
+  function colorMateriaExamen(m) {
+    if (m === 'Matemática') return 'chip--naranja';
+    if (m === 'Física')     return 'chip--azul';
+    return 'chip--verde';
+  }
+
+  function renderExamenes() {
+    var lista = examenesFiltrados();
+    var total = lista.length;
+    var totalPags = Math.ceil(total / examenPorPagina) || 1;
+    if (examenPagina > totalPags) examenPagina = 1;
+    var desde = (examenPagina - 1) * examenPorPagina;
+    var hasta = Math.min(desde + examenPorPagina, total);
+    var pagina = lista.slice(desde, hasta);
+
+    var tbody = document.getElementById('tabla-examenes-body');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+
+    pagina.forEach(function(e) {
+      var tr = document.createElement('tr');
+      var estadoClass = e.estado === 'proximo' ? 'estado-proximo' : 'estado-finalizado';
+      var estadoLabel = e.estado === 'proximo' ? 'Próximo' : 'Finalizado';
+      tr.innerHTML =
+        '<td style="font-weight:600;color:#f3c3a3;">' + e.fecha + '</td>' +
+        '<td><span class="chip ' + colorMateriaExamen(e.materia) + '">' + e.materia + '</span></td>' +
+        '<td>' + e.aula + '</td>' +
+        '<td>' + e.horario + '</td>' +
+        '<td>' + e.alumnos + '</td>' +
+        '<td><span class="examen-estado ' + estadoClass + '">' + estadoLabel + '</span></td>';
+      tbody.appendChild(tr);
+    });
+
+    var info = document.getElementById('examenes-info');
+    if (info) info.textContent = total === 0 ? 'Sin resultados' : 'Mostrando ' + (desde + 1) + ' a ' + hasta + ' de ' + total + ' exámenes';
+
+    var cont = document.getElementById('examenes-botones');
+    if (!cont) return;
+    cont.innerHTML = '';
+
+    var btnAnt = document.createElement('button');
+    btnAnt.className = 'pag-btn' + (examenPagina === 1 ? ' pag-btn--dis' : '');
+    btnAnt.textContent = 'Anterior';
+    btnAnt.disabled = examenPagina === 1;
+    btnAnt.onclick = function() { examenPagina--; renderExamenes(); };
+    cont.appendChild(btnAnt);
+
+    for (var i = 1; i <= totalPags; i++) {
+      (function(num) {
+        var b = document.createElement('button');
+        b.className = 'pag-btn' + (num === examenPagina ? ' pag-btn--activo' : '');
+        b.textContent = num;
+        b.onclick = function() { examenPagina = num; renderExamenes(); };
+        cont.appendChild(b);
+      })(i);
+    }
+
+    var btnSig = document.createElement('button');
+    btnSig.className = 'pag-btn' + (examenPagina === totalPags ? ' pag-btn--dis' : '');
+    btnSig.textContent = 'Siguiente';
+    btnSig.disabled = examenPagina === totalPags;
+    btnSig.onclick = function() { examenPagina++; renderExamenes(); };
+    cont.appendChild(btnSig);
+  }
+
+  /* Filtros de exámenes */
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.filtro-examen')) {
+      var btn = e.target.closest('.filtro-examen');
+      document.querySelectorAll('.filtro-examen').forEach(function(b) { b.classList.remove('filtro-examen--activo'); });
+      btn.classList.add('filtro-examen--activo');
+      examenFiltro = btn.dataset.filtro;
+      examenPagina = 1;
+      renderExamenes();
+    }
+  });
+
+  function abrirModalExamen() {
+    document.getElementById('examen-aula').value = '';
+    document.getElementById('examen-fecha').value = '';
+    document.getElementById('examen-hora').value = '';
+    document.getElementById('modal-examen-overlay').classList.add('modal-overlay--activo');
+  }
+
+  function cerrarModalExamen() {
+    document.getElementById('modal-examen-overlay').classList.remove('modal-overlay--activo');
+  }
+
+  function agregarExamen() {
+    var materia = document.getElementById('examen-materia').value;
+    var fecha = document.getElementById('examen-fecha').value;
+    var hora = document.getElementById('examen-hora').value;
+    var aula = document.getElementById('examen-aula').value.trim();
+    if (!fecha || !hora || !aula) return;
+
+    var d = new Date(fecha + 'T00:00:00');
+    var meses = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+    var fechaLabel = ('0' + (d.getDate()+1)).slice(-2) + ' ' + meses[d.getMonth()] + ' ' + d.getFullYear();
+
+    examenes.unshift({
+      fecha: fechaLabel,
+      fechaISO: fecha,
+      materia: materia.split(' ·')[0],
+      aula: aula,
+      horario: hora + ' hs',
+      alumnos: '0 inscriptos',
+      estado: 'proximo'
+    });
+
+    examenPagina = 1;
+    renderExamenes();
+    cerrarModalExamen();
+
+    var t = document.getElementById('toast-examen-agregado');
+    t.classList.add('toast-visible');
+    setTimeout(function() { t.classList.remove('toast-visible'); }, 2500);
+  }
+
+  /* Render al navegar a exámenes */
+  var _origMostrar = mostrarPagina;
+  mostrarPagina = function(pageId) {
+    _origMostrar(pageId);
+    if (pageId === 'examenes') renderExamenes();
+  };
+
 
   navegarA('inicio');
 </script>

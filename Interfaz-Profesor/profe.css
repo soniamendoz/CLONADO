@@ -910,12 +910,13 @@ body {
 
 .modal-card {
   background: #140c08;
-  border: 1px solid #f08a3c;
+  border: 1px solid rgba(249, 138, 20, 0.35);
   border-radius: 16px;
-  padding: 2rem;
+  padding: 1.5rem;
   width: 100%;
-  max-width: 420px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  max-width: 380px;
+  box-shadow: 0 0 40px rgba(255, 143, 7, 0.15), 0 16px 40px rgba(0,0,0,0.6);
+  position: relative;
 }
 
 .modal-header {
@@ -932,6 +933,9 @@ body {
   font-size: 15px;
   font-weight: 700;
   color: #f3c3a3;
+  justify-content: flex-start;
+  width: auto;
+  letter-spacing: 0;
 }
 
 .modal-cerrar {
@@ -987,8 +991,8 @@ body {
 .modal-datos {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 1.5rem;
+  gap: 10px;
+  margin-bottom: 1.2rem;
 }
 
 .modal-dato-row {
@@ -1021,7 +1025,9 @@ body {
 
 .modal-footer {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 0.5rem;
 }
 
 .modal-btn-cerrar {
@@ -1030,11 +1036,12 @@ body {
   color: #c7a58c;
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 28px;
+  padding: 8px 20px;
   border-radius: 8px;
   cursor: pointer;
   font-family: 'Segoe UI', sans-serif;
   transition: all .2s;
+  flex: 1;
 }
 
 .modal-btn-cerrar:hover {
@@ -1535,3 +1542,139 @@ body {
   pointer-events: none;
   z-index: 2000;
 }
+
+
+
+/* ========== SECCIÓN EXÁMENES ========== */
+/* ========== FILTROS EXÁMENES ========== */
+.examenes-filtros {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.filtro-examen {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  color: #c7a58c;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all .2s;
+}
+
+.filtro-examen:hover {
+  background: #2a1508;
+  color: #f3c3a3;
+}
+
+.filtro-examen--activo {
+  background: #3a1d0c;
+  color: #f08a3c;
+  border-color: #5a2e10;
+}
+
+/* ========== ESTADOS EXAMEN ========== */
+.examen-estado {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.estado-proximo {
+  background: #0c1a3a;
+  color: #4a8cf0;
+  border: 1px solid #10295a;
+}
+
+.estado-finalizado {
+  background: #2a1a12;
+  color: #7a5a45;
+  border: 1px solid #3a2412;
+}
+
+/* ========== INPUT DATE/TIME ========== */
+input[type="date"].tema-input-field,
+input[type="time"].tema-input-field {
+  color-scheme: dark;
+}
+
+
+
+
+
+/* ========== SECCIÓN MI PERFIL ========== */
+.perfil-card-principal {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.perfil-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #f08a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.perfil-nombre {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f3c3a3;
+  margin-bottom: 4px;
+}
+
+.perfil-sub {
+  font-size: 13px;
+  color: #7a5a45;
+}
+
+.perfil-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.perfil-dato {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perfil-dato__label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #7a5a45;
+}
+
+.perfil-dato__valor {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+
