@@ -572,7 +572,7 @@ body {
   color: #7a5a45;
 }
 
-/* ========== SECCIÓN MESAS DE EXAMEN ========== */
+/*========= SECCIÓN MESAS DE EXAMEN ============ */
 .btn-nueva-mesa {
   position: absolute;
   top: 1.2rem;
@@ -595,7 +595,7 @@ body {
 
 
 
-/* ========== TABLA ========== */
+/*  TABLA  */
 .mesas-tabla-wrap {
   background: #1a1410;
   border: 1px solid #2a1a12;
@@ -645,7 +645,7 @@ body {
   font-weight: 500;
 }
 
-/* ========== ESTADO BADGE ========== */
+/*  ESTADO BADGE  */
 .estado-badge {
   display: inline-flex;
   align-items: center;
@@ -660,7 +660,7 @@ body {
 }
 
 
-/* ========== PAGINACIÓN ========== */
+/*  PAGINACIÓN  */
 .mesas-paginacion {
   display: flex;
   justify-content: space-between;
@@ -708,6 +708,159 @@ body {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+.page-titulo {
+  color: #ebb283;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+.page-header__linea {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, #f79042, #f08a3caf, #f08a3c50, transparent);
+}
+
+.mesas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mesas-filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mesas-buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 20px;
+  padding: 7px 14px;
+}
+
+.mesas-buscador .buscador-icono {
+  color: #7a5a45;
+  flex-shrink: 0;
+}
+
+.mesas-buscador .buscador-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f3c3a3;
+  font-size: 12px;
+  font-family: 'Segoe UI', sans-serif;
+  width: 180px;
+}
+
+.mesas-buscador .buscador-input::placeholder {
+  color: #7a5a45;
+}
+
+.mesas-tabla-wrap {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mesas-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.mesas-tabla thead tr {
+  border-bottom: 1px solid #2a1a12;
+}
+
+.mesas-tabla th {
+  text-align: left;
+  color: #7a5a45;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 12px 16px;
+}
+
+.mesas-tabla td {
+  padding: 12px 16px;
+  color: #c7a58c;
+  border-bottom: 1px solid #1f130a;
+}
+
+.mesas-tabla tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.mesas-tabla tbody tr:hover td {
+  background: #1f120c;
+}
+
+.tabla-mesas-nombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3c3a3;
+  font-weight: 500;
+}
+
+.mesa-icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chip--gris {
+  background: #1e1e1e;
+  color: #888;
+  border: 1px solid #2a2a2a;
+}
+
+.prof-celda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prof-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.mesas-paginacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-top: 1px solid #2a1a12;
+}
+
+
 
 /* ========== SECCIÓN ALUMNOS ========== */
 .alumnos-toolbar {

@@ -275,6 +275,7 @@
 
 <!-- ========== SECCIÓN MESAS DE EXAMEN ========== -->
 <div class="main-content page" id="page-mesas-examen">
+
   <div class="page-header">
     <h1 class="page-titulo">Mesas de Examen</h1>
     <div class="page-header__linea"></div>
@@ -285,7 +286,32 @@
       </svg>
       <span class="btn-campana__dot"></span>
     </button>
-    <button class="btn-nueva-mesa" onclick="abrirModalNuevoAlumno()">+ Nueva Mesa</button>
+    <button class="btn-nueva-mesa">+ Nueva Mesa</button>
+  </div>
+
+  <!-- TOOLBAR: FILTROS + BUSCADOR -->
+  <div class="mesas-toolbar">
+    <div class="mesas-filtros">
+      <button class="filtro-btn filtro-btn--activo" data-estado="todas">Todas</button>
+      <button class="filtro-btn" data-estado="Próxima">
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/>
+        </svg>
+        Próximas
+      </button>
+      <button class="filtro-btn" data-estado="Finalizada">
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M2 8l4 4 8-8"/>
+        </svg>
+        Finalizadas
+      </button>
+    </div>
+    <div class="mesas-buscador">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="buscador-icono">
+        <circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/>
+      </svg>
+      <input type="text" class="buscador-input" id="buscador-mesa" placeholder="Buscar mesa o profesor...">
+    </div>
   </div>
 
   <!-- TABLA -->
@@ -293,29 +319,24 @@
     <table class="mesas-tabla">
       <thead>
         <tr>
-          <th>MESAS</th>
-          <th>FECHA</th>
-          <th>HORA</th>
-          <th>AULA</th>
-          <th>ESTADO</th>
-          <th>ELIMINAR</th>
-          <th>MODIFICAR</th>
+          <th>Nombre de la Mesa</th>
+          <th>Fecha</th>
+          <th>Horario</th>
+          <th>Estado</th>
+          <th>Profesor a cargo</th>
         </tr>
       </thead>
       <tbody id="tabla-mesas-body">
         <!-- Generado por JS -->
       </tbody>
     </table>
-    <!-- PAGINACION -->
     <div class="mesas-paginacion">
-      <span class="paginacion-info" id="paginacion-info">Mostrando 1 a 10 de 12 mesas</span>
-      <div class="paginacion-botones" id="paginacion-botones"></div>
+      <span class="paginacion-info" id="mesas-paginacion-info"></span>
+      <div class="paginacion-botones" id="mesas-paginacion-botones"></div>
     </div>
   </div>
 
 </div>
-
-
 
 
 <!-- ========== SECCIÓN ALUMNOS ========== -->
@@ -506,6 +527,152 @@ function switchPage(page, el) {
 }
 
 
+/* ===== DATOS DE MESAS ===== */
+var mesas = [
+  { nombre:'Matemática',   fecha:'04 ABR 2026', horario:'08:00 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0' },
+  { nombre:'Física',       fecha:'18 ABR 2026', horario:'10:00 hs', estado:'Próxima',   prof:'Laura Benítez',   profIni:'LB', profColor:'#4acf7a' },
+  { nombre:'Álgebra',      fecha:'02 MAY 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Carlos Medina',   profIni:'CM', profColor:'#9b59b6' },
+  { nombre:'Historia',     fecha:'10 MAR 2026', horario:'11:00 hs', estado:'Finalizada',prof:'Ana Torres',      profIni:'AT', profColor:'#f08a3c' },
+  { nombre:'Química',      fecha:'15 MAR 2026', horario:'08:30 hs', estado:'Finalizada',prof:'Marcos Sosa',     profIni:'MS', profColor:'#e74c3c' },
+  { nombre:'Geografía',    fecha:'20 MAR 2026', horario:'09:30 hs', estado:'Finalizada',prof:'Patricia Vega',   profIni:'PV', profColor:'#4acf7a' },
+  { nombre:'Biología',     fecha:'25 MAR 2026', horario:'10:00 hs', estado:'Finalizada',prof:'Roberto Díaz',    profIni:'RD', profColor:'#4a8cf0' },
+  { nombre:'Lengua',       fecha:'01 MAR 2026', horario:'08:00 hs', estado:'Finalizada',prof:'Sofía Herrera',   profIni:'SH', profColor:'#f08a3c' },
+  { nombre:'Filosofía',    fecha:'28 JUN 2026', horario:'11:30 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0' },
+  { nombre:'Inglés',       fecha:'10 JUL 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Mónica Peralta',  profIni:'MP', profColor:'#9b59b6' },
+  { nombre:'Informática',  fecha:'22 JUL 2026', horario:'14:00 hs', estado:'Próxima',   prof:'Lucas Ramos',     profIni:'LR', profColor:'#e74c3c' },
+  { nombre:'Ed. Física',   fecha:'12 FEB 2026', horario:'07:30 hs', estado:'Finalizada',prof:'Gustavo Nieve',   profIni:'GN', profColor:'#4acf7a' },
+];
+
+var mesasPaginaActual  = 1;
+var mesasPorPagina     = 10;
+var mesasFiltroActual  = 'todas';
+var mesasBusquedaActual = '';
+
+function mesasFiltradas() {
+  return mesas.filter(function(m) {
+    var matchEstado  = mesasFiltroActual === 'todas' || m.estado === mesasFiltroActual;
+    var matchBusqueda = m.nombre.toLowerCase().includes(mesasBusquedaActual.toLowerCase())
+                     || m.prof.toLowerCase().includes(mesasBusquedaActual.toLowerCase());
+    return matchEstado && matchBusqueda;
+  });
+}
+
+function chipEstado(estado) {
+  if (estado === 'Próxima') {
+    return '<span class="chip chip--azul" style="display:inline-flex;align-items:center;gap:4px;">' +
+      '<svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">' +
+      '<circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>Próxima</span>';
+  }
+  return '<span class="chip chip--gris" style="display:inline-flex;align-items:center;gap:4px;">' +
+    '<svg width="9" height="9" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">' +
+    '<path d="M2 8l4 4 8-8"/></svg>Finalizada</span>';
+}
+
+function iconoColorFondo(nombre) {
+  if (nombre === 'Matemática') return { bg:'#3a1d0c', color:'#f08a3c' };
+  if (nombre === 'Física')     return { bg:'#0c1a3a', color:'#4a8cf0' };
+  if (nombre === 'Álgebra')    return { bg:'#0c2a1a', color:'#4acf7a' };
+  return { bg:'#1a1a2a', color:'#9b8fc0' };
+}
+
+function renderMesas() {
+  var lista       = mesasFiltradas();
+  var total       = lista.length;
+  var totalPaginas = Math.max(1, Math.ceil(total / mesasPorPagina));
+  if (mesasPaginaActual > totalPaginas) mesasPaginaActual = 1;
+  var desde = (mesasPaginaActual - 1) * mesasPorPagina;
+  var hasta = Math.min(desde + mesasPorPagina, total);
+  var pagina = lista.slice(desde, hasta);
+
+  var tbody = document.getElementById('tabla-mesas-body');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  pagina.forEach(function(m) {
+    var ic = iconoColorFondo(m.nombre);
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><div class="tabla-mesas-nombre">' +
+        '<div class="mesa-icono" style="background:' + ic.bg + ';color:' + ic.color + ';">' +
+          '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">' +
+          '<rect x="2" y="3" width="12" height="11" rx="1"/><path d="M5 3V1M11 3V1M2 7h12"/></svg>' +
+        '</div>' +
+        m.nombre +
+      '</div></td>' +
+      '<td>' + m.fecha + '</td>' +
+      '<td>' + m.horario + '</td>' +
+      '<td>' + chipEstado(m.estado) + '</td>' +
+      '<td><div class="prof-celda">' +
+        '<div class="prof-avatar" style="background:' + m.profColor + ';">' + m.profIni + '</div>' +
+        m.prof +
+      '</div></td>';
+    tbody.appendChild(tr);
+  });
+
+  /* Info paginación */
+  var info = document.getElementById('mesas-paginacion-info');
+  if (info) info.textContent = total === 0
+    ? 'Sin resultados'
+    : 'Mostrando ' + (desde + 1) + ' a ' + hasta + ' de ' + total + ' mesas';
+
+  /* Botones paginación */
+  var cont = document.getElementById('mesas-paginacion-botones');
+  if (!cont) return;
+  cont.innerHTML = '';
+
+  var btnAnt = document.createElement('button');
+  btnAnt.className = 'pag-btn' + (mesasPaginaActual === 1 ? ' pag-btn--dis' : '');
+  btnAnt.textContent = 'Anterior';
+  btnAnt.disabled = mesasPaginaActual === 1;
+  btnAnt.onclick = function() { mesasPaginaActual--; renderMesas(); };
+  cont.appendChild(btnAnt);
+
+  for (var i = 1; i <= totalPaginas; i++) {
+    (function(num) {
+      var b = document.createElement('button');
+      b.className = 'pag-btn' + (num === mesasPaginaActual ? ' pag-btn--activo' : '');
+      b.textContent = num;
+      b.onclick = function() { mesasPaginaActual = num; renderMesas(); };
+      cont.appendChild(b);
+    })(i);
+  }
+
+  var btnSig = document.createElement('button');
+  btnSig.className = 'pag-btn' + (mesasPaginaActual === totalPaginas ? ' pag-btn--dis' : '');
+  btnSig.textContent = 'Siguiente';
+  btnSig.disabled = mesasPaginaActual === totalPaginas;
+  btnSig.onclick = function() { mesasPaginaActual++; renderMesas(); };
+  cont.appendChild(btnSig);
+}
+
+/* Filtros mesas */
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.mesas-filtros .filtro-btn');
+  if (btn) {
+    document.querySelectorAll('.mesas-filtros .filtro-btn').forEach(function(b) {
+      b.classList.remove('filtro-btn--activo');
+    });
+    btn.classList.add('filtro-btn--activo');
+    mesasFiltroActual = btn.dataset.estado;
+    mesasPaginaActual = 1;
+    renderMesas();
+  }
+});
+
+/* Buscador mesas */
+document.addEventListener('input', function(e) {
+  if (e.target.id === 'buscador-mesa') {
+    mesasBusquedaActual = e.target.value;
+    mesasPaginaActual = 1;
+    renderMesas();
+  }
+});
+
+/* Llamar al cargar */
+window.addEventListener('load', function() {
+  renderTabla();   /* alumnos — ya existía */
+  renderMesas();   /* mesas   — nuevo      */
+}); 
 
 
 /* ===== DATOS DE ALUMNOS ===== */
@@ -660,7 +827,6 @@ function switchPage(page, el) {
   }
   
   window.onload = function() {
-  renderTabla();
 };
 
 
