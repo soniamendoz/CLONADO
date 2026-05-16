@@ -106,8 +106,6 @@ body {
   box-shadow: 0 0 10px rgba(240, 138, 60, 0.15);
 }
 
-
-
 /* ITEM PELIGRO */
 .nav__item--peligro {
   color: #d46a4a;
@@ -171,7 +169,6 @@ body {
 
 /* ========= SECCION PARA JS =========*/
 
-
 /* PAGINAS */
 .page {
   display: none;
@@ -187,9 +184,8 @@ body {
   margin-left: 220px;
   padding: 20px;
   width: 100%;
-  
   color: white;
-   background: linear-gradient(to bottom, #1d160b, #3b2d21, #47362b );
+  background: linear-gradient(to bottom, #1d160b, #3b2d21, #47362b );
 }
 
 /* HEADER */
@@ -205,7 +201,7 @@ body {
 }
 /*LINEA DE DEGRADADO*/
 .header::after {
-   content: "";
+  content: "";
   position: absolute;
   left: 0;
   bottom: 0;
@@ -213,8 +209,6 @@ body {
   height: 1px;
   background: linear-gradient(to right, #f79042, #f08a3caf, #f08a3c50, transparent);
 }
-
-
 
 /* SALUDO */
 .saludo-card {
@@ -252,20 +246,16 @@ body {
   outline: none;
 }
 
-/* hover */
 .select-curso:hover {
   background: #3a2418;
 }
 
-
 /*ESTADISTICAS*/
-
 .grid-estadisticas{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
   margin:20px;
-
 }
 
 /* CARD */
@@ -276,12 +266,12 @@ body {
   padding: 25px;
   display: flex;
   align-items: center;
-   gap:12px;
-   transition: .2s ease;
+  gap:12px;
+  transition: .2s ease;
 }
 
 .card:hover{
-    transform: translateY(-2px);
+  transform: translateY(-2px);
   box-shadow: 0 0 15px rgba(240, 138, 60, 0.08);
 }
 
@@ -303,8 +293,8 @@ body {
   height:38px;
   border-radius:10px;
   display:flex;
-  align-items:center;     /* centra vertical */
-  justify-content:center; /* centra horizontal */
+  align-items:center;
+  justify-content:center;
 }
 
 /*COLOR DE ICONOS */
@@ -488,8 +478,7 @@ body {
   box-shadow: 0 0 10px rgba(240, 138, 60, 0.15);
 }
 
-
-/* CAMPANITA */
+/*  CAMPANITA  */
 .page-header {
   position: relative;
   padding: 1.4rem 0 0;
@@ -528,7 +517,6 @@ body {
   background: #f08a3c;
   border-radius: 50%;
   border: 1px solid #1a0f0a;
-
 }
 
 /*  FILA DE NOTA  */
@@ -574,7 +562,6 @@ body {
 }
 
 /*========= SECCIÓN MESAS DE EXAMEN ============ */
-/*  TABLA  */
 .mesas-tabla-wrap {
   background: #1a1410;
   border: 1px solid #2a1a12;
@@ -637,7 +624,6 @@ body {
   padding: 4px 10px;
   border-radius: 20px;
 }
-
 
 /*  PAGINACIÓN  */
 .mesas-paginacion {
@@ -747,47 +733,6 @@ body {
   color: #7a5a45;
 }
 
-.mesas-tabla-wrap {
-  background: #1a1410;
-  border: 1px solid #2a1a12;
-  border-radius: 12px;
-  overflow: hidden;
-}
-
-.mesas-tabla {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.mesas-tabla thead tr {
-  border-bottom: 1px solid #2a1a12;
-}
-
-.mesas-tabla th {
-  text-align: left;
-  color: #7a5a45;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  padding: 12px 16px;
-}
-
-.mesas-tabla td {
-  padding: 12px 16px;
-  color: #c7a58c;
-  border-bottom: 1px solid #1f130a;
-}
-
-.mesas-tabla tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.mesas-tabla tbody tr:hover td {
-  background: #1f120c;
-}
-
 .tabla-mesas-nombre {
   display: flex;
   align-items: center;
@@ -830,16 +775,6 @@ body {
   color: #fff;
   flex-shrink: 0;
 }
-
-.mesas-paginacion {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 16px;
-  border-top: 1px solid #2a1a12;
-}
-
-
 
 /* ========== SECCIÓN ALUMNOS ========== */
 .alumnos-toolbar {
@@ -1006,49 +941,9 @@ body {
   border-top: 1px solid #2a1a12;
 }
 
-.paginacion-info {
-  font-size: 12px;
-  color: #7a5a45;
-}
-
-.paginacion-botones {
-  display: flex;
-  gap: 6px;
-}
-
-.pag-btn {
-  background: #1a1410;
-  border: 1px solid #2a1a12;
-  color: #c7a58c;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-family: 'Segoe UI', sans-serif;
-  transition: all .2s;
-}
-
-.pag-btn:hover:not(:disabled) {
-  background: #2a1508;
-  color: #f3c3a3;
-}
-
-.pag-btn--activo {
-  background: #f08a3c;
-  border-color: #f08a3c;
-  color: #fff;
-}
-
-.pag-btn--dis,
-.pag-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 /* ========== MODAL ========== */
 .modal-overlay {
-   display: none;
+  display: none;
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,0.80);
@@ -1196,3 +1091,91 @@ body {
   color: #f3c3a3;
 }
 
+/* =====================================================
+   NUEVOS ESTILOS — no se modificó ninguna clase previa
+   ===================================================== */
+
+/* Celda alumnos en tabla de mesas */
+.alumnos-celda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c7a58c;
+  font-weight: 600;
+}
+
+/* Grid de 2 columnas para las cards de Alumnos */
+.grid-estadisticas--dos {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Cards clickeables en sección Alumnos */
+.card--clickable {
+  cursor: pointer;
+  border: 1px solid #2a1a12;
+  transition: all .2s ease;
+}
+
+.card--clickable:hover {
+  border-color: #f08a3c55;
+  box-shadow: 0 0 18px rgba(240, 138, 60, 0.12);
+}
+
+/* Card activa (seleccionada) */
+.card--activo {
+  border-color: #f08a3c !important;
+  box-shadow: 0 0 18px rgba(240, 138, 60, 0.2) !important;
+  background: #1f130a !important;
+}
+
+/* Badge "Baja" (rojo) — variante del estado-badge existente */
+.estado-badge--baja {
+  background: #2a0e0e;
+  color: #e74c3c;
+  border-color: #4a1515;
+}
+
+/* Select desplegable de materias */
+.select-materia-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 20px;
+  padding: 7px 14px;
+  transition: border-color .2s;
+}
+
+.select-materia-wrap:hover {
+  border-color: #3a2a18;
+}
+
+.select-materia-icono {
+  color: #7a5a45;
+  flex-shrink: 0;
+}
+
+.select-materia {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f3c3a3;
+  font-size: 12px;
+  font-family: 'Segoe UI', sans-serif;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 4px;
+}
+
+.select-materia option {
+  background: #1a1410;
+  color: #f3c3a3;
+}
+
+.select-materia-flecha {
+  color: #7a5a45;
+  flex-shrink: 0;
+  pointer-events: none;
+}

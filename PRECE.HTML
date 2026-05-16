@@ -9,95 +9,94 @@
 <body>
 
 <!====== NAV LATERAL =======>
- <nav class="barra-lateral">
+<nav class="barra-lateral">
 
-    <!-- Logo -->
-    <div class="logo">
-     <img src="../assets/logo.png" alt="Logo EduPrevias" class="logo__imagen">
-     <span class="logo__nombre">EduPrevias</span>
+  <!-- Logo -->
+  <div class="logo">
+    <img src="../assets/logo.png" alt="Logo EduPrevias" class="logo__imagen">
+    <span class="logo__nombre">EduPrevias</span>
+  </div>
+
+  <!-- Grupo principal -->
+  <div class="nav__grupo">
+    <p class="nav__seccion-titulo">Principal</p>
+
+    <div class="nav__item active" onclick="switchPage('inicio', this)">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="1" y="1" width="6" height="6" rx="1"/>
+        <rect x="9" y="1" width="6" height="6" rx="1"/>
+        <rect x="1" y="9" width="6" height="6" rx="1"/>
+        <rect x="9" y="9" width="6" height="6" rx="1"/>
+      </svg>
+      Inicio
     </div>
 
-    <!-- Grupo principal -->
-    <div class="nav__grupo">
-      <p class="nav__seccion-titulo">Principal</p>
-      
-      <div class="nav__item active" onclick="switchPage('inicio', this)">
-        <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="1" y="1" width="6" height="6" rx="1"/>
-          <rect x="9" y="1" width="6" height="6" rx="1"/>
-          <rect x="1" y="9" width="6" height="6" rx="1"/>
-          <rect x="9" y="9" width="6" height="6" rx="1"/>
-        </svg>
-        Inicio
-      </div>
-
-      <div class="nav__item" onclick="switchPage('mesas-examen', this)">
-        <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <rect x="2" y="3" width="12" height="11" rx="1"/>
-          <path d="M5 3V1M11 3V1M2 7h12"/>
-        </svg>
-        Mesas de Examen
-      </div>
-
-      <div class="nav__item" onclick="switchPage('alumnos', this)">
-        <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="6" cy="5" r="3"/>
-          <path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
-        </svg>
-        Alumnos
-      </div>
-
-      <div class="nav__item" onclick="switchPage('reportes', this)">
-        <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M3 1h10a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1z"/>
-          <path d="M5 5h6M5 8h6M5 11h4"/>
-        </svg>
-        Reportes
-      </div>
+    <div class="nav__item" onclick="switchPage('mesas-examen', this)">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="3" width="12" height="11" rx="1"/>
+        <path d="M5 3V1M11 3V1M2 7h12"/>
+      </svg>
+      Mesas de Examen
     </div>
 
-    <!-- Grupo personal -->
-    <div class="nav__grupo">
-      <p class="nav__seccion-titulo">Personal</p>
-
-      <div class="nav__item" onclick="switchPage('mi-perfil', this)">
-        <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="8" cy="5" r="3"/>
-          <path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/>
-        </svg>
-        Mi Perfil
-      </div>
-
-      <div class="nav__item nav__item--peligro" onclick="switchPage('cerrar-sesion', this)">
-        <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M6 2H3a1 1 0 00-1 1v10a1 1 0 001 1h3M10 11l3-3-3-3M13 8H6"/>
-        </svg>
-        Cerrar sesión
-      </div>
+    <div class="nav__item" onclick="switchPage('alumnos', this)">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="6" cy="5" r="3"/>
+        <path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
+      </svg>
+      Alumnos
     </div>
 
-    <div class="espaciador"></div>
+    <div class="nav__item" onclick="switchPage('reportes', this)">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 1h10a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V2a1 1 0 011-1z"/>
+        <path d="M5 5h6M5 8h6M5 11h4"/>
+      </svg>
+      Reportes
+    </div>
+  </div>
 
-    <!-- Usuario -->
-    <div class="usuario">
-      <div class="usuario__avatar">MG</div>
-      <div>
-        <div class="usuario__nombre">María García</div>
-        <div class="usuario__rol">Preceptora · Turno Mañ... </div>
+  <!-- Grupo personal -->
+  <div class="nav__grupo">
+    <p class="nav__seccion-titulo">Personal</p>
+
+    <div class="nav__item" onclick="switchPage('mi-perfil', this)">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="8" cy="5" r="3"/>
+        <path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/>
+      </svg>
+      Mi Perfil
     </div>
 
-  </nav>  
-  
+    <div class="nav__item nav__item--peligro" onclick="switchPage('cerrar-sesion', this)">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2H3a1 1 0 00-1 1v10a1 1 0 001 1h3M10 11l3-3-3-3M13 8H6"/>
+      </svg>
+      Cerrar sesión
+    </div>
+  </div>
 
-   <!====== SECCION INICIO =======>
-<div class="main-content page active"  id="page-inicio">
+  <div class="espaciador"></div>
+
+  <!-- Usuario -->
+  <div class="usuario">
+    <div class="usuario__avatar">MG</div>
+    <div>
+      <div class="usuario__nombre">María García</div>
+      <div class="usuario__rol">Preceptora · Turno Mañ... </div>
+    </div>
+  </div>
+
+</nav>
+
+
+<!====== SECCION INICIO =======>
+<div class="main-content page active" id="page-inicio">
 
   <!-- HEADER -->
   <div class="header">
     <h1>Inicio</h1>
-
-    <!-- CAMPANITA -->
-        <div class="page-header__linea"></div>
+    <div class="page-header__linea"></div>
     <button class="btn-campana" title="Notificaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -112,78 +111,58 @@
       <h2>¡Hola, María!</h2>
       <p>Lunes, 23 de marzo de 2026 · Turno tarde</p>
     </div>
-
     <div class="filtros">
-  <select class="select-curso">
-    <option value="">Todos los cursos</option>
-    <option>1° Año</option>
-    <option>2° Año</option>
-    <option>3° Año</option>
-    <option>4° Año</option>
-    <option>5° Año</option>
-    <option>6° Año</option>
-  </select>
-</div>
-  </div>
-
-  
-<!-- ESTADISTICAS -->
-<div class="grid-estadisticas">
-
-  <div class="card">
-    <div class="icono azul"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-icon lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos inscriptos</p>
-      <p class="numero">128</p>
+      <select class="select-curso">
+        <option value="">Todos los cursos</option>
+        <option>1° Año</option>
+        <option>2° Año</option>
+        <option>3° Año</option>
+        <option>4° Año</option>
+        <option>5° Año</option>
+        <option>6° Año</option>
+      </select>
     </div>
   </div>
 
-  <div class="card">
-    <div class="icono rojo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-minus-icon lucide-user-minus"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos dados de baja</p>
-      <p class="numero">12</p>
+  <!-- ESTADISTICAS -->
+  <div class="grid-estadisticas">
+    <div class="card">
+      <div class="icono azul"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <div><p class="titulo-card">Alumnos inscriptos</p><p class="numero">128</p></div>
+    </div>
+    <div class="card">
+      <div class="icono rojo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/></svg></div>
+      <div><p class="titulo-card">Alumnos dados de baja</p><p class="numero">12</p></div>
+    </div>
+    <div class="card">
+      <div class="icono verde"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <div><p class="titulo-card">Alumnos presentados</p><p class="numero">95</p></div>
+    </div>
+    <div class="card">
+      <div class="icono violeta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/></svg></div>
+      <div><p class="titulo-card">Alumnos aprobados</p><p class="numero">78</p></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="icono verde"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check-icon lucide-user-check"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos presentados</p>
-      <p class="numero">95</p>
-    </div>
-  </div>
+  <div class="inicio-grilla">
 
-  <div class="card">
-    <div class="icono violeta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-star-icon lucide-circle-star"><circle cx="12" cy="12" r="10"/><path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos aprobados</p>
-      <p class="numero">78</p>
-    </div>
-   </div>
-
-</div>
-
-<div class="inicio-grilla">
-
-<!-- Panel Próximos Exámenes -->
- <div class="panel">
-   <div class="panel__cabecera">
-    <span class="panel__titulo">
-     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
-     <rect x="2" y="3" width="12" height="11" rx="1"/>
-     <path d="M5 3V1M11 3V1M2 7h12"/>
-       </svg>
-         Próximos Exámenes
-       </span>
-      <a href="#" class="panel__ver-todo" onclick="navegarA('examenes'); return false;">Ver todo</a>
-    </div>
-    <div class="panel__lista">
-
-     <div class="examen-row">
-        <div class="examen-row__fecha">
-          <span class="examen-row__dia">04</span>
-          <span class="examen-row__mes">ABR</span>
+    <!-- Panel Próximos Exámenes -->
+    <div class="panel">
+      <div class="panel__cabecera">
+        <span class="panel__titulo">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
+            <rect x="2" y="3" width="12" height="11" rx="1"/>
+            <path d="M5 3V1M11 3V1M2 7h12"/>
+          </svg>
+          Próximos Exámenes
+        </span>
+        <a href="#" class="panel__ver-todo" onclick="navegarA('examenes'); return false;">Ver todo</a>
+      </div>
+      <div class="panel__lista">
+        <div class="examen-row">
+          <div class="examen-row__fecha">
+            <span class="examen-row__dia">04</span>
+            <span class="examen-row__mes">ABR</span>
           </div>
           <div class="examen-row__info">
             <span class="examen-row__nombre">Matemática (Previa)</span>
@@ -191,7 +170,6 @@
           </div>
           <span class="chip chip--naranja">13 días</span>
         </div>
-
         <div class="examen-row">
           <div class="examen-row__fecha">
             <span class="examen-row__dia">18</span>
@@ -203,7 +181,6 @@
           </div>
           <span class="chip chip--azul">27 días</span>
         </div>
-
         <div class="examen-row">
           <div class="examen-row__fecha">
             <span class="examen-row__dia">02</span>
@@ -215,24 +192,22 @@
           </div>
           <span class="chip chip--verde">41 días</span>
         </div>
-
       </div>
     </div>
-<!-- Notas resientes -->
-     <div class="panel">
+
+    <!-- Panel Alumnos recientes -->
+    <div class="panel">
       <div class="panel__cabecera">
         <span class="panel__titulo">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
-          <circle cx="6" cy="5" r="3"/>
-          <path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
-        </svg>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
+            <circle cx="6" cy="5" r="3"/>
+            <path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
+          </svg>
           Alumnos inscriptos recientemente
         </span>
         <a href="#" class="panel__ver-todo" onclick="navegarA('Alumnos'); return false;">Ver todo</a>
       </div>
-
       <div class="panel__lista">
-
         <div class="nota-row">
           <div class="nota-row__avatar" style="background:#f08a3c;">LR</div>
           <div class="nota-row__info">
@@ -240,7 +215,6 @@
             <span class="nota-row__sub">Matemática · 04 ABR</span>
           </div>
         </div>
-
         <div class="nota-row">
           <div class="nota-row__avatar" style="background:#4a8cf0;">MP</div>
           <div class="nota-row__info">
@@ -248,7 +222,6 @@
             <span class="nota-row__sub">Matemática · 04 ABR</span>
           </div>
         </div>
-
         <div class="nota-row">
           <div class="nota-row__avatar" style="background:#4acf7a;">AS</div>
           <div class="nota-row__info">
@@ -256,7 +229,6 @@
             <span class="nota-row__sub">Física · 18 ABR</span>
           </div>
         </div>
-
         <div class="nota-row">
           <div class="nota-row__avatar" style="background:#9b59b6;">JL</div>
           <div class="nota-row__info">
@@ -264,20 +236,19 @@
             <span class="nota-row__sub">Álgebra · 02 MAY</span>
           </div>
         </div>
-
       </div>
     </div>
 
- </div>
-
+  </div>
 </div>
 
 
 <!-- ========== SECCIÓN MESAS DE EXAMEN ========== -->
+<!-- CAMBIO 1: Reemplazado .page-header + h1.page-titulo por .header + h1, igual a Inicio -->
 <div class="main-content page" id="page-mesas-examen">
 
-  <div class="page-header">
-    <h1 class="page-titulo">Mesas de Examen</h1>
+  <div class="header">
+    <h1>Mesas de Examen</h1>
     <div class="page-header__linea"></div>
     <button class="btn-campana" title="Notificaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
@@ -340,9 +311,11 @@
 
 
 <!-- ========== SECCIÓN ALUMNOS ========== -->
+<!-- CAMBIO 1: Reemplazado .page-header + h1.page-titulo por .header + h1, igual a Inicio -->
 <div class="main-content page" id="page-alumnos">
-  <div class="page-header">
-    <h1 class="page-titulo">Alumnos</h1>
+
+  <div class="header">
+    <h1>Alumnos</h1>
     <div class="page-header__linea"></div>
     <button class="btn-campana" title="Notificaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
@@ -353,69 +326,45 @@
     </button>
   </div>
 
-
-  <!-- ESTADISTICAS -->
-<div class="grid-estadisticas">
-
-  <div class="card">
-    <div class="icono azul"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-icon lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos inscriptos</p>
-      <p class="numero">128</p>
+  <!-- CAMBIO 2: Solo 2 cards (Inscriptos y Dados de baja), clickeables -->
+  <div class="grid-estadisticas grid-estadisticas--dos">
+    <div class="card card--clickable card--activo" id="card-inscriptos" onclick="mostrarTablaAlumnos('inscriptos')">
+      <div class="icono azul"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <div><p class="titulo-card">Alumnos inscriptos</p><p class="numero">128</p></div>
+    </div>
+    <div class="card card--clickable" id="card-baja" onclick="mostrarTablaAlumnos('baja')">
+      <div class="icono rojo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/></svg></div>
+      <div><p class="titulo-card">Alumnos dados de baja</p><p class="numero">12</p></div>
     </div>
   </div>
 
-  <div class="card">
-    <div class="icono rojo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-minus-icon lucide-user-minus"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos dados de baja</p>
-      <p class="numero">12</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="icono verde"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check-icon lucide-user-check"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos presentados</p>
-      <p class="numero">95</p>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="icono violeta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-star-icon lucide-circle-star"><circle cx="12" cy="12" r="10"/><path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/></svg></div>
-    <div>
-      <p class="titulo-card">Alumnos aprobados</p>
-      <p class="numero">78</p>
-    </div>
-   </div>
-
-</div>
-
-  <!-- FILTROS + BUSCADOR -->
-  <div class="alumnos-toolbar">
+  <!-- CAMBIO 3: Filtros reemplazados por select desplegable de materias -->
+  <div class="alumnos-toolbar" id="toolbar-inscriptos">
     <div class="alumnos-filtros">
-      <button class="filtro-btn filtro-btn--activo" data-materia="todas">Todas las materias</button>
-      <button class="filtro-btn" data-materia="Matemática">
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <div class="select-materia-wrap">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="select-materia-icono">
           <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
           <path d="M5 5h6M5 8h6M5 11h4"/>
         </svg>
-        Matemática
-      </button>
-      <button class="filtro-btn" data-materia="Física">
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <circle cx="8" cy="8" r="3"/>
-          <path d="M8 1v2M8 13v2M1 8h2M13 8h2"/>
+        <select class="select-materia" id="select-materia" onchange="cambiarMateriaAlumno(this.value)">
+          <option value="todas">Selección de materias</option>
+          <option value="Matemática">Matemática</option>
+          <option value="Física">Física</option>
+          <option value="Álgebra">Álgebra</option>
+          <option value="Historia">Historia</option>
+          <option value="Química">Química</option>
+          <option value="Geografía">Geografía</option>
+          <option value="Biología">Biología</option>
+          <option value="Lengua">Lengua</option>
+          <option value="Filosofía">Filosofía</option>
+          <option value="Inglés">Inglés</option>
+          <option value="Informática">Informática</option>
+          <option value="Ed. Física">Ed. Física</option>
+        </select>
+        <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" class="select-materia-flecha">
+          <path d="M4 6l4 4 4-4"/>
         </svg>
-        Física
-      </button>
-      <button class="filtro-btn" data-materia="Álgebra">
-        <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
-          <path d="M5 5h6M5 8h4M5 11h3"/>
-        </svg>
-        Álgebra
-      </button>
+      </div>
     </div>
     <div class="alumnos-buscador">
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="buscador-icono">
@@ -426,8 +375,8 @@
     </div>
   </div>
 
-  <!-- TABLA -->
-  <div class="alumnos-tabla-wrap">
+  <!-- TABLA INSCRIPTOS -->
+  <div class="alumnos-tabla-wrap" id="tabla-wrap-inscriptos">
     <table class="alumnos-tabla">
       <thead>
         <tr>
@@ -444,10 +393,33 @@
         <!-- Generado por JS -->
       </tbody>
     </table>
-    <!-- PAGINACION -->
     <div class="alumnos-paginacion">
       <span class="paginacion-info" id="paginacion-info">Mostrando 1 a 10 de 12 alumnos inscriptos</span>
       <div class="paginacion-botones" id="paginacion-botones"></div>
+    </div>
+  </div>
+
+  <!-- TABLA DADOS DE BAJA (oculta por defecto) -->
+  <div class="alumnos-tabla-wrap" id="tabla-wrap-baja" style="display:none;">
+    <table class="alumnos-tabla">
+      <thead>
+        <tr>
+          <th>Alumno</th>
+          <th>DNI</th>
+          <th>Año</th>
+          <th>Materia</th>
+          <th>Turno</th>
+          <th>Estado</th>
+          <th>Motivo</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-baja-body">
+        <!-- Generado por JS -->
+      </tbody>
+    </table>
+    <div class="alumnos-paginacion">
+      <span class="paginacion-info" id="paginacion-info-baja"></span>
+      <div class="paginacion-botones" id="paginacion-botones-baja"></div>
     </div>
   </div>
 
@@ -498,16 +470,14 @@
   </div>
 
 </div>
- 
 
- <!====== SECCION REPORTES =======>
+
+<!====== SECCION REPORTES =======>
+<!-- CAMBIO 1: Mismo .header que Inicio -->
 <div class="main-content page" id="page-reportes">
-
-  <!-- HEADER -->
   <div class="header">
     <h1>Reportes</h1>
-    <!-- CAMPANITA -->
-        <div class="page-header__linea"></div>
+    <div class="page-header__linea"></div>
     <button class="btn-campana" title="Notificaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -515,19 +485,15 @@
       </svg>
       <span class="btn-campana__dot"></span>
     </button>
-
   </div>
 </div>
 
- <!====== SECCION PERFIL =======>
+<!====== SECCION PERFIL =======>
+<!-- CAMBIO 1: Mismo .header que Inicio -->
 <div class="main-content page" id="page-mi-perfil">
-
-  <!-- HEADER -->
   <div class="header">
     <h1>Mi Perfil</h1>
-
-    <!-- CAMPANITA -->
-        <div class="page-header__linea"></div>
+    <div class="page-header__linea"></div>
     <button class="btn-campana" title="Notificaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
@@ -535,60 +501,50 @@
       </svg>
       <span class="btn-campana__dot"></span>
     </button>
-
   </div>
 </div>
 
 
 <script>
-function switchPage(page, el) {
 
-  // Quitar active del menú
-  document.querySelectorAll('.nav__item').forEach(item => {
+/* ===== NAVEGACION ===== */
+function switchPage(page, el) {
+  document.querySelectorAll('.nav__item').forEach(function(item) {
     item.classList.remove('active');
   });
-
-  // Activar item seleccionado
   el.classList.add('active');
-
-  // Ocultar páginas
-  document.querySelectorAll('.page').forEach(seccion => {
+  document.querySelectorAll('.page').forEach(function(seccion) {
     seccion.classList.remove('active');
   });
-
-  // Mostrar página seleccionada
-  const pagina = document.getElementById('page-' + page);
-
-  if (pagina) {
-    pagina.classList.add('active');
-  }
+  var pagina = document.getElementById('page-' + page);
+  if (pagina) pagina.classList.add('active');
 }
 
 
 /* ===== DATOS DE MESAS ===== */
 var mesas = [
-  { nombre:'Matemática',   fecha:'04 ABR 2026', horario:'08:00 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0', alumnos:8  },
-  { nombre:'Física',       fecha:'18 ABR 2026', horario:'10:00 hs', estado:'Próxima',   prof:'Laura Benítez',   profIni:'LB', profColor:'#4acf7a', alumnos:6  },
-  { nombre:'Álgebra',      fecha:'02 MAY 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Carlos Medina',   profIni:'CM', profColor:'#9b59b6', alumnos:4  },
-  { nombre:'Historia',     fecha:'10 MAR 2026', horario:'11:00 hs', estado:'Finalizada',prof:'Ana Torres',      profIni:'AT', profColor:'#f08a3c', alumnos:11 },
-  { nombre:'Química',      fecha:'15 MAR 2026', horario:'08:30 hs', estado:'Finalizada',prof:'Marcos Sosa',     profIni:'MS', profColor:'#e74c3c', alumnos:9  },
-  { nombre:'Geografía',    fecha:'20 MAR 2026', horario:'09:30 hs', estado:'Finalizada',prof:'Patricia Vega',   profIni:'PV', profColor:'#4acf7a', alumnos:7  },
-  { nombre:'Biología',     fecha:'25 MAR 2026', horario:'10:00 hs', estado:'Finalizada',prof:'Roberto Díaz',    profIni:'RD', profColor:'#4a8cf0', alumnos:5  },
-  { nombre:'Lengua',       fecha:'01 MAR 2026', horario:'08:00 hs', estado:'Finalizada',prof:'Sofía Herrera',   profIni:'SH', profColor:'#f08a3c', alumnos:14 },
-  { nombre:'Filosofía',    fecha:'28 JUN 2026', horario:'11:30 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0', alumnos:3  },
-  { nombre:'Inglés',       fecha:'10 JUL 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Mónica Peralta',  profIni:'MP', profColor:'#9b59b6', alumnos:10 },
-  { nombre:'Informática',  fecha:'22 JUL 2026', horario:'14:00 hs', estado:'Próxima',   prof:'Lucas Ramos',     profIni:'LR', profColor:'#e74c3c', alumnos:6  },
-  { nombre:'Ed. Física',   fecha:'12 FEB 2026', horario:'07:30 hs', estado:'Finalizada',prof:'Gustavo Nieve',   profIni:'GN', profColor:'#4acf7a', alumnos:8  },
+  { nombre:'Matemática',   fecha:'04 ABR 2026', horario:'08:00 hs', estado:'Próxima',   prof:'Daniel Ruiz',    profIni:'DR', profColor:'#4a8cf0', alumnos:8  },
+  { nombre:'Física',       fecha:'18 ABR 2026', horario:'10:00 hs', estado:'Próxima',   prof:'Laura Benítez',  profIni:'LB', profColor:'#4acf7a', alumnos:6  },
+  { nombre:'Álgebra',      fecha:'02 MAY 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Carlos Medina',  profIni:'CM', profColor:'#9b59b6', alumnos:4  },
+  { nombre:'Historia',     fecha:'10 MAR 2026', horario:'11:00 hs', estado:'Finalizada',prof:'Ana Torres',     profIni:'AT', profColor:'#f08a3c', alumnos:11 },
+  { nombre:'Química',      fecha:'15 MAR 2026', horario:'08:30 hs', estado:'Finalizada',prof:'Marcos Sosa',    profIni:'MS', profColor:'#e74c3c', alumnos:9  },
+  { nombre:'Geografía',    fecha:'20 MAR 2026', horario:'09:30 hs', estado:'Finalizada',prof:'Patricia Vega',  profIni:'PV', profColor:'#4acf7a', alumnos:7  },
+  { nombre:'Biología',     fecha:'25 MAR 2026', horario:'10:00 hs', estado:'Finalizada',prof:'Roberto Díaz',   profIni:'RD', profColor:'#4a8cf0', alumnos:5  },
+  { nombre:'Lengua',       fecha:'01 MAR 2026', horario:'08:00 hs', estado:'Finalizada',prof:'Sofía Herrera',  profIni:'SH', profColor:'#f08a3c', alumnos:14 },
+  { nombre:'Filosofía',    fecha:'28 JUN 2026', horario:'11:30 hs', estado:'Próxima',   prof:'Daniel Ruiz',    profIni:'DR', profColor:'#4a8cf0', alumnos:3  },
+  { nombre:'Inglés',       fecha:'10 JUL 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Mónica Peralta', profIni:'MP', profColor:'#9b59b6', alumnos:10 },
+  { nombre:'Informática',  fecha:'22 JUL 2026', horario:'14:00 hs', estado:'Próxima',   prof:'Lucas Ramos',    profIni:'LR', profColor:'#e74c3c', alumnos:6  },
+  { nombre:'Ed. Física',   fecha:'12 FEB 2026', horario:'07:30 hs', estado:'Finalizada',prof:'Gustavo Nieve',  profIni:'GN', profColor:'#4acf7a', alumnos:8  },
 ];
 
-var mesasPaginaActual  = 1;
-var mesasPorPagina     = 10;
-var mesasFiltroActual  = 'todas';
+var mesasPaginaActual   = 1;
+var mesasPorPagina      = 10;
+var mesasFiltroActual   = 'todas';
 var mesasBusquedaActual = '';
 
 function mesasFiltradas() {
   return mesas.filter(function(m) {
-    var matchEstado  = mesasFiltroActual === 'todas' || m.estado === mesasFiltroActual;
+    var matchEstado   = mesasFiltroActual === 'todas' || m.estado === mesasFiltroActual;
     var matchBusqueda = m.nombre.toLowerCase().includes(mesasBusquedaActual.toLowerCase())
                      || m.prof.toLowerCase().includes(mesasBusquedaActual.toLowerCase());
     return matchEstado && matchBusqueda;
@@ -614,12 +570,12 @@ function iconoColorFondo(nombre) {
 }
 
 function renderMesas() {
-  var lista       = mesasFiltradas();
-  var total       = lista.length;
+  var lista        = mesasFiltradas();
+  var total        = lista.length;
   var totalPaginas = Math.max(1, Math.ceil(total / mesasPorPagina));
   if (mesasPaginaActual > totalPaginas) mesasPaginaActual = 1;
-  var desde = (mesasPaginaActual - 1) * mesasPorPagina;
-  var hasta = Math.min(desde + mesasPorPagina, total);
+  var desde  = (mesasPaginaActual - 1) * mesasPorPagina;
+  var hasta  = Math.min(desde + mesasPorPagina, total);
   var pagina = lista.slice(desde, hasta);
 
   var tbody = document.getElementById('tabla-mesas-body');
@@ -634,8 +590,7 @@ function renderMesas() {
         '<div class="mesa-icono" style="background:' + ic.bg + ';color:' + ic.color + ';">' +
           '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">' +
           '<rect x="2" y="3" width="12" height="11" rx="1"/><path d="M5 3V1M11 3V1M2 7h12"/></svg>' +
-        '</div>' +
-        m.nombre +
+        '</div>' + m.nombre +
       '</div></td>' +
       '<td>' + m.fecha + '</td>' +
       '<td>' + m.horario + '</td>' +
@@ -649,19 +604,16 @@ function renderMesas() {
         '<path d="M10 14v-1a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v1"/>' +
         '<circle cx="5.5" cy="5" r="3"/>' +
         '<path d="M13 14v-1a3 3 0 0 0-2-2.83M11 4a3 3 0 0 1 0 5.66"/>' +
-        '</svg>' +
-        m.alumnos +
+        '</svg>' + m.alumnos +
       '</div></td>';
     tbody.appendChild(tr);
   });
 
-  /* Info paginación */
   var info = document.getElementById('mesas-paginacion-info');
   if (info) info.textContent = total === 0
     ? 'Sin resultados'
     : 'Mostrando ' + (desde + 1) + ' a ' + hasta + ' de ' + total + ' mesas';
 
-  /* Botones paginación */
   var cont = document.getElementById('mesas-paginacion-botones');
   if (!cont) return;
   cont.innerHTML = '';
@@ -714,180 +666,268 @@ document.addEventListener('input', function(e) {
   }
 });
 
+
+/* ===== DATOS DE ALUMNOS INSCRIPTOS ===== */
+var alumnos = [
+  { nombre:'Lucía Rodríguez',    iniciales:'LR', color:'#f08a3c', dni:'45.678.901', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripta', nota:9  },
+  { nombre:'Martín Pérez',       iniciales:'MP', color:'#4a8cf0', dni:'46.123.456', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripto', nota:6  },
+  { nombre:'Carlos Flores',      iniciales:'CF', color:'#4acf7a', dni:'44.987.654', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripto', nota:7  },
+  { nombre:'Valentina González', iniciales:'VG', color:'#9b59b6', dni:'47.234.567', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripta', nota:8  },
+  { nombre:'Ana Suárez',         iniciales:'AS', color:'#4acf7a', dni:'45.111.222', anio:'4° Año', materia:'Física',     turno:'Mañana', estado:'Inscripta', nota:3  },
+  { nombre:'Roberto Díaz',       iniciales:'RD', color:'#f08a3c', dni:'46.555.333', anio:'4° Año', materia:'Física',     turno:'Tarde',  estado:'Inscripto', nota:5  },
+  { nombre:'Juan López',         iniciales:'JL', color:'#9b59b6', dni:'47.888.999', anio:'5° Año', materia:'Álgebra',    turno:'Tarde',  estado:'Inscripto', nota:'—' },
+  { nombre:'Sofía Martínez',     iniciales:'SM', color:'#e74c3c', dni:'48.012.345', anio:'5° Año', materia:'Álgebra',    turno:'Mañana', estado:'Inscripta', nota:'—' },
+  { nombre:'Diego Romero',       iniciales:'DR', color:'#4a8cf0', dni:'45.321.654', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripto', nota:4  },
+  { nombre:'Camila Torres',      iniciales:'CT', color:'#f08a3c', dni:'46.789.012', anio:'4° Año', materia:'Física',     turno:'Tarde',  estado:'Inscripta', nota:9  },
+  { nombre:'Nicolás Herrera',    iniciales:'NH', color:'#4acf7a', dni:'47.456.789', anio:'5° Año', materia:'Álgebra',    turno:'Mañana', estado:'Inscripto', nota:6  },
+  { nombre:'Florencia Vega',     iniciales:'FV', color:'#9b59b6', dni:'48.123.456', anio:'5° Año', materia:'Álgebra',    turno:'Tarde',  estado:'Inscripta', nota:7  },
+];
+
+/* ===== DATOS ALUMNOS DADOS DE BAJA ===== */
+var alumnosBaja = [
+  { nombre:'Tomás Aguirre',    iniciales:'TA', color:'#e74c3c', dni:'44.001.111', anio:'3° Año', materia:'Química',     turno:'Mañana', motivo:'Solicitud familiar'  },
+  { nombre:'Paula Romero',     iniciales:'PR', color:'#9b59b6', dni:'45.002.222', anio:'4° Año', materia:'Historia',    turno:'Tarde',  motivo:'Traslado de escuela' },
+  { nombre:'Emilio Fernández', iniciales:'EF', color:'#4a8cf0', dni:'46.003.333', anio:'5° Año', materia:'Inglés',      turno:'Tarde',  motivo:'Solicitud familiar'  },
+  { nombre:'Rocío Méndez',     iniciales:'RM', color:'#f08a3c', dni:'47.004.444', anio:'3° Año', materia:'Geografía',   turno:'Mañana', motivo:'Médica'              },
+  { nombre:'Ignacio Ríos',     iniciales:'IR', color:'#4acf7a', dni:'48.005.555', anio:'4° Año', materia:'Biología',    turno:'Tarde',  motivo:'Traslado de escuela' },
+  { nombre:'Marta Castillo',   iniciales:'MC', color:'#e74c3c', dni:'44.006.666', anio:'5° Año', materia:'Filosofía',   turno:'Mañana', motivo:'Solicitud familiar'  },
+  { nombre:'Facundo Pereyra',  iniciales:'FP', color:'#4a8cf0', dni:'45.007.777', anio:'3° Año', materia:'Lengua',      turno:'Tarde',  motivo:'Médica'              },
+  { nombre:'Valeria Suárez',   iniciales:'VS', color:'#9b59b6', dni:'46.008.888', anio:'4° Año', materia:'Informática', turno:'Mañana', motivo:'Solicitud familiar'  },
+  { nombre:'Leandro Torres',   iniciales:'LT', color:'#f08a3c', dni:'47.009.999', anio:'5° Año', materia:'Matemática',  turno:'Tarde',  motivo:'Traslado de escuela' },
+  { nombre:'Daniela López',    iniciales:'DL', color:'#4acf7a', dni:'48.010.000', anio:'3° Año', materia:'Física',      turno:'Tarde',  motivo:'Médica'              },
+  { nombre:'Hernán García',    iniciales:'HG', color:'#e74c3c', dni:'44.011.111', anio:'4° Año', materia:'Ed. Física',  turno:'Mañana', motivo:'Solicitud familiar'  },
+  { nombre:'Natalia Vega',     iniciales:'NV', color:'#4a8cf0', dni:'45.012.222', anio:'5° Año', materia:'Química',     turno:'Tarde',  motivo:'Traslado de escuela' },
+];
+
+var paginaActual   = 1;
+var porPagina      = 10;
+var filtroActual   = 'todas';
+var busquedaActual = '';
+var paginaBaja     = 1;
+var porPaginaBaja  = 10;
+
+
+/* ===== SWITCH INSCRIPTOS / BAJA ===== */
+function mostrarTablaAlumnos(tipo) {
+  var cardIns  = document.getElementById('card-inscriptos');
+  var cardBaja = document.getElementById('card-baja');
+  var wrapIns  = document.getElementById('tabla-wrap-inscriptos');
+  var wrapBaja = document.getElementById('tabla-wrap-baja');
+  var toolbar  = document.getElementById('toolbar-inscriptos');
+
+  if (tipo === 'baja') {
+    cardIns.classList.remove('card--activo');
+    cardBaja.classList.add('card--activo');
+    wrapIns.style.display  = 'none';
+    wrapBaja.style.display = 'block';
+    toolbar.style.display  = 'none';
+    renderTablaBaja();
+  } else {
+    cardBaja.classList.remove('card--activo');
+    cardIns.classList.add('card--activo');
+    wrapBaja.style.display = 'none';
+    wrapIns.style.display  = 'block';
+    toolbar.style.display  = 'flex';
+    renderTabla();
+  }
+}
+
+
+/* ===== RENDER TABLA BAJA ===== */
+function renderTablaBaja() {
+  var total        = alumnosBaja.length;
+  var totalPaginas = Math.max(1, Math.ceil(total / porPaginaBaja));
+  if (paginaBaja > totalPaginas) paginaBaja = 1;
+  var desde  = (paginaBaja - 1) * porPaginaBaja;
+  var hasta  = Math.min(desde + porPaginaBaja, total);
+  var pagina = alumnosBaja.slice(desde, hasta);
+
+  var tbody = document.getElementById('tabla-baja-body');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  pagina.forEach(function(a) {
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><div class="tabla-alumno-celda">' +
+        '<div class="nota-row__avatar" style="background:' + a.color + ';width:32px;height:32px;font-size:11px;">' + a.iniciales + '</div>' +
+        '<span>' + a.nombre + '</span>' +
+      '</div></td>' +
+      '<td>' + a.dni + '</td>' +
+      '<td>' + a.anio + '</td>' +
+      '<td><span class="chip chip--gris">' + a.materia + '</span></td>' +
+      '<td>' + a.turno + '</td>' +
+      '<td><span class="estado-badge estado-badge--baja">' +
+        '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><line x1="2" y1="8" x2="14" y2="8"/></svg>' +
+        ' Baja' +
+      '</span></td>' +
+      '<td><span style="font-size:12px;color:#7a5a45;">' + a.motivo + '</span></td>';
+    tbody.appendChild(tr);
+  });
+
+  var info = document.getElementById('paginacion-info-baja');
+  if (info) info.textContent = 'Mostrando ' + (desde + 1) + ' a ' + hasta + ' de ' + total + ' alumnos dados de baja';
+
+  var cont = document.getElementById('paginacion-botones-baja');
+  if (!cont) return;
+  cont.innerHTML = '';
+
+  var btnAnt = document.createElement('button');
+  btnAnt.className = 'pag-btn' + (paginaBaja === 1 ? ' pag-btn--dis' : '');
+  btnAnt.textContent = 'Anterior';
+  btnAnt.disabled = paginaBaja === 1;
+  btnAnt.onclick = function() { paginaBaja--; renderTablaBaja(); };
+  cont.appendChild(btnAnt);
+
+  for (var i = 1; i <= totalPaginas; i++) {
+    (function(num) {
+      var b = document.createElement('button');
+      b.className = 'pag-btn' + (num === paginaBaja ? ' pag-btn--activo' : '');
+      b.textContent = num;
+      b.onclick = function() { paginaBaja = num; renderTablaBaja(); };
+      cont.appendChild(b);
+    })(i);
+  }
+
+  var btnSig = document.createElement('button');
+  btnSig.className = 'pag-btn' + (paginaBaja === totalPaginas ? ' pag-btn--dis' : '');
+  btnSig.textContent = 'Siguiente';
+  btnSig.disabled = paginaBaja === totalPaginas;
+  btnSig.onclick = function() { paginaBaja++; renderTablaBaja(); };
+  cont.appendChild(btnSig);
+}
+
+
+/* ===== FILTRO MATERIA SELECT ===== */
+function cambiarMateriaAlumno(valor) {
+  filtroActual = valor;
+  paginaActual = 1;
+  renderTabla();
+}
+
+function alumnosFiltrados() {
+  return alumnos.filter(function(a) {
+    var matchMateria  = filtroActual === 'todas' || a.materia === filtroActual;
+    var matchBusqueda = a.nombre.toLowerCase().includes(busquedaActual.toLowerCase());
+    return matchMateria && matchBusqueda;
+  });
+}
+
+function colorMateria(m) {
+  if (m === 'Matemática') return 'chip--naranja';
+  if (m === 'Física')     return 'chip--azul';
+  if (m === 'Álgebra')    return 'chip--verde';
+  return 'chip--gris';
+}
+
+function renderTabla() {
+  var lista        = alumnosFiltrados();
+  var total        = lista.length;
+  var totalPaginas = Math.ceil(total / porPagina);
+  if (paginaActual > totalPaginas) paginaActual = 1;
+  var desde  = (paginaActual - 1) * porPagina;
+  var hasta  = Math.min(desde + porPagina, total);
+  var pagina = lista.slice(desde, hasta);
+
+  var tbody = document.getElementById('tabla-alumnos-body');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+
+  pagina.forEach(function(a, idx) {
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><div class="tabla-alumno-celda">' +
+        '<div class="nota-row__avatar" style="background:' + a.color + ';width:32px;height:32px;font-size:11px;">' + a.iniciales + '</div>' +
+        '<span>' + a.nombre + '</span>' +
+      '</div></td>' +
+      '<td>' + a.dni + '</td>' +
+      '<td>' + a.anio + '</td>' +
+      '<td><span class="chip ' + colorMateria(a.materia) + '">' + a.materia + '</span></td>' +
+      '<td>' + a.turno + '</td>' +
+      '<td><span class="estado-badge">' +
+        '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4 4 8-8"/></svg>' +
+        ' ' + a.estado +
+      '</span></td>' +
+      '<td><button class="btn-ver" onclick="abrirModal(' + (desde + idx) + ', \'' + filtroActual + '\', \'' + busquedaActual + '\')">Ver</button></td>';
+    tbody.appendChild(tr);
+  });
+
+  var info = document.getElementById('paginacion-info');
+  if (info) info.textContent = total === 0
+    ? 'Sin resultados'
+    : 'Mostrando ' + (desde + 1) + ' a ' + hasta + ' de ' + total + ' alumnos inscriptos';
+
+  var cont = document.getElementById('paginacion-botones');
+  if (!cont) return;
+  cont.innerHTML = '';
+
+  var btnAnterior = document.createElement('button');
+  btnAnterior.className = 'pag-btn' + (paginaActual === 1 ? ' pag-btn--dis' : '');
+  btnAnterior.textContent = 'Anterior';
+  btnAnterior.disabled = paginaActual === 1;
+  btnAnterior.onclick = function() { paginaActual--; renderTabla(); };
+  cont.appendChild(btnAnterior);
+
+  for (var i = 1; i <= totalPaginas; i++) {
+    (function(num) {
+      var b = document.createElement('button');
+      b.className = 'pag-btn' + (num === paginaActual ? ' pag-btn--activo' : '');
+      b.textContent = num;
+      b.onclick = function() { paginaActual = num; renderTabla(); };
+      cont.appendChild(b);
+    })(i);
+  }
+
+  var btnSig = document.createElement('button');
+  btnSig.className = 'pag-btn' + (paginaActual === totalPaginas || totalPaginas === 0 ? ' pag-btn--dis' : '');
+  btnSig.textContent = 'Siguiente';
+  btnSig.disabled = paginaActual === totalPaginas || totalPaginas === 0;
+  btnSig.onclick = function() { paginaActual++; renderTabla(); };
+  cont.appendChild(btnSig);
+}
+
+/* Buscador alumnos */
+document.addEventListener('input', function(e) {
+  if (e.target.id === 'buscador-alumno') {
+    busquedaActual = e.target.value;
+    paginaActual = 1;
+    renderTabla();
+  }
+});
+
+/* Modal */
+function abrirModal(idxGlobal, filtro, busqueda) {
+  var lista = alumnos.filter(function(a) {
+    var matchMateria  = filtro === 'todas' || a.materia === filtro;
+    var matchBusqueda = a.nombre.toLowerCase().includes(busqueda.toLowerCase());
+    return matchMateria && matchBusqueda;
+  });
+  var a = lista[idxGlobal];
+  if (!a) return;
+  document.getElementById('modal-avatar').textContent       = a.iniciales;
+  document.getElementById('modal-avatar').style.background  = a.color;
+  document.getElementById('modal-nombre').textContent       = a.nombre;
+  document.getElementById('modal-dni').textContent          = 'DNI: ' + a.dni;
+  document.getElementById('modal-materia').textContent      = a.materia;
+  document.getElementById('modal-anio').textContent         = a.anio;
+  document.getElementById('modal-turno').textContent        = a.turno;
+  var notaEl = document.getElementById('modal-nota');
+  notaEl.textContent = a.nota;
+  notaEl.style.color = typeof a.nota === 'number' ? '#f08a3c' : '#7a5a45';
+  document.getElementById('modal-overlay').classList.add('modal-overlay--activo');
+}
+
+function cerrarModal() {
+  document.getElementById('modal-overlay').classList.remove('modal-overlay--activo');
+}
+
 /* Llamar al cargar */
 window.addEventListener('load', function() {
-  renderTabla();   /* alumnos — ya existía */
-  renderMesas();   /* mesas   — nuevo      */
-}); 
-
-
-/* ===== DATOS DE ALUMNOS ===== */
-  var alumnos = [
-    { nombre:'Lucía Rodríguez',    iniciales:'LR', color:'#f08a3c', dni:'45.678.901', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripta', nota:9  },
-    { nombre:'Martín Pérez',       iniciales:'MP', color:'#4a8cf0', dni:'46.123.456', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripto', nota:6  },
-    { nombre:'Carlos Flores',      iniciales:'CF', color:'#4acf7a', dni:'44.987.654', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripto', nota:7  },
-    { nombre:'Valentina González', iniciales:'VG', color:'#9b59b6', dni:'47.234.567', anio:'4° Año', materia:'Matemática', turno:'Tarde',  estado:'Inscripta', nota:8  },
-    { nombre:'Ana Suárez',         iniciales:'AS', color:'#4acf7a', dni:'45.111.222', anio:'4° Año', materia:'Física',     turno:'Mañana', estado:'Inscripta', nota:3  },
-    { nombre:'Roberto Díaz',       iniciales:'RD', color:'#f08a3c', dni:'46.555.333', anio:'4° Año', materia:'Física',     turno:'Tarde',  estado:'Inscripto', nota:5  },
-    { nombre:'Juan López',         iniciales:'JL', color:'#9b59b6', dni:'47.888.999', anio:'5° Año', materia:'Álgebra',   turno:'Tarde',  estado:'Inscripto', nota:'—' },
-    { nombre:'Sofía Martínez',     iniciales:'SM', color:'#e74c3c', dni:'48.012.345', anio:'5° Año', materia:'Álgebra',   turno:'Mañana', estado:'Inscripta', nota:'—' },
-    { nombre:'Diego Romero',       iniciales:'DR', color:'#4a8cf0', dni:'45.321.654', anio:'4° Año', materia:'Matemática', turno:'Tarde', estado:'Inscripto', nota:4  },
-    { nombre:'Camila Torres',      iniciales:'CT', color:'#f08a3c', dni:'46.789.012', anio:'4° Año', materia:'Física',    turno:'Tarde',  estado:'Inscripta', nota:9  },
-    { nombre:'Nicolás Herrera',    iniciales:'NH', color:'#4acf7a', dni:'47.456.789', anio:'5° Año', materia:'Álgebra',   turno:'Mañana', estado:'Inscripto', nota:6  },
-    { nombre:'Florencia Vega',     iniciales:'FV', color:'#9b59b6', dni:'48.123.456', anio:'5° Año', materia:'Álgebra',   turno:'Tarde',  estado:'Inscripta', nota:7  },
-  ];
-
-  var paginaActual = 1;
-  var porPagina = 10;
-  var filtroActual = 'todas';
-  var busquedaActual = '';
-
-  function alumnosFiltrados() {
-    return alumnos.filter(function(a) {
-      var matchMateria = filtroActual === 'todas' || a.materia === filtroActual;
-      var matchBusqueda = a.nombre.toLowerCase().includes(busquedaActual.toLowerCase());
-      return matchMateria && matchBusqueda;
-    });
-  }
-
-  function colorMateria(m) {
-    if (m === 'Matemática') return 'chip--naranja';
-    if (m === 'Física')     return 'chip--azul';
-    return 'chip--verde';
-  }
-
-  function renderTabla() {
-    var lista = alumnosFiltrados();
-    var total = lista.length;
-    var totalPaginas = Math.ceil(total / porPagina);
-    if (paginaActual > totalPaginas) paginaActual = 1;
-    var desde = (paginaActual - 1) * porPagina;
-    var hasta = Math.min(desde + porPagina, total);
-    var pagina = lista.slice(desde, hasta);
-
-    var tbody = document.getElementById('tabla-alumnos-body');
-    if (!tbody) return;
-    tbody.innerHTML = '';
-
-    pagina.forEach(function(a, idx) {
-      var tr = document.createElement('tr');
-      tr.innerHTML =
-        '<td><div class="tabla-alumno-celda">' +
-          '<div class="nota-row__avatar" style="background:' + a.color + ';width:32px;height:32px;font-size:11px;">' + a.iniciales + '</div>' +
-          '<span>' + a.nombre + '</span>' +
-        '</div></td>' +
-        '<td>' + a.dni + '</td>' +
-        '<td>' + a.anio + '</td>' +
-        '<td><span class="chip ' + colorMateria(a.materia) + '">' + a.materia + '</span></td>' +
-        '<td>' + a.turno + '</td>' +
-        '<td><span class="estado-badge">' +
-          '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4 4 8-8"/></svg>' +
-          ' ' + a.estado +
-        '</span></td>' +
-        '<td><button class="btn-ver" onclick="abrirModal(' + (desde + idx) + ', \'' + filtroActual + '\', \'' + busquedaActual + '\')">Ver</button></td>';
-      tbody.appendChild(tr);
-    });
-
-    /* Info paginación */
-    var info = document.getElementById('paginacion-info');
-    if (info) info.textContent = total === 0
-      ? 'Sin resultados'
-      : 'Mostrando ' + (desde + 1) + ' a ' + hasta + ' de ' + total + ' alumnos inscriptos';
-
-    /* Botones paginación */
-    var cont = document.getElementById('paginacion-botones');
-    if (!cont) return;
-    cont.innerHTML = '';
-
-    var btnAnterior = document.createElement('button');
-    btnAnterior.className = 'pag-btn' + (paginaActual === 1 ? ' pag-btn--dis' : '');
-    btnAnterior.textContent = 'Anterior';
-    btnAnterior.disabled = paginaActual === 1;
-    btnAnterior.onclick = function() { paginaActual--; renderTabla(); };
-    cont.appendChild(btnAnterior);
-
-    for (var i = 1; i <= totalPaginas; i++) {
-      (function(num) {
-        var b = document.createElement('button');
-        b.className = 'pag-btn' + (num === paginaActual ? ' pag-btn--activo' : '');
-        b.textContent = num;
-        b.onclick = function() { paginaActual = num; renderTabla(); };
-        cont.appendChild(b);
-      })(i);
-    }
-
-    var btnSig = document.createElement('button');
-    btnSig.className = 'pag-btn' + (paginaActual === totalPaginas || totalPaginas === 0 ? ' pag-btn--dis' : '');
-    btnSig.textContent = 'Siguiente';
-    btnSig.disabled = paginaActual === totalPaginas || totalPaginas === 0;
-    btnSig.onclick = function() { paginaActual++; renderTabla(); };
-    cont.appendChild(btnSig);
-  }
-
-  /* Filtros */
-  document.addEventListener('click', function(e) {
-    if (e.target.closest('.filtro-btn')) {
-      var btn = e.target.closest('.filtro-btn');
-      document.querySelectorAll('.filtro-btn').forEach(function(b) { b.classList.remove('filtro-btn--activo'); });
-      btn.classList.add('filtro-btn--activo');
-      filtroActual = btn.dataset.materia;
-      paginaActual = 1;
-      renderTabla();
-    }
-  });
-
-  /* Buscador */
-  document.addEventListener('input', function(e) {
-    if (e.target.id === 'buscador-alumno') {
-      busquedaActual = e.target.value;
-      paginaActual = 1;
-      renderTabla();
-    }
-  });
-
-  /* Modal */
-  var _listaModal = [];
-  function abrirModal(idxGlobal, filtro, busqueda) {
-    var lista = alumnos.filter(function(a) {
-      var matchMateria = filtro === 'todas' || a.materia === filtro;
-      var matchBusqueda = a.nombre.toLowerCase().includes(busqueda.toLowerCase());
-      return matchMateria && matchBusqueda;
-    });
-    var a = lista[idxGlobal];
-    if (!a) return;
-    document.getElementById('modal-avatar').textContent = a.iniciales;
-    document.getElementById('modal-avatar').style.background = a.color;
-    document.getElementById('modal-nombre').textContent = a.nombre;
-    document.getElementById('modal-dni').textContent = 'DNI: ' + a.dni;
-    document.getElementById('modal-materia').textContent = a.materia;
-    document.getElementById('modal-anio').textContent = a.anio;
-    document.getElementById('modal-turno').textContent = a.turno;
-    var notaEl = document.getElementById('modal-nota');
-    notaEl.textContent = a.nota;
-    notaEl.style.color = typeof a.nota === 'number' ? '#f08a3c' : '#7a5a45';
-    document.getElementById('modal-overlay').classList.add('modal-overlay--activo');
-  }
-
-  function cerrarModal() {
-    document.getElementById('modal-overlay').classList.remove('modal-overlay--activo');
-  }
-  
-  window.onload = function() {
-};
-
+  renderTabla();
+  renderMesas();
+});
 
 </script>
-
-<style>
-/* Celda alumnos en tabla de mesas */
-.alumnos-celda {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #c7a58c;
-  font-weight: 600;
-}
-</style>
 
 </body>
 </html>
