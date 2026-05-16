@@ -320,21 +320,6 @@
 
 
 
-
-
-<!-- ========== SECCIÓN REGISTRAR NOTAS (placeholder) ========== -->
-<div class="main-content page" id="page-notas">
-  <div class="page-header">
-    <h1 class="page-titulo">Registrar Notas</h1>
-    <div class="page-header__linea"></div>
-  </div>
-  <p style="color:#7a5a45; padding:10px 0;">Acá irá el registro de notas.</p>
-</div>
-
-
-
-
-
 <!-- ========== SECCIÓN MIS MATERIAS ========== -->
 <div class="main-content page" id="page-mis-materias">
   <div class="page-header">
@@ -950,6 +935,75 @@
 
 
 
+<!-- ========== SECCIÓN REGISTRAR NOTAS ========== -->
+<div class="main-content page" id="page-notas">
+  <div class="page-header">
+    <h1 class="page-titulo">Registrar Notas</h1>
+    <div class="page-header__linea"></div>
+    <button class="btn-campana" title="Notificaciones">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="btn-campana__dot"></span>
+    </button>
+  </div>
+
+  <!-- SELECTOR MATERIA -->
+  <div class="notas-selector-wrap">
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <label class="notas-label">Materia</label>
+      <select id="notas-materia-select" class="tema-select" onchange="renderNotas()">
+        <option value="Matemática">Matemática · 4° Año · 04 ABR 2026</option>
+        <option value="Física">Física · 4° Año · 18 ABR 2026</option>
+        <option value="Álgebra">Álgebra · 5° Año · 02 MAY 2026</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- LEYENDA -->
+  <div class="notas-leyenda">
+    <span class="notas-leyenda__item">
+      <span class="notas-leyenda__dot" style="background:#4acf7a;"></span>
+      Aprobado (≥ 6)
+    </span>
+    <span class="notas-leyenda__item">
+      <span class="notas-leyenda__dot" style="background:#cf4a4a;"></span>
+      Desaprobado (< 5)
+    </span>
+    <span class="notas-leyenda__item">
+      <span class="notas-leyenda__dot" style="background:#7a5a45;"></span>
+      Sin nota
+    </span>
+  </div>
+
+  <!-- TABLA DE NOTAS -->
+  <div class="notas-tabla-wrap">
+    <div class="notas-tabla-header" id="notas-tabla-header">
+      <!-- Generado por JS -->
+    </div>
+    <table class="alumnos-tabla">
+      <thead>
+        <tr>
+          <th>Alumno</th>
+          <th>DNI</th>
+          <th>Turno</th>
+          <th>Nota (1-10)</th>
+          <th>Estado</th>
+          <th>Observaciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-notas-body"></tbody>
+    </table>
+
+    <!-- RESUMEN -->
+    <div class="notas-resumen" id="notas-resumen"></div>
+  </div>
+
+</div>
+
+
+
 
 <!-- ========== SECCIÓN MI PERFIL ========== -->
 <div class="main-content page" id="page-perfil">
@@ -1397,6 +1451,144 @@ function mostrarToastAgregado() {
     _origMostrar(pageId);
     if (pageId === 'examenes') renderExamenes();
   };
+
+
+
+  /* ===== REGISTRAR NOTAS ===== */
+  var notasData = {
+    'Matemática': [
+      { nombre:'Lucía Rodríguez',   iniciales:'LR', color:'#f08a3c', dni:'45.678.901', turno:'Tarde',  nota:9,  obs:'Excelente desempeño' },
+      { nombre:'Martín Pérez',      iniciales:'MP', color:'#4a8cf0', dni:'46.123.456', turno:'Tarde',  nota:6,  obs:'' },
+      { nombre:'Carlos Flores',     iniciales:'CF', color:'#4acf7a', dni:'44.987.654', turno:'Tarde',  nota:4,  obs:'Justo el mínimo' },
+      { nombre:'Valentina González',iniciales:'VG', color:'#9b59b6', dni:'47.234.567', turno:'Tarde',  nota:7,  obs:'' },
+      { nombre:'Diego Romero',      iniciales:'DR', color:'#4a8cf0', dni:'45.321.654', turno:'Tarde',  nota:null, obs:'' },
+    ],
+    'Física': [
+      { nombre:'Ana Suárez',   iniciales:'AS', color:'#4acf7a', dni:'45.111.222', turno:'Mañana', nota:3,  obs:'Necesita refuerzo' },
+      { nombre:'Roberto Díaz', iniciales:'RD', color:'#f08a3c', dni:'46.555.333', turno:'Tarde',  nota:5,  obs:'' },
+      { nombre:'Camila Torres',iniciales:'CT', color:'#f08a3c', dni:'46.789.012', turno:'Tarde',  nota:9,  obs:'' },
+    ],
+    'Álgebra': [
+      { nombre:'Juan López',      iniciales:'JL', color:'#9b59b6', dni:'47.888.999', turno:'Tarde',  nota:null, obs:'' },
+      { nombre:'Sofía Martínez',  iniciales:'SM', color:'#e74c3c', dni:'48.012.345', turno:'Mañana', nota:null, obs:'' },
+      { nombre:'Nicolás Herrera', iniciales:'NH', color:'#4acf7a', dni:'47.456.789', turno:'Mañana', nota:6,  obs:'' },
+      { nombre:'Florencia Vega',  iniciales:'FV', color:'#9b59b6', dni:'48.123.456', turno:'Tarde',  nota:7,  obs:'' },
+    ]
+  };
+
+  function estadoNota(nota) {
+    if (nota === null || nota === '') return { label:'Sin nota', clase:'estado-sin-nota', icon:'—' };
+    var n = parseInt(nota);
+    if (n >= 6) return { label:'Aprobado', clase:'estado-aprobado-nota', icon:'✓' };
+    if (n === 5) return { label:'Regular', clase:'estado-regular-nota', icon:'~' };
+    return { label:'Desaprobado', clase:'estado-desaprobado-nota', icon:'✕' };
+  }
+
+  function renderNotas() {
+    var materia = document.getElementById('notas-materia-select').value;
+    var alumnos = notasData[materia] || [];
+
+    /* Header */
+    var headerEl = document.getElementById('notas-tabla-header');
+    var tituloMateria = materia + ' · Examen Previa · ';
+    var exFecha = { 'Matemática':'04 ABR 2026', 'Física':'18 ABR 2026', 'Álgebra':'02 MAY 2026' };
+    var iconMateria = materia === 'Matemática'
+      ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/><path d="M5 5h6M5 8h6M5 11h4"/></svg>'
+      : materia === 'Física'
+      ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2"/></svg>'
+      : '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/><path d="M5 5h6M5 8h4M5 11h3"/></svg>';
+
+    headerEl.innerHTML =
+      '<div class="notas-tabla-titulo">' +
+        iconMateria +
+        '<span>' + tituloMateria + exFecha[materia] + '</span>' +
+      '</div>' +
+      '<span class="notas-badge-alumnos">' + alumnos.length + ' alumnos</span>';
+
+    /* Tbody */
+    var tbody = document.getElementById('tabla-notas-body');
+    tbody.innerHTML = '';
+    alumnos.forEach(function(a, idx) {
+      var estado = estadoNota(a.nota);
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><div class="tabla-alumno-celda">' +
+          '<div class="nota-row__avatar" style="background:' + a.color + ';width:32px;height:32px;font-size:11px;">' + a.iniciales + '</div>' +
+          '<span style="color:#f3c3a3;font-weight:500;">' + a.nombre + '</span>' +
+        '</div></td>' +
+        '<td>' + a.dni + '</td>' +
+        '<td>' + a.turno + '</td>' +
+        '<td>' +
+          '<input type="number" min="1" max="10" class="nota-input" value="' + (a.nota !== null ? a.nota : '') + '" ' +
+          'placeholder="—" data-materia="' + materia + '" data-idx="' + idx + '" ' +
+          'onchange="actualizarNota(this)" oninput="actualizarNota(this)">' +
+        '</td>' +
+        '<td><span class="nota-estado ' + estado.clase + '">' + estado.icon + ' ' + estado.label + '</span></td>' +
+        '<td><input type="text" class="obs-input" value="' + a.obs + '" placeholder="Opcional..." ' +
+          'data-materia="' + materia + '" data-idx="' + idx + '" ' +
+          'onchange="actualizarObs(this)"></td>';
+      tbody.appendChild(tr);
+    });
+
+    renderResumen(materia);
+  }
+
+  function actualizarNota(input) {
+    var materia = input.dataset.materia;
+    var idx = parseInt(input.dataset.idx);
+    var val = input.value.trim();
+    notasData[materia][idx].nota = val === '' ? null : parseInt(val);
+    /* actualizar estado en la misma fila */
+    var estado = estadoNota(notasData[materia][idx].nota);
+    var estadoEl = input.closest('tr').querySelector('.nota-estado');
+    estadoEl.className = 'nota-estado ' + estado.clase;
+    estadoEl.textContent = estado.icon + ' ' + estado.label;
+    renderResumen(materia);
+  }
+
+  function actualizarObs(input) {
+    var materia = input.dataset.materia;
+    var idx = parseInt(input.dataset.idx);
+    notasData[materia][idx].obs = input.value;
+  }
+
+  function renderResumen(materia) {
+    var alumnos = notasData[materia] || [];
+    var aprobados = alumnos.filter(function(a) { return a.nota !== null && a.nota >= 6; }).length;
+    var desaprobados = alumnos.filter(function(a) { return a.nota !== null && a.nota < 6; }).length;
+    var sinNota = alumnos.filter(function(a) { return a.nota === null; }).length;
+    var total = alumnos.length;
+    var conNota = alumnos.filter(function(a) { return a.nota !== null; });
+    var promedio = conNota.length > 0
+      ? (conNota.reduce(function(s,a){ return s + a.nota; }, 0) / conNota.length).toFixed(1)
+      : '—';
+
+    var resEl = document.getElementById('notas-resumen');
+    resEl.innerHTML =
+      '<div class="notas-resumen-card">' +
+        '<span class="notas-resumen-label">Aprobados</span>' +
+        '<span class="notas-resumen-val notas-resumen-val--verde">' + aprobados + ' / ' + total + '</span>' +
+        '<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#4acf7a" stroke-width="2"><path d="M2 8l4 4 8-8"/></svg>' +
+      '</div>' +
+      '<div class="notas-resumen-card">' +
+        '<span class="notas-resumen-label">Desaprobados</span>' +
+        '<span class="notas-resumen-val notas-resumen-val--rojo">' + desaprobados + ' / ' + total + '</span>' +
+        '<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#cf4a4a" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"/></svg>' +
+      '</div>' +
+      '<div class="notas-resumen-card">' +
+        '<span class="notas-resumen-label">Sin nota</span>' +
+        '<span class="notas-resumen-val notas-resumen-val--gris">' + sinNota + ' / ' + total + '</span>' +
+        '<svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="#7a5a45" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11v1"/></svg>' +
+      '</div>';
+  }
+
+  /* render al navegar */
+  var _origMostrar2 = mostrarPagina;
+  mostrarPagina = function(pageId) {
+    _origMostrar2(pageId);
+    if (pageId === 'notas') renderNotas();
+  };
+
 
 
   navegarA('inicio');
