@@ -489,7 +489,7 @@ body {
 }
 
 
-/*  CAMPANITA  */
+/* CAMPANITA */
 .page-header {
   position: relative;
   padding: 1.4rem 0 0;
@@ -528,6 +528,7 @@ body {
   background: #f08a3c;
   border-radius: 50%;
   border: 1px solid #1a0f0a;
+
 }
 
 /*  FILA DE NOTA  */
@@ -573,28 +574,6 @@ body {
 }
 
 /*========= SECCIÓN MESAS DE EXAMEN ============ */
-.btn-nueva-mesa {
-  position: absolute;
-  top: 1.2rem;
-  right: 50px;
-  background: #f08a3c;
-  border: none;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 9px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-family: 'Segoe UI', sans-serif;
-  transition: background .2s;
-}
-
-.btn-nueva-mesa:hover {
-  background: #ff9b4a;
-}
-
-
-
 /*  TABLA  */
 .mesas-tabla-wrap {
   background: #1a1410;

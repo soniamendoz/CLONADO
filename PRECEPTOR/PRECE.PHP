@@ -59,7 +59,6 @@
     <!-- Grupo personal -->
     <div class="nav__grupo">
       <p class="nav__seccion-titulo">Personal</p>
-
       <div class="nav__item" onclick="switchPage('mi-perfil', this)">
         <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
           <circle cx="8" cy="5" r="3"/>
@@ -85,7 +84,7 @@
         <div class="usuario__nombre">María García</div>
         <div class="usuario__rol">Preceptora · Turno Mañ... </div>
     </div>
-
+    
   </nav>  
   
 
@@ -286,7 +285,6 @@
       </svg>
       <span class="btn-campana__dot"></span>
     </button>
-    <button class="btn-nueva-mesa">+ Nueva Mesa</button>
   </div>
 
   <!-- TOOLBAR: FILTROS + BUSCADOR -->
@@ -324,6 +322,7 @@
           <th>Horario</th>
           <th>Estado</th>
           <th>Profesor a cargo</th>
+          <th>Alumnos inscriptos</th>
         </tr>
       </thead>
       <tbody id="tabla-mesas-body">
@@ -342,7 +341,7 @@
 <!-- ========== SECCIÓN ALUMNOS ========== -->
 <div class="main-content page" id="page-alumnos">
   <div class="page-header">
-    <h1 class="page-titulo">Alumnos Inscriptos</h1>
+    <h1 class="page-titulo">Alumnos</h1>
     <div class="page-header__linea"></div>
     <button class="btn-campana" title="Notificaciones">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
@@ -352,6 +351,44 @@
       <span class="btn-campana__dot"></span>
     </button>
   </div>
+
+
+  <!-- ESTADISTICAS -->
+<div class="grid-estadisticas">
+
+  <div class="card">
+    <div class="icono azul"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users-icon lucide-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos inscriptos</p>
+      <p class="numero">128</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icono rojo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-minus-icon lucide-user-minus"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="22" x2="16" y1="11" y2="11"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos dados de baja</p>
+      <p class="numero">12</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icono verde"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check-icon lucide-user-check"><path d="m16 11 2 2 4-4"/><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos presentados</p>
+      <p class="numero">95</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="icono violeta"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-star-icon lucide-circle-star"><circle cx="12" cy="12" r="10"/><path d="M11.051 7.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.867l-1.156-1.152a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/></svg></div>
+    <div>
+      <p class="titulo-card">Alumnos aprobados</p>
+      <p class="numero">78</p>
+    </div>
+   </div>
+
+</div>
 
   <!-- FILTROS + BUSCADOR -->
   <div class="alumnos-toolbar">
@@ -529,18 +566,18 @@ function switchPage(page, el) {
 
 /* ===== DATOS DE MESAS ===== */
 var mesas = [
-  { nombre:'Matemática',   fecha:'04 ABR 2026', horario:'08:00 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0' },
-  { nombre:'Física',       fecha:'18 ABR 2026', horario:'10:00 hs', estado:'Próxima',   prof:'Laura Benítez',   profIni:'LB', profColor:'#4acf7a' },
-  { nombre:'Álgebra',      fecha:'02 MAY 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Carlos Medina',   profIni:'CM', profColor:'#9b59b6' },
-  { nombre:'Historia',     fecha:'10 MAR 2026', horario:'11:00 hs', estado:'Finalizada',prof:'Ana Torres',      profIni:'AT', profColor:'#f08a3c' },
-  { nombre:'Química',      fecha:'15 MAR 2026', horario:'08:30 hs', estado:'Finalizada',prof:'Marcos Sosa',     profIni:'MS', profColor:'#e74c3c' },
-  { nombre:'Geografía',    fecha:'20 MAR 2026', horario:'09:30 hs', estado:'Finalizada',prof:'Patricia Vega',   profIni:'PV', profColor:'#4acf7a' },
-  { nombre:'Biología',     fecha:'25 MAR 2026', horario:'10:00 hs', estado:'Finalizada',prof:'Roberto Díaz',    profIni:'RD', profColor:'#4a8cf0' },
-  { nombre:'Lengua',       fecha:'01 MAR 2026', horario:'08:00 hs', estado:'Finalizada',prof:'Sofía Herrera',   profIni:'SH', profColor:'#f08a3c' },
-  { nombre:'Filosofía',    fecha:'28 JUN 2026', horario:'11:30 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0' },
-  { nombre:'Inglés',       fecha:'10 JUL 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Mónica Peralta',  profIni:'MP', profColor:'#9b59b6' },
-  { nombre:'Informática',  fecha:'22 JUL 2026', horario:'14:00 hs', estado:'Próxima',   prof:'Lucas Ramos',     profIni:'LR', profColor:'#e74c3c' },
-  { nombre:'Ed. Física',   fecha:'12 FEB 2026', horario:'07:30 hs', estado:'Finalizada',prof:'Gustavo Nieve',   profIni:'GN', profColor:'#4acf7a' },
+  { nombre:'Matemática',   fecha:'04 ABR 2026', horario:'08:00 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0', alumnos:8  },
+  { nombre:'Física',       fecha:'18 ABR 2026', horario:'10:00 hs', estado:'Próxima',   prof:'Laura Benítez',   profIni:'LB', profColor:'#4acf7a', alumnos:6  },
+  { nombre:'Álgebra',      fecha:'02 MAY 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Carlos Medina',   profIni:'CM', profColor:'#9b59b6', alumnos:4  },
+  { nombre:'Historia',     fecha:'10 MAR 2026', horario:'11:00 hs', estado:'Finalizada',prof:'Ana Torres',      profIni:'AT', profColor:'#f08a3c', alumnos:11 },
+  { nombre:'Química',      fecha:'15 MAR 2026', horario:'08:30 hs', estado:'Finalizada',prof:'Marcos Sosa',     profIni:'MS', profColor:'#e74c3c', alumnos:9  },
+  { nombre:'Geografía',    fecha:'20 MAR 2026', horario:'09:30 hs', estado:'Finalizada',prof:'Patricia Vega',   profIni:'PV', profColor:'#4acf7a', alumnos:7  },
+  { nombre:'Biología',     fecha:'25 MAR 2026', horario:'10:00 hs', estado:'Finalizada',prof:'Roberto Díaz',    profIni:'RD', profColor:'#4a8cf0', alumnos:5  },
+  { nombre:'Lengua',       fecha:'01 MAR 2026', horario:'08:00 hs', estado:'Finalizada',prof:'Sofía Herrera',   profIni:'SH', profColor:'#f08a3c', alumnos:14 },
+  { nombre:'Filosofía',    fecha:'28 JUN 2026', horario:'11:30 hs', estado:'Próxima',   prof:'Daniel Ruiz',     profIni:'DR', profColor:'#4a8cf0', alumnos:3  },
+  { nombre:'Inglés',       fecha:'10 JUL 2026', horario:'09:00 hs', estado:'Próxima',   prof:'Mónica Peralta',  profIni:'MP', profColor:'#9b59b6', alumnos:10 },
+  { nombre:'Informática',  fecha:'22 JUL 2026', horario:'14:00 hs', estado:'Próxima',   prof:'Lucas Ramos',     profIni:'LR', profColor:'#e74c3c', alumnos:6  },
+  { nombre:'Ed. Física',   fecha:'12 FEB 2026', horario:'07:30 hs', estado:'Finalizada',prof:'Gustavo Nieve',   profIni:'GN', profColor:'#4acf7a', alumnos:8  },
 ];
 
 var mesasPaginaActual  = 1;
@@ -605,6 +642,14 @@ function renderMesas() {
       '<td><div class="prof-celda">' +
         '<div class="prof-avatar" style="background:' + m.profColor + ';">' + m.profIni + '</div>' +
         m.prof +
+      '</div></td>' +
+      '<td><div class="alumnos-celda">' +
+        '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.6;">' +
+        '<path d="M10 14v-1a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v1"/>' +
+        '<circle cx="5.5" cy="5" r="3"/>' +
+        '<path d="M13 14v-1a3 3 0 0 0-2-2.83M11 4a3 3 0 0 1 0 5.66"/>' +
+        '</svg>' +
+        m.alumnos +
       '</div></td>';
     tbody.appendChild(tr);
   });
@@ -832,6 +877,16 @@ window.addEventListener('load', function() {
 
 </script>
 
+<style>
+/* Celda alumnos en tabla de mesas */
+.alumnos-celda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c7a58c;
+  font-weight: 600;
+}
+</style>
 
 </body>
 </html>
