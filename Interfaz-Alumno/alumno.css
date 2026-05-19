@@ -194,7 +194,10 @@ body {
 
 /* ========== HEADER DE PÁGINA ========== */
 .page-header {
+<<<<<<< HEAD
   position: relative;
+=======
+>>>>>>> 100db45 (inicio)
   padding: 1.4rem 0 0;
   margin-bottom: 1.5rem;
 }
@@ -444,8 +447,19 @@ body {
 
 /* ========== SECCIÓN INICIO ========== */
 /* ========== CAMPANITA ========== */
+<<<<<<< HEAD
 
 .btn-campana {
+=======
+.page-header {
+  position: relative;
+  padding: 1.4rem 0 0;
+  margin-bottom: 1.5rem;
+}
+
+.btn-campana {
+  position: absolute;
+>>>>>>> 100db45 (inicio)
   top: 1.2rem;
   right: 0;
   background: #2a1508;
@@ -551,6 +565,7 @@ body {
 .nota-row__numero--media { color: #4a8cf0; }
 .nota-row__numero--baja  { color: #cf4a4a; }
 .nota-row__numero--sin   { color: #7a5a45; }
+<<<<<<< HEAD
 
 
 
@@ -911,3 +926,5 @@ body {
 .btn-inscribirse:hover {
   background: #104a25;
 }
+=======
+>>>>>>> 100db45 (inicio)
