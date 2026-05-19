@@ -300,28 +300,7 @@ body {
   color: #7a5a45;
 }
 
-/* ------------------------------------------------------------
-   SECCIÓN INICIO — Filtros (selector de curso)
-   ------------------------------------------------------------ */
-.filtros {
-  display: flex;
-  gap: 10px;
-}
 
-.select-curso {
-  background: #2a1a12;
-  border: 1px solid #3a2418;
-  color: #c7a58c;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 13px;
-  outline: none;
-}
-
-.select-curso:hover {
-  background: #3a2418;
-}
 
 /* ------------------------------------------------------------
    SECCIÓN INICIO — Grilla de tarjetas de estadísticas
@@ -516,7 +495,7 @@ body {
 .examen-row__sub {
   font-size: 11px;
   color: #7a5a45;
-} 
+}
 
 /* ------------------------------------------------------------
    CHIPS / BADGES de estado
@@ -546,12 +525,6 @@ body {
   padding: 9px 14px !important;
   box-shadow: 0 0 10px rgba(240, 138, 60, 0.15);
 }
-
-
-
-
-
-
 
 /* ============================================================
    ENCABEZADO GENÉRICO DE PÁGINA (page-header)
@@ -620,57 +593,6 @@ body {
 }
 
 /* ============================================================
-   SECCIÓN actividades — Fila de actividad individual
-   Muestra avatar del usuario, nombre, materia y estado.
-   ============================================================ */
-
-  .wrap { font-family: 'Segoe UI', sans-serif; background: transparent; padding: 0; color: #f3c3a3; }
-  .seccion-titulo-outer { font-size: 13px; font-weight: 700; color: #ebb283; margin: 0 0 12px; letter-spacing: .03em; display: flex; align-items: center; gap: 8px; }
-  .seccion-titulo-outer i { font-size: 16px; color: #f08a3c; }
-  .grilla-abajo {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.panel-b {
-  width: 100%;
-  background: #1a1410;
-  border: 1px solid #2a1a12;
-  border-radius: 12px;
-  padding: 1.1rem 1.3rem;
-}
-  .panel-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-  .panel-titulo { font-size: 13.5px; font-weight: 600; color: #f3c3a3; display: flex; align-items: center; gap: 7px; }
-  .panel-titulo i { font-size: 15px; color: #f08a3c; }
-  .ver-todo { font-size: 12px; color: #f08a3c; text-decoration: none; font-weight: 500; }
-  .ver-todo:hover { text-decoration: underline; }
-
-  /* Actividad */
-  .act-lista { display: flex; flex-direction: column; gap: 0; }
-  .act-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #2a1a12; position: relative; }
-  .act-row:last-child { border-bottom: none; padding-bottom: 0; }
-  .act-icono-wrap { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .act-icono-wrap i { font-size: 15px; }
-  .act-icono-wrap.naranja { background: #3a1d0c; color: #f08a3c; }
-  .act-icono-wrap.rojo    { background: #3a1515; color: #d46a4a; }
-  .act-icono-wrap.verde   { background: #0f302a; color: #4acf7a; }
-  .act-icono-wrap.azul    { background: #0c1a3a; color: #4a8cf0; }
-  .act-icono-wrap.violeta { background: #30203a; color: #a870d4; }
-  .act-body { flex: 1; }
-  .act-texto { font-size: 13px; color: #e8cdb8; line-height: 1.4; }
-  .act-texto strong { color: #f3c3a3; font-weight: 600; }
-  .act-tiempo { font-size: 11px; color: #7a5a45; margin-top: 2px; }
-  .act-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
-  .badge-naranja { background: #3a1d0c; color: #f08a3c; border: 1px solid #5a2e10; }
-  .badge-rojo    { background: #3a1515; color: #d46a4a; border: 1px solid #5a2e2e; }
-  .badge-verde   { background: #0c2a1a; color: #4acf7a; border: 1px solid #104a25; }
-  .badge-azul    { background: #0c1a3a; color: #4a8cf0; border: 1px solid #10295a; }
-  .badge-violeta { background: #2a1a3a; color: #a870d4; border: 1px solid #4a2a6a; }
-
-
-  /* ============================================================
    SECCIÓN MESAS DE EXAMEN — Tabla principal
    Muestra las mesas con columnas: materia, fecha, profesor,
    aula, estado, etc.
@@ -1383,3 +1305,96 @@ body {
   font-weight: 600;
   color: #f3c3a3;
 }
+
+  .wrap { font-family: 'Segoe UI', sans-serif; background: transparent; padding: 0; color: #f3c3a3; }
+  .seccion-titulo-outer { font-size: 13px; font-weight: 700; color: #ebb283; margin: 0 0 12px; letter-spacing: .03em; display: flex; align-items: center; gap: 8px; }
+  .seccion-titulo-outer i { font-size: 16px; color: #f08a3c; }
+ .grilla-abajo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.panel-b {
+  width: 100%;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+}
+  .panel-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .panel-titulo { font-size: 13.5px; font-weight: 600; color: #f3c3a3; display: flex; align-items: center; gap: 7px; }
+  .panel-titulo i { font-size: 15px; color: #f08a3c; }
+  .ver-todo { font-size: 12px; color: #f08a3c; text-decoration: none; font-weight: 500; }
+  .ver-todo:hover { text-decoration: underline; }
+
+  /* Actividad */
+  .act-lista { display: flex; flex-direction: column; gap: 0; }
+  .act-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #2a1a12; position: relative; }
+  .act-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .act-icono-wrap { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .act-icono-wrap i { font-size: 15px; }
+  .act-icono-wrap.naranja { background: #3a1d0c; color: #f08a3c; }
+  .act-icono-wrap.rojo    { background: #3a1515; color: #d46a4a; }
+  .act-icono-wrap.verde   { background: #0f302a; color: #4acf7a; }
+  .act-icono-wrap.azul    { background: #0c1a3a; color: #4a8cf0; }
+  .act-icono-wrap.violeta { background: #30203a; color: #a870d4; }
+  .act-body { flex: 1; }
+  .act-texto { font-size: 13px; color: #e8cdb8; line-height: 1.4; }
+  .act-texto strong { color: #f3c3a3; font-weight: 600; }
+  .act-tiempo { font-size: 11px; color: #7a5a45; margin-top: 2px; }
+  .act-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .badge-naranja { background: #3a1d0c; color: #f08a3c; border: 1px solid #5a2e10; }
+  .badge-rojo    { background: #3a1515; color: #d46a4a; border: 1px solid #5a2e2e; }
+  .badge-verde   { background: #0c2a1a; color: #4acf7a; border: 1px solid #104a25; }
+  .badge-azul    { background: #0c1a3a; color: #4a8cf0; border: 1px solid #10295a; }
+  .badge-violeta { background: #2a1a3a; color: #a870d4; border: 1px solid #4a2a6a; }
+
+.btn-nueva-mesa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f08a3c;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background .2s;
+}
+.btn-nueva-mesa:hover { background: #e07830; }
+.nm-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #7a5a45;
+  margin-bottom: 6px;
+}
+.nm-input {
+  width: 100%;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  color: #f3c3a3;
+  font-size: 13px;
+  font-family: 'Segoe UI', sans-serif;
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color .2s;
+}
+.nm-input:focus { border-color: #f08a3c; }
+.nm-error {
+  display: none;
+  font-size: 11px;
+  color: #e74c3c;
+  margin-top: 4px;
+}
+.nm-grp-error .nm-error { display: block; }
+.nm-grp-error .nm-input,
+.nm-grp-error .select-materia-wrap { border-color: #e74c3c; }

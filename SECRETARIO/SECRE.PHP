@@ -355,7 +355,6 @@
 </div>
 
 
-<!-- ===================== FIN SECCIÓN INICIO ===================== -->
 
 <!-- SECCIÓN MESAS DE EXAMEN -->
 <div class="main-content page" id="page-mesas-examen">
@@ -388,6 +387,11 @@
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" class="buscador-icono"><circle cx="6.5" cy="6.5" r="4.5"/><path d="M10 10l3 3"/></svg>
       <input type="text" class="buscador-input" id="buscador-mesa" placeholder="Buscar mesa o profesor...">
     </div>
+
+    <button class="btn-nueva-mesa" onclick="abrirModalNuevaMesa()">
+  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2v12M2 8h12"/></svg>
+  Nueva Mesa
+</button>
   </div>
 
   <div class="mesas-tabla-wrap">
@@ -653,6 +657,107 @@
     <div class="modal-sesion-botones">
       <button class="btn-sesion-cancelar" onclick="cancelarCerrarSesion()">Cancelar</button>
       <button class="btn-sesion-confirmar" onclick="ejecutarCerrarSesion()">Sí, cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL NUEVA MESA DE EXAMEN -->
+<div id="modal-nueva-mesa-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center;" onclick="cerrarModalNuevaMesa()">
+  <div style="background:#140c08; border:1px solid #f08a3c; border-radius:16px; padding:1.75rem; width:90%; max-width:500px; box-shadow:0 20px 60px rgba(0,0,0,0.6);" onclick="event.stopPropagation()">
+
+    <div class="modal-header">
+      <span class="modal-titulo">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="1"/><path d="M5 3V1M11 3V1M2 7h12"/></svg>
+        Nueva Mesa de Examen
+      </span>
+      <button class="modal-cerrar" onclick="cerrarModalNuevaMesa()">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2l12 12M14 2L2 14"/></svg>
+      </button>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+
+      <!-- CURSO -->
+      <div style="grid-column:1/-1;" id="nm-grp-curso">
+        <label class="nm-label">Curso <span style="color:#f08a3c">*</span></label>
+        <div class="select-materia-wrap" style="border-radius:8px; padding:9px 12px;">
+          <select class="select-materia" id="nm-curso" style="width:100%;" onchange="nmOnCursoChange(this.value)">
+            <option value="">Seleccioná un curso...</option>
+            <option value="1A">1° Año — 1ra División</option>
+            <option value="1B">1° Año — 2da División</option>
+            <option value="2A">2° Año — 1ra División</option>
+            <option value="2B">2° Año — 2da División</option>
+            <option value="3A">3° Año — 1ra División</option>
+            <option value="3B">3° Año — 2da División</option>
+            <option value="4A">4° Año — 1ra División</option>
+            <option value="4B">4° Año — 2da División</option>
+            <option value="5A">5° Año — 1ra División</option>
+            <option value="5B">5° Año — 2da División</option>
+            <option value="6A">6° Año — 1ra División</option>
+            <option value="6B">6° Año — 2da División</option>
+          </select>
+        </div>
+        <span class="nm-error" id="nm-err-curso">Seleccioná un curso.</span>
+      </div>
+
+      <!-- MATERIA -->
+      <div style="grid-column:1/-1;" id="nm-grp-materia">
+        <label class="nm-label">Materia <span style="color:#f08a3c">*</span></label>
+        <div class="select-materia-wrap" style="border-radius:8px; padding:9px 12px;">
+          <select class="select-materia" id="nm-materia" style="width:100%;" disabled>
+            <option value="">Primero seleccioná un curso...</option>
+          </select>
+        </div>
+        <span style="font-size:11px;color:#7a5a45;" id="nm-hint-materia">Las materias dependen del curso elegido.</span>
+        <span class="nm-error" id="nm-err-materia">Seleccioná una materia.</span>
+      </div>
+
+      <div style="grid-column:1/-1; height:1px; background:linear-gradient(to right,transparent,#2a1a12,transparent); margin:2px 0;"></div>
+
+      <!-- FECHA -->
+      <div id="nm-grp-fecha">
+        <label class="nm-label">Fecha <span style="color:#f08a3c">*</span></label>
+        <input type="date" id="nm-fecha" class="nm-input">
+        <span class="nm-error" id="nm-err-fecha">Ingresá la fecha.</span>
+      </div>
+
+      <!-- HORARIO -->
+      <div id="nm-grp-hora">
+        <label class="nm-label">Horario <span style="color:#f08a3c">*</span></label>
+        <input type="time" id="nm-hora" class="nm-input">
+        <span class="nm-error" id="nm-err-hora">Ingresá el horario.</span>
+      </div>
+
+      <!-- AULA -->
+      <div style="grid-column:1/-1;" id="nm-grp-aula">
+        <label class="nm-label">Aula <span style="color:#f08a3c">*</span></label>
+        <div class="select-materia-wrap" style="border-radius:8px; padding:9px 12px;">
+          <select class="select-materia" id="nm-aula" style="width:100%;">
+            <option value="">Seleccioná un aula...</option>
+            <option>Aula 1</option><option>Aula 2</option><option>Aula 3</option>
+            <option>Aula 4</option><option>Aula 5</option><option>Aula 6</option>
+            <option>Aula 7</option><option>Aula 8</option><option>Aula 9</option>
+            <option>Aula 10</option><option>Aula 11</option><option>Aula 12</option>
+            <option>Lab. Informática</option><option>SUM</option><option>Gimnasio</option>
+          </select>
+        </div>
+        <span class="nm-error" id="nm-err-aula">Seleccioná un aula.</span>
+      </div>
+
+    </div>
+
+    <div id="nm-success" style="display:none; background:#0c2a1a; border:1px solid #104a25; border-radius:10px; padding:12px 16px; margin-top:14px; color:#4acf7a; font-size:13px; font-weight:600; align-items:center; gap:8px;">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l4 4 8-8"/></svg>
+      ¡Mesa creada correctamente!
+    </div>
+
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px; padding-top:16px; border-top:1px solid #2a1a12;">
+      <button class="modal-btn-cerrar" onclick="cerrarModalNuevaMesa()">Cancelar</button>
+      <button class="btn-nueva-mesa" onclick="nmSubmit()">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2v12M2 8h12"/></svg>
+        Crear Mesa
+      </button>
     </div>
   </div>
 </div>
@@ -1104,6 +1209,108 @@ window.addEventListener('load', function() {
   renderTabla();
   renderMesas();
 });
+
+
+
+/* ===== MODAL NUEVA MESA ===== */
+var nmMateriasPorCurso = {
+  "1A": ["Lengua","Matemática","Ciencias Naturales","Ciencias Sociales","Inglés","Ed. Física","Música","Plástica"],
+  "1B": ["Lengua","Matemática","Ciencias Naturales","Ciencias Sociales","Inglés","Ed. Física","Música","Plástica"],
+  "2A": ["Lengua","Matemática","Ciencias Naturales","Ciencias Sociales","Inglés","Ed. Física","Historia","Geografía"],
+  "2B": ["Lengua","Matemática","Ciencias Naturales","Ciencias Sociales","Inglés","Ed. Física","Historia","Geografía"],
+  "3A": ["Lengua y Literatura","Matemática","Física","Química","Historia","Geografía","Inglés","Ed. Física","Biología"],
+  "3B": ["Lengua y Literatura","Matemática","Física","Química","Historia","Geografía","Inglés","Ed. Física","Biología"],
+  "4A": ["Lengua y Literatura","Matemática","Física","Química","Historia","Geografía","Inglés","Ed. Física","Biología","Informática"],
+  "4B": ["Lengua y Literatura","Matemática","Física","Química","Historia","Geografía","Inglés","Ed. Física","Biología","Informática"],
+  "5A": ["Lengua y Literatura","Álgebra","Física","Química","Historia","Geografía","Inglés","Ed. Física","Filosofía","Informática"],
+  "5B": ["Lengua y Literatura","Álgebra","Física","Química","Historia","Geografía","Inglés","Ed. Física","Filosofía","Informática"],
+  "6A": ["Literatura","Álgebra","Física","Química","Historia Contemporánea","Inglés","Ed. Física","Filosofía","Economía","Psicología"],
+  "6B": ["Literatura","Álgebra","Física","Química","Historia Contemporánea","Inglés","Ed. Física","Filosofía","Economía","Psicología"]
+};
+
+function abrirModalNuevaMesa() {
+  var overlay = document.getElementById('modal-nueva-mesa-overlay');
+  overlay.style.display = 'flex';
+  // Fecha mínima = hoy
+  var hoy = new Date().toISOString().split('T')[0];
+  document.getElementById('nm-fecha').min = hoy;
+}
+
+function cerrarModalNuevaMesa() {
+  document.getElementById('modal-nueva-mesa-overlay').style.display = 'none';
+  // Reset campos
+  document.getElementById('nm-curso').value = '';
+  var sm = document.getElementById('nm-materia');
+  sm.innerHTML = '<option value="">Primero seleccioná un curso...</option>';
+  sm.disabled = true;
+  document.getElementById('nm-hint-materia').textContent = 'Las materias dependen del curso elegido.';
+  document.getElementById('nm-fecha').value = '';
+  document.getElementById('nm-hora').value = '';
+  document.getElementById('nm-aula').value = '';
+  document.getElementById('nm-success').style.display = 'none';
+  ['nm-grp-curso','nm-grp-materia','nm-grp-fecha','nm-grp-hora','nm-grp-aula'].forEach(function(id) {
+    document.getElementById(id).classList.remove('nm-grp-error');
+  });
+}
+
+function nmOnCursoChange(val) {
+  var sel = document.getElementById('nm-materia');
+  sel.innerHTML = '<option value="">Seleccioná una materia...</option>';
+  document.getElementById('nm-grp-curso').classList.remove('nm-grp-error');
+  if (!val) { sel.disabled = true; document.getElementById('nm-hint-materia').textContent = 'Las materias dependen del curso elegido.'; return; }
+  var materias = nmMateriasPorCurso[val] || [];
+  materias.forEach(function(m) {
+    var o = document.createElement('option');
+    o.value = m; o.textContent = m;
+    sel.appendChild(o);
+  });
+  sel.disabled = false;
+  document.getElementById('nm-hint-materia').textContent = materias.length + ' materias disponibles para este curso.';
+}
+
+function nmSubmit() {
+  var ok = true;
+  var checks = [
+    { grp: 'nm-grp-curso',    val: document.getElementById('nm-curso').value },
+    { grp: 'nm-grp-materia',  val: document.getElementById('nm-materia').value },
+    { grp: 'nm-grp-fecha',    val: document.getElementById('nm-fecha').value },
+    { grp: 'nm-grp-hora',     val: document.getElementById('nm-hora').value },
+    { grp: 'nm-grp-aula',     val: document.getElementById('nm-aula').value }
+  ];
+  checks.forEach(function(c) {
+    var grp = document.getElementById(c.grp);
+    if (!c.val) { grp.classList.add('nm-grp-error'); ok = false; }
+    else grp.classList.remove('nm-grp-error');
+  });
+  if (!ok) return;
+
+  // Construir el objeto de la nueva mesa y agregarlo al array
+  var cursoLabel = document.getElementById('nm-curso').options[document.getElementById('nm-curso').selectedIndex].text;
+  var fechaRaw   = document.getElementById('nm-fecha').value;
+  var partes     = fechaRaw.split('-');
+  var meses      = ['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  var fechaStr   = partes[2] + ' ' + meses[parseInt(partes[1])-1] + ' ' + partes[0];
+
+  var nuevaMesa = {
+    nombre:    document.getElementById('nm-materia').value,
+    fecha:     fechaStr,
+    horario:   document.getElementById('nm-hora').value + ' hs',
+    estado:    'Próxima',
+    prof:      '—',
+    profIni:   '?',
+    profColor: '#7a5a45',
+    alumnos:   0,
+    curso:     cursoLabel
+  };
+  mesas.unshift(nuevaMesa); // agregar al inicio del array
+
+  var banner = document.getElementById('nm-success');
+  banner.style.display = 'flex';
+  setTimeout(function() {
+    cerrarModalNuevaMesa();
+    renderMesas(); // refrescar la tabla
+  }, 1500);
+}
 
 </script>
 

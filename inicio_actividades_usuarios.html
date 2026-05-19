@@ -1,5 +1,55 @@
 
+<style>
+  .wrap { font-family: 'Segoe UI', sans-serif; background: transparent; padding: 0; color: #f3c3a3; }
+  .seccion-titulo-outer { font-size: 13px; font-weight: 700; color: #ebb283; margin: 0 0 12px; letter-spacing: .03em; display: flex; align-items: center; gap: 8px; }
+  .seccion-titulo-outer i { font-size: 16px; color: #f08a3c; }
+  .grilla-abajo { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; margin-top: 20px; }
+  .panel-b { background: #1a1410; border: 1px solid #2a1a12; border-radius: 12px; padding: 1.1rem 1.3rem; }
+  .panel-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .panel-titulo { font-size: 13.5px; font-weight: 600; color: #f3c3a3; display: flex; align-items: center; gap: 7px; }
+  .panel-titulo i { font-size: 15px; color: #f08a3c; }
+  .ver-todo { font-size: 12px; color: #f08a3c; text-decoration: none; font-weight: 500; }
+  .ver-todo:hover { text-decoration: underline; }
 
+  /* Actividad */
+  .act-lista { display: flex; flex-direction: column; gap: 0; }
+  .act-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #2a1a12; position: relative; }
+  .act-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .act-icono-wrap { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .act-icono-wrap i { font-size: 15px; }
+  .act-icono-wrap.naranja { background: #3a1d0c; color: #f08a3c; }
+  .act-icono-wrap.rojo    { background: #3a1515; color: #d46a4a; }
+  .act-icono-wrap.verde   { background: #0f302a; color: #4acf7a; }
+  .act-icono-wrap.azul    { background: #0c1a3a; color: #4a8cf0; }
+  .act-icono-wrap.violeta { background: #30203a; color: #a870d4; }
+  .act-body { flex: 1; }
+  .act-texto { font-size: 13px; color: #e8cdb8; line-height: 1.4; }
+  .act-texto strong { color: #f3c3a3; font-weight: 600; }
+  .act-tiempo { font-size: 11px; color: #7a5a45; margin-top: 2px; }
+  .act-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .badge-naranja { background: #3a1d0c; color: #f08a3c; border: 1px solid #5a2e10; }
+  .badge-rojo    { background: #3a1515; color: #d46a4a; border: 1px solid #5a2e2e; }
+  .badge-verde   { background: #0c2a1a; color: #4acf7a; border: 1px solid #104a25; }
+  .badge-azul    { background: #0c1a3a; color: #4a8cf0; border: 1px solid #10295a; }
+  .badge-violeta { background: #2a1a3a; color: #a870d4; border: 1px solid #4a2a6a; }
+
+  /* Usuarios */
+  .usr-lista { display: flex; flex-direction: column; gap: 8px; }
+  .usr-row { display: flex; align-items: center; gap: 10px; background: #140c08; border: 1px solid #2a1a12; border-radius: 8px; padding: 9px 12px; }
+  .usr-avatar { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .usr-info { flex: 1; }
+  .usr-nombre { font-size: 13px; font-weight: 600; color: #f3c3a3; line-height: 1.2; }
+  .usr-rol { font-size: 11px; color: #7a5a45; }
+  .usr-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-online  { background: #4acf7a; box-shadow: 0 0 5px #4acf7a66; }
+  .dot-offline { background: #444; }
+  .dot-ausente { background: #f08a3c; }
+  .usr-chip { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .chip-secre   { background: #0c1a3a; color: #4a8cf0; border: 1px solid #10295a; }
+  .chip-prof    { background: #0c2a1a; color: #4acf7a; border: 1px solid #104a25; }
+  .chip-dir     { background: #30203a; color: #a870d4; border: 1px solid #4a2a6a; }
+  .chip-prec    { background: #3a1d0c; color: #f08a3c; border: 1px solid #5a2e10; }
+</style>
 
 <div class="wrap">
   <div class="grilla-abajo">
@@ -133,6 +183,18 @@
           <div class="usr-dot dot-online" title="En línea"></div>
         </div>
 
+      </div>
+
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #2a1a12; display: flex; gap: 16px;">
+        <div style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: #7a5a45;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#4acf7a;"></div> En línea (3)
+        </div>
+        <div style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: #7a5a45;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#f08a3c;"></div> Ausente (1)
+        </div>
+        <div style="display: flex; align-items: center; gap: 5px; font-size: 11px; color: #7a5a45;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#444;"></div> Desconectado (1)
+        </div>
       </div>
     </div>
 
