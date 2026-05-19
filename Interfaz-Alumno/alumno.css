@@ -118,6 +118,12 @@ body {
   transition: .2s;
 }
 
+<<<<<<< HEAD
+=======
+.nav_item:hover .nav_icono {
+  opacity: 1;
+}
+>>>>>>> 0b6bbf7 (Nav ahora Listo)
 
 /* ESPACIADOR */
 .espaciador {
