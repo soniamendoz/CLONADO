@@ -109,7 +109,6 @@
     <!-- Sección Inicio -->
   </main>
 
-
 <!-- ========== CONTENIDO PRINCIPAL ========== -->
 <div class="main-content page active" id="page-inicio">
 
@@ -129,7 +128,7 @@
   <!-- SALUDO -->
   <div class="saludo-card">
     <div>
-      <h2 class="saludo-card__nombre">¡Hola, Lucía!</h2>
+      <h2 class="saludo-card__nombre">¡Hola, Lucía! 👋</h2>
       <p class="saludo-card__fecha">Lunes, 18 de mayo de 2026 · Turno Tarde</p>
     </div>
     <div class="saludo-card__stats">
@@ -138,56 +137,62 @@
         <span class="stat-item__label">PREVIAS INSCRIPTAS</span>
       </div>
       <div class="stat-item">
-        <span class="stat-item__numero">---</span>
-        <span class="stat-item__label">DÍAS AL PRÓX. EXÁMEN</span>
+        <span class="stat-item__numero">—</span>
+        <span class="stat-item__label">DÍAS AL PRÓX. EXAMEN</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-item__numero">1</span>
+        <span class="stat-item__label">TUTORÍAS ACTIVAS</span>
       </div>
     </div>
   </div>
 
-  <!-- GRILLA FILA 1: Mis Materias + Próximos Exámenes -->
+  <!-- GRILLA: Mis Previas + Próximos Exámenes -->
   <div class="inicio-grilla">
 
-    <!-- Panel Mis Materias -->
+    <!-- Panel Mis Previas -->
     <div class="panel">
       <div class="panel__cabecera">
         <span class="panel__titulo">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
-        <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
-        <path d="M5 5h6M5 8h6M5 11h4"/>
-         </svg>
-          Mis Materias
-         </span>
-        <a href="#" class="panel__ver-todo" onclick="navegarA('mis-materias'); return false;">Ver todo</a>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;opacity:0.8;vertical-align:middle;margin-right:6px;">
+            <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+            <path d="M5 5h6M5 8h6M5 11h4"/>
+          </svg>
+          Mis Previas
+        </span>
+        <a href="#" class="panel__ver-todo" onclick="navegarA('page-materias-previas'); return false;">Ver todo</a>
       </div>
+
       <div class="panel__lista">
-
-        <div class="materia-row" onclick="irASeccion('alumnos', 'Matemática')">
-          <div class="materia-row__barra" style="background:#f08a3c;"></div>
-          <div class="materia-row__info">
-            <span class="materia-row__nombre">Matemática</span>
-            <span class="materia-row__sub">4° Año · 8 alumnos inscriptos</span>
+        <div class="previa-row">
+          <div class="previa-row__barra"></div>
+          <div class="previa-row__info">
+            <span class="previa-row__nombre">Matemática</span>
+            <span class="previa-row__sub">4° Año · Prof. García</span>
           </div>
-          <span class="chip chip--naranja">8 alumnos</span>
+          <span class="chip chip--inscripta">Inscripta</span>
         </div>
 
-        <div class="materia-row" onclick="irASeccion('alumnos', 'Física')">
-          <div class="materia-row__barra" style="background:#4a8cf0;"></div>
-          <div class="materia-row__info">
-            <span class="materia-row__nombre">Física</span>
-            <span class="materia-row__sub">4° Año · 6 alumnos inscriptos</span>
+        <div class="previa-row">
+          <div class="previa-row__barra"></div>
+          <div class="previa-row__info">
+            <span class="previa-row__nombre">Física</span>
+            <span class="previa-row__sub">4° Año · Prof. Molina</span>
           </div>
-          <span class="chip chip--azul">6 alumnos</span>
+          <span class="chip chip--inscripta">Inscripta</span>
         </div>
+      </div>
 
-        <div class="materia-row" onclick="irASeccion('alumnos', 'Álgebra')">
-          <div class="materia-row__barra" style="background:#4acf7a;"></div>
-          <div class="materia-row__info">
-            <span class="materia-row__nombre">Álgebra</span>
-            <span class="materia-row__sub">5° Año · 4 alumnos inscriptos</span>
-          </div>
-          <span class="chip chip--verde">4 alumnos</span>
+      <!-- Barra de cupos -->
+      <div class="cupos">
+        <div class="cupos__encabezado">
+          <span class="cupos__label">Cupos utilizados</span>
+          <span class="cupos__numero">2 / 2</span>
         </div>
-
+        <div class="cupos__barra-bg">
+          <div class="cupos__barra-fill"></div>
+        </div>
+        <p class="cupos__aviso">Cupo máximo alcanzado</p>
       </div>
     </div>
 
@@ -195,16 +200,16 @@
     <div class="panel">
       <div class="panel__cabecera">
         <span class="panel__titulo">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
-        <rect x="2" y="3" width="12" height="11" rx="1"/>
-        <path d="M5 3V1M11 3V1M2 7h12"/>
-         </svg>
-           Próximos Exámenes
-         </span>
-        <a href="#" class="panel__ver-todo" onclick="navegarA('examenes'); return false;">Ver todo</a>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0;opacity:0.8;vertical-align:middle;margin-right:6px;">
+            <rect x="2" y="3" width="12" height="11" rx="1"/>
+            <path d="M5 3V1M11 3V1M2 7h12"/>
+          </svg>
+          Próximos Exámenes
+        </span>
+        <a href="#" class="panel__ver-todo" onclick="navegarA('page-examenes'); return false;">Ver todo</a>
       </div>
-      <div class="panel__lista">
 
+      <div class="panel__lista">
         <div class="examen-row">
           <div class="examen-row__fecha">
             <span class="examen-row__dia">04</span>
@@ -212,9 +217,9 @@
           </div>
           <div class="examen-row__info">
             <span class="examen-row__nombre">Matemática (Previa)</span>
-            <span class="examen-row__sub">08:00 hs · Aula 12 · 8 alumnos</span>
+            <span class="examen-row__sub">08:00 hs · Aula 12 · Prof. García</span>
           </div>
-          <span class="chip chip--naranja">13 días</span>
+          <span class="chip chip--dias">0 días</span>
         </div>
 
         <div class="examen-row">
@@ -224,89 +229,39 @@
           </div>
           <div class="examen-row__info">
             <span class="examen-row__nombre">Física (Previa)</span>
-            <span class="examen-row__sub">10:00 hs · Aula 7 · 6 alumnos</span>
+            <span class="examen-row__sub">10:00 hs · Aula 7 · Prof. Molina</span>
           </div>
-          <span class="chip chip--azul">27 días</span>
+          <span class="chip chip--dias">0 días</span>
         </div>
-
-        <div class="examen-row">
-          <div class="examen-row__fecha">
-            <span class="examen-row__dia">02</span>
-            <span class="examen-row__mes">MAY</span>
-          </div>
-          <div class="examen-row__info">
-            <span class="examen-row__nombre">Álgebra (Previa)</span>
-            <span class="examen-row__sub">09:00 hs · Aula 3 · 4 alumnos</span>
-          </div>
-          <span class="chip chip--verde">41 días</span>
-        </div>
-
       </div>
     </div>
 
-  </div><!-- fin inicio-grilla fila 1 -->
+  </div><!-- fin .inicio-grilla -->
 
-  <!-- GRILLA FILA 2: solo Notas Recientes (ocupa mitad derecha) -->
-  <div class="inicio-grilla inicio-grilla--fila2">
+</div><!-- fin #page-inicio -->
 
-    <!-- Panel Notas Recientes -->
-    <div class="panel">
-      <div class="panel__cabecera">
-        <span class="panel__titulo">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; opacity:0.8; vertical-align:middle;">
-        <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
-        <path d="M5 5h6M5 8h6M5 11h4"/>
-        <path d="M11 11l2 2 2-2"/>
-         </svg>
-          Notas Recientes
-        </span>
-        <a href="#" class="panel__ver-todo" onclick="navegarA('notas'); return false;">Ver todo</a>
-      </div>
-      <div class="panel__lista">
 
-        <div class="nota-row">
-          <div class="nota-row__avatar" style="background:#f08a3c;">LR</div>
-          <div class="nota-row__info">
-            <span class="nota-row__nombre">Lucía Rodríguez</span>
-            <span class="nota-row__sub">Matemática · 04 ABR</span>
-          </div>
-          <span class="nota-row_numero nota-row_numero--buena">9</span>
-        </div>
+<!-- ========== SCRIPT DE NAVEGACIÓN ========== -->
+<!-- Pegá esto justo antes del </body> -->
+<script>
+  function navegarA(idPagina) {
+    document.querySelectorAll('.page').forEach(function(p) {
+      p.classList.remove('active');
+    });
+    var pagina = document.getElementById(idPagina);
+    if (pagina) pagina.classList.add('active');
 
-        <div class="nota-row">
-          <div class="nota-row__avatar" style="background:#4a8cf0;">MP</div>
-          <div class="nota-row__info">
-            <span class="nota-row__nombre">Martín Pérez</span>
-            <span class="nota-row__sub">Matemática · 04 ABR</span>
-          </div>
-          <span class="nota-row_numero nota-row_numero--media">6</span>
-        </div>
+    document.querySelectorAll('.nav__item').forEach(function(item) {
+      item.classList.remove('nav__item--activo');
+    });
+    var itemActivo = document.querySelector('[data-target="' + idPagina + '"]');
+    if (itemActivo) itemActivo.classList.add('nav__item--activo');
+  }
 
-        <div class="nota-row">
-          <div class="nota-row__avatar" style="background:#4acf7a;">AS</div>
-          <div class="nota-row__info">
-            <span class="nota-row__nombre">Ana Suárez</span>
-            <span class="nota-row__sub">Física · 18 ABR</span>
-          </div>
-          <span class="nota-row_numero nota-row_numero--baja">3</span>
-        </div>
-
-        <div class="nota-row">
-          <div class="nota-row__avatar" style="background:#9b59b6;">JL</div>
-          <div class="nota-row__info">
-            <span class="nota-row__nombre">Juan López</span>
-            <span class="nota-row__sub">Álgebra · 02 MAY</span>
-          </div>
-          <span class="nota-row_numero nota-row_numero--sin">—</span>
-        </div>
-
-      </div>
-    </div>
-
-  </div><!-- fin inicio-grilla fila 2 -->
-
-</div>
-<!-- ========== FIN SECCIÓN INICIO ========== -->
+  document.addEventListener('DOMContentLoaded', function() {
+    navegarA('page-inicio');
+  });
+</script>
 
 
 </body>
