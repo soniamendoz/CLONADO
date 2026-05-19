@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPrevias - Administrador</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg-dark: #140c08;
+    --bg-body: #1a1008;
+    --sidebar-w: 220px;
+    --orange: #f08a3c;
+    --orange-light: #ff9b4a;
+    --orange-dim: #c7721e;
+    --text-main: #f3c3a3;
+    --text-muted: #7a5a45;
+    --text-bright: #ffe8d0;
+    --border: #2a1a12;
+    --card-bg: #1e1108;
+    --card-hover: #251410;
+  }
+
+  body {
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    background: #1a1008;
+    color: var(--text-main);
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .barra-lateral {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: var(--bg-dark);
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 0;
+    border-right: 1px solid var(--border);
+    position: fixed;
+    left: 0; top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 1.25rem 1.75rem;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .logo__imagen {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f08a3c, #a04a10);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .logo__nombre {
+    font-size: 15px; font-weight: 700; color: var(--orange);
+    letter-spacing: .02em;
+  }
+
+  .logo::after {
+    content: "";
+    position: absolute; left: 0; bottom: .9rem;
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--orange), transparent);
+  }
+
+  .nav__grupo { margin-bottom: 1.25rem; }
+
+  .nav__seccion-titulo {
+    font-size: 10px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .1em;
+    color: var(--text-muted);
+    padding: 0 1.25rem .5rem;
+  }
+
+  .nav__item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 1.25rem;
+    font-size: 13.5px; color: #c7a58c;
+    cursor: pointer; transition: all .2s ease;
+    border-left: 2px solid transparent;
+  }
+
+  .nav__item:hover {
+    background: #1f120c; color: #f3c3a3;
+    padding-left: 1.6rem;
+  }
+
+  .nav__item.active {
+    background: linear-gradient(90deg, #2a1508, #3a1d0c);
+    color: var(--orange-light);
+    border-left: 2px solid var(--orange);
+    margin: 0 8px; border-radius: 8px;
+    padding: 9px 14px;
+    box-shadow: 0 0 12px rgba(240,138,60,.15);
+  }
+
+  .nav__item--peligro { color: #d46a4a; }
+  .nav__item--peligro:hover { color: #ff8a65; }
+
+  .nav__icono { width: 16px; height: 16px; flex-shrink: 0; opacity: .7; transition: .2s; }
+  .nav__item:hover .nav__icono, .nav__item.active .nav__icono { opacity: 1; }
+
+  .badge-nav {
+    margin-left: auto;
+    background: var(--orange);
+    color: #1a0800;
+    font-size: 10px; font-weight: 700;
+    padding: 1px 6px; border-radius: 20px;
+  }
+
+  .espaciador { flex: 1; }
+
+  .usuario {
+    display: flex; align-items: center; gap: 10px;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .usuario__avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #3a1d0c, #5a2d12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--orange);
+    border: 1px solid #4a2510;
+  }
+
+  .usuario__nombre { font-size: 13px; font-weight: 600; color: #f3c3a3; }
+  .usuario__rol { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── MAIN ── */
+  .main {
+    margin-left: var(--sidebar-w);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 2rem 0;
+  }
+
+  .topbar__titulo {
+    font-size: 28px; font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: -.01em;
+  }
+
+  .topbar__derecha { display: flex; align-items: center; gap: 14px; }
+
+  .campana {
+    position: relative; width: 38px; height: 38px;
+    background: #1e1108; border: 1px solid var(--border);
+    border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .campana:hover { background: #2a1508; border-color: var(--orange); }
+  .campana svg { width: 17px; height: 17px; color: var(--text-main); }
+  .campana__dot {
+    position: absolute; top: 7px; right: 8px;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--orange);
+    border: 1.5px solid var(--bg-dark);
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--orange), transparent);
+    margin: 1rem 2rem 0;
+    width: calc(100% - 4rem);
+  }
+
+  /* ── BIENVENIDA ── */
+  .bienvenida {
+    margin: 1.5rem 2rem 0;
+    background: linear-gradient(135deg, #1e1108 0%, #251610 60%, #1e1108 100%);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.4rem 1.8rem;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; overflow: hidden;
+  }
+
+  .bienvenida::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, transparent, var(--orange), transparent);
+  }
+
+  .bienvenida__glow {
+    position: absolute; right: -30px; top: -30px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, rgba(240,138,60,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .bienvenida__saludo {
+    font-size: 20px; font-weight: 700; color: var(--text-bright);
+  }
+
+  .bienvenida__sub {
+    font-size: 12.5px; color: var(--text-muted); margin-top: 3px;
+  }
+
+  .bienvenida__badge {
+    background: linear-gradient(135deg, #2a1508, #3a200e);
+    border: 1px solid #4a2a10;
+    border-radius: 10px;
+    padding: .55rem 1rem;
+    font-size: 12px; color: var(--orange);
+    font-weight: 500; cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    transition: all .2s;
+  }
+  .bienvenida__badge:hover { border-color: var(--orange); }
+
+  /* ── STATS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin: 1.25rem 2rem 0;
+  }
+
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: .9rem;
+    transition: all .2s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+
+  .stat-card:hover { background: var(--card-hover); border-color: #3a2018; transform: translateY(-1px); }
+
+  .stat-card__icono {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stat-card__icono svg { width: 20px; height: 20px; }
+
+  .stat-card__label { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
+  .stat-card__valor { font-size: 22px; font-weight: 700; color: var(--text-bright); line-height: 1; }
+  .stat-card__trend { font-size: 10px; color: #5a9a5a; margin-top: 2px; }
+  .stat-card__trend.neg { color: #9a5a5a; }
+
+  .icono-azul { background: rgba(60,100,200,.12); color: #6a90f0; }
+  .icono-rojo { background: rgba(200,60,60,.12); color: #e06060; }
+  .icono-verde { background: rgba(60,160,100,.12); color: #50c080; }
+  .icono-naranja { background: rgba(240,138,60,.12); color: var(--orange); }
+  .icono-violeta { background: rgba(140,80,220,.12); color: #b080e0; }
+
+  /* ── DOS COLUMNAS ── */
+  .dos-col {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1rem;
+    margin: 1.25rem 2rem 0;
+  }
+
+  .panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .panel__header {
+    padding: .9rem 1.2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .panel__titulo {
+    font-size: 13.5px; font-weight: 600; color: var(--text-bright);
+    display: flex; align-items: center; gap: 7px;
+  }
+
+  .panel__titulo svg { width: 15px; height: 15px; color: var(--orange); }
+
+  .panel__ver-todo {
+    font-size: 11.5px; color: var(--orange); cursor: pointer;
+    font-weight: 500; transition: .2s;
+  }
+  .panel__ver-todo:hover { color: var(--orange-light); }
+
+  /* ── EXÁMENES ── */
+  .examen-item {
+    display: flex; align-items: center; gap: .9rem;
+    padding: .85rem 1.2rem;
+    border-bottom: 1px solid rgba(42,26,18,.6);
+    transition: background .2s; cursor: pointer;
+  }
+  .examen-item:last-child { border-bottom: none; }
+  .examen-item:hover { background: #211208; }
+
+  .examen-fecha {
+    text-align: center; min-width: 30px;
+  }
+  .examen-fecha__dia { font-size: 16px; font-weight: 700; color: var(--text-bright); line-height: 1; }
+  .examen-fecha__mes { font-size: 9px; color: var(--text-muted); text-transform: uppercase; }
+
+  .examen-info { flex: 1; }
+  .examen-info__nombre { font-size: 13px; font-weight: 600; color: var(--text-main); }
+  .examen-info__sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  .examen-badge {
+    font-size: 10px; font-weight: 700; padding: 3px 9px;
+    border-radius: 20px; white-space: nowrap;
+  }
+  .badge-pronto { background: rgba(200,80,80,.2); color: #e08080; border: 1px solid rgba(200,80,80,.3); }
+  .badge-medio { background: rgba(240,138,60,.2); color: var(--orange); border: 1px solid rgba(240,138,60,.3); }
+  .badge-lejos { background: rgba(60,160,100,.2); color: #60c080; border: 1px solid rgba(60,160,100,.3); }
+
+  /* ── ALUMNOS RECIENTES ── */
+  .alumno-item {
+    display: flex; align-items: center; gap: .85rem;
+    padding: .8rem 1.2rem;
+    border-bottom: 1px solid rgba(42,26,18,.6);
+    transition: background .2s; cursor: pointer;
+  }
+  .alumno-item:last-child { border-bottom: none; }
+  .alumno-item:hover { background: #211208; }
+
+  .alumno-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; flex-shrink: 0;
+  }
+
+  .alumno-info__nombre { font-size: 13px; font-weight: 600; color: var(--text-main); }
+  .alumno-info__sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+  .alumno-estado {
+    margin-left: auto; font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .estado-inscripto { background: rgba(60,100,200,.15); color: #8aacf0; }
+  .estado-pendiente { background: rgba(240,138,60,.15); color: var(--orange); }
+
+  /* ── ACTIVIDAD RECIENTE ── */
+  .tres-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 2rem 1.5rem;
+  }
+
+  .actividad-item {
+    display: flex; align-items: flex-start; gap: .7rem;
+    padding: .7rem 1.2rem;
+    border-bottom: 1px solid rgba(42,26,18,.5);
+  }
+  .actividad-item:last-child { border-bottom: none; }
+
+  .actividad-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    margin-top: 4px; flex-shrink: 0;
+  }
+
+  .actividad-texto { font-size: 12px; color: var(--text-main); line-height: 1.4; }
+  .actividad-hora { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* mini chart bars */
+  .chart-mini {
+    display: flex; align-items: flex-end; gap: 3px;
+    height: 40px; padding: .7rem 1.2rem 0;
+  }
+  .bar { flex: 1; border-radius: 3px 3px 0 0; transition: opacity .2s; }
+  .bar:hover { opacity: .8; }
+</style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══ -->
+<nav class="barra-lateral">
+  <div class="logo">
+    <div class="logo__imagen">EP</div>
+    <span class="logo__nombre">EduPrevias</span>
+  </div>
+
+  <div class="nav__grupo">
+    <p class="nav__seccion-titulo">Principal</p>
+
+    <div class="nav__item active">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/>
+        <rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/>
+      </svg>
+      Inicio
+    </div>
+
+    <div class="nav__item">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="6" cy="5" r="3"/><path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
+      </svg>
+      Alumnos
+      <span class="badge-nav">128</span>
+    </div>
+
+    <div class="nav__item">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="3" width="12" height="11" rx="1"/><path d="M5 3V1M11 3V1M2 7h12"/>
+      </svg>
+      Mesa de Exámen
+    </div>
+
+    <div class="nav__item">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 2h10a1 1 0 011 1v10a1 1 0 01-1 1H3a1 1 0 01-1-1V3a1 1 0 011-1z"/>
+        <path d="M5 5h6M5 8h6M5 11h4"/><path d="M11 10l1 1 2-2"/>
+      </svg>
+      Inscripción
+      <span class="badge-nav">5</span>
+    </div>
+
+    <div class="nav__item">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M3 13h10M5 10V6M8 10V3M11 10V8"/>
+      </svg>
+      Resultados
+    </div>
+  </div>
+
+  <div class="nav__grupo">
+    <p class="nav__seccion-titulo">Gestión</p>
+
+    <div class="nav__item">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="8" cy="4" r="2.5"/><circle cx="3" cy="10" r="2.5"/><circle cx="13" cy="10" r="2.5"/>
+        <path d="M8 6.5v1.5M5.2 9.2L6.5 8M10.8 9.2L9.5 8"/>
+      </svg>
+      Usuarios
+    </div>
+
+    <div class="nav__item">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 2a6 6 0 100 12A6 6 0 008 2z"/><path d="M8 5v3l2 1"/>
+      </svg>
+      Reportes
+    </div>
+  </div>
+
+  <div class="nav__grupo">
+    <p class="nav__seccion-titulo">Personal</p>
+    <div class="nav__item">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/>
+      </svg>
+      Mi Perfil
+    </div>
+    <div class="nav__item nav__item--peligro">
+      <svg class="nav__icono" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2H3a1 1 0 00-1 1v10a1 1 0 001 1h3M10 11l3-3-3-3M13 8H6"/>
+      </svg>
+      Cerrar Sesión
+    </div>
+  </div>
+
+  <div class="espaciador"></div>
+
+  <div class="usuario">
+    <div class="usuario__avatar">AD</div>
+    <div>
+      <div class="usuario__nombre">Administrador</div>
+      <div class="usuario__rol">Panel administrativo</div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar__titulo">Inicio</div>
+    <div class="topbar__derecha">
+      <div class="campana">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M10 2a6 6 0 00-6 6v3l-1.5 2.5h15L16 11V8a6 6 0 00-6-6zM8 16a2 2 0 004 0"/>
+        </svg>
+        <div class="campana__dot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Bienvenida -->
+  <div class="bienvenida">
+    <div class="bienvenida__glow"></div>
+    <div>
+      <div class="bienvenida__saludo">¡Hola, Administrador!</div>
+      <div class="bienvenida__sub">Lunes, 18 de mayo de 2026 · Panel de control</div>
+    </div>
+    <div class="bienvenida__badge">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M8 2a6 6 0 100 12A6 6 0 008 2zM8 5v3l2 1"/>
+      </svg>
+      Período 1er cuatrimestre
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-card__icono icono-azul">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="6" cy="5" r="3"/><path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-card__label">Alumnos inscriptos</div>
+        <div class="stat-card__valor">128</div>
+        <div class="stat-card__trend">↑ +8 este mes</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__icono icono-rojo">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/>
+          <path d="M11 9l3 3M14 9l-3 3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-card__label">Dados de baja</div>
+        <div class="stat-card__valor">12</div>
+        <div class="stat-card__trend neg">↑ +2 este mes</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__icono icono-verde">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="8" cy="5" r="3"/><path d="M2 14c0-3 2.7-5 6-5s6 2 6 5"/>
+          <path d="M10 9l2 2 3-3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-card__label">Presentados</div>
+        <div class="stat-card__valor">95</div>
+        <div class="stat-card__trend">↑ +12 vs período ant.</div>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-card__icono icono-violeta">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 13h10M5 10V6M8 10V3M11 10V8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="stat-card__label">Aprobados</div>
+        <div class="stat-card__valor">78</div>
+        <div class="stat-card__trend">82% tasa aprobación</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 columnas -->
+  <div class="dos-col">
+
+    <!-- Próximos Exámenes -->
+    <div class="panel">
+      <div class="panel__header">
+        <div class="panel__titulo">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="3" width="12" height="11" rx="1"/><path d="M5 3V1M11 3V1M2 7h12"/>
+          </svg>
+          Próximos Exámenes
+        </div>
+        <div class="panel__ver-todo">Ver todo</div>
+      </div>
+
+      <div class="examen-item">
+        <div class="examen-fecha">
+          <div class="examen-fecha__dia">04</div>
+          <div class="examen-fecha__mes">Jun</div>
+        </div>
+        <div class="examen-info">
+          <div class="examen-info__nombre">Matemática (Previa)</div>
+          <div class="examen-info__sub">08:00 hs · Aula 12 · 8 alumnos</div>
+        </div>
+        <span class="examen-badge badge-pronto">13 días</span>
+      </div>
+
+      <div class="examen-item">
+        <div class="examen-fecha">
+          <div class="examen-fecha__dia">18</div>
+          <div class="examen-fecha__mes">Jun</div>
+        </div>
+        <div class="examen-info">
+          <div class="examen-info__nombre">Física (Previa)</div>
+          <div class="examen-info__sub">10:00 hs · Aula 7 · 6 alumnos</div>
+        </div>
+        <span class="examen-badge badge-medio">27 días</span>
+      </div>
+
+      <div class="examen-item">
+        <div class="examen-fecha">
+          <div class="examen-fecha__dia">02</div>
+          <div class="examen-fecha__mes">Jul</div>
+        </div>
+        <div class="examen-info">
+          <div class="examen-info__nombre">Álgebra (Previa)</div>
+          <div class="examen-info__sub">09:00 hs · Aula 3 · 4 alumnos</div>
+        </div>
+        <span class="examen-badge badge-lejos">41 días</span>
+      </div>
+
+      <div class="examen-item">
+        <div class="examen-fecha">
+          <div class="examen-fecha__dia">15</div>
+          <div class="examen-fecha__mes">Jul</div>
+        </div>
+        <div class="examen-info">
+          <div class="examen-info__nombre">Historia (Previa)</div>
+          <div class="examen-info__sub">14:00 hs · Aula 5 · 11 alumnos</div>
+        </div>
+        <span class="examen-badge badge-lejos">54 días</span>
+      </div>
+    </div>
+
+    <!-- Alumnos recientes -->
+    <div class="panel">
+      <div class="panel__header">
+        <div class="panel__titulo">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="6" cy="5" r="3"/><path d="M1 14c0-3 2.2-5 5-5M10 9l2 2 3-3"/>
+          </svg>
+          Alumnos inscriptos recientemente
+        </div>
+        <div class="panel__ver-todo">Ver todo</div>
+      </div>
+
+      <div class="alumno-item">
+        <div class="alumno-avatar" style="background:linear-gradient(135deg,#c05020,#e07030)">LR</div>
+        <div class="alumno-info">
+          <div class="alumno-info__nombre">Lucía Rodríguez</div>
+          <div class="alumno-info__sub">Matemática · 04 Jun</div>
+        </div>
+        <span class="alumno-estado estado-inscripto">Inscripta</span>
+      </div>
+
+      <div class="alumno-item">
+        <div class="alumno-avatar" style="background:linear-gradient(135deg,#2050c0,#4080e0)">MP</div>
+        <div class="alumno-info">
+          <div class="alumno-info__nombre">Martín Pérez</div>
+          <div class="alumno-info__sub">Matemática · 04 Jun</div>
+        </div>
+        <span class="alumno-estado estado-inscripto">Inscripto</span>
+      </div>
+
+      <div class="alumno-item">
+        <div class="alumno-avatar" style="background:linear-gradient(135deg,#207050,#40a070)">AS</div>
+        <div class="alumno-info">
+          <div class="alumno-info__nombre">Ana Suárez</div>
+          <div class="alumno-info__sub">Física · 18 Jun</div>
+        </div>
+        <span class="alumno-estado estado-pendiente">Pendiente</span>
+      </div>
+
+      <div class="alumno-item">
+        <div class="alumno-avatar" style="background:linear-gradient(135deg,#806020,#b09040)">JG</div>
+        <div class="alumno-info">
+          <div class="alumno-info__nombre">Juan Gómez</div>
+          <div class="alumno-info__sub">Álgebra · 02 Jul</div>
+        </div>
+        <span class="alumno-estado estado-inscripto">Inscripto</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Fila inferior: Actividad + Mini gráfico + Usuarios -->
+  <div class="tres-col">
+
+    <!-- Actividad reciente -->
+    <div class="panel">
+      <div class="panel__header">
+        <div class="panel__titulo">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M8 2a6 6 0 100 12A6 6 0 008 2zM8 5v3l2 1"/>
+          </svg>
+          Actividad reciente
+        </div>
+      </div>
+
+      <div class="actividad-item">
+        <div class="actividad-dot" style="background:#6a90f0"></div>
+        <div>
+          <div class="actividad-texto">Lucía Rodríguez se inscribió a Matemática</div>
+          <div class="actividad-hora">Hace 25 min</div>
+        </div>
+      </div>
+      <div class="actividad-item">
+        <div class="actividad-dot" style="background:#f08a3c"></div>
+        <div>
+          <div class="actividad-texto">Mesa de Física creada para 18 Jun</div>
+          <div class="actividad-hora">Hace 1 hora</div>
+        </div>
+      </div>
+      <div class="actividad-item">
+        <div class="actividad-dot" style="background:#60c080"></div>
+        <div>
+          <div class="actividad-texto">Carlos M. aprobó Álgebra con 8</div>
+          <div class="actividad-hora">Hace 2 horas</div>
+        </div>
+      </div>
+      <div class="actividad-item">
+        <div class="actividad-dot" style="background:#e06060"></div>
+        <div>
+          <div class="actividad-texto">Preceptora García cargó resultados</div>
+          <div class="actividad-hora">Hoy 08:15</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultados por materia -->
+    <div class="panel">
+      <div class="panel__header">
+        <div class="panel__titulo">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 13h10M5 10V6M8 10V3M11 10V8"/>
+          </svg>
+          Aprobados por materia
+        </div>
+      </div>
+
+      <div class="chart-mini" style="margin-bottom:4px">
+        <div class="bar" style="height:60%;background:#6a90f0" title="Matemática"></div>
+        <div class="bar" style="height:85%;background:#f08a3c" title="Física"></div>
+        <div class="bar" style="height:45%;background:#60c080" title="Álgebra"></div>
+        <div class="bar" style="height:75%;background:#b080e0" title="Historia"></div>
+        <div class="bar" style="height:55%;background:#e06060" title="Química"></div>
+        <div class="bar" style="height:90%;background:#f0c040" title="Inglés"></div>
+      </div>
+
+      <div style="padding:.5rem 1.2rem 1rem; display:flex; gap:.5rem; flex-wrap:wrap">
+        <div style="font-size:10px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#6a90f0;display:inline-block"></span>Matemática</div>
+        <div style="font-size:10px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#f08a3c;display:inline-block"></span>Física</div>
+        <div style="font-size:10px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#60c080;display:inline-block"></span>Álgebra</div>
+        <div style="font-size:10px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#b080e0;display:inline-block"></span>Historia</div>
+        <div style="font-size:10px;color:var(--text-muted);display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#f0c040;display:inline-block"></span>Inglés</div>
+      </div>
+    </div>
+
+    <!-- Usuarios del sistema -->
+    <div class="panel">
+      <div class="panel__header">
+        <div class="panel__titulo">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="8" cy="4" r="2.5"/><circle cx="3" cy="10" r="2.5"/><circle cx="13" cy="10" r="2.5"/>
+            <path d="M5.2 9.2L6.5 8M10.8 9.2L9.5 8"/>
+          </svg>
+          Usuarios del sistema
+        </div>
+      </div>
+
+      <div class="alumno-item">
+        <div class="alumno-avatar" style="background:linear-gradient(135deg,#2a1508,#5a2d12);color:var(--orange);font-weight:700">AD</div>
+        <div class="alumno-info">
+          <div class="alumno-info__nombre">Administrador</div>
+          <div class="alumno-info__sub">Panel completo</div>
+        </div>
+        <span class="alumno-estado" style="background:rgba(240,138,60,.15);color:var(--orange)">Admin</span>
+      </div>
+      <div class="alumno-item">
+        <div class="alumno-avatar" style="background:linear-gradient(135deg,#104040,#206060)">MG</div>
+        <div class="alumno-info">
+          <div class="alumno-info__nombre">María García</div>
+          <div class="alumno-info__sub">Preceptora · Turno Mañana</div>
+        </div>
+        <span class="alumno-estado estado-inscripto">Preceptora</span>
+      </div>
+      <div class="alumno-item">
+        <div class="alumno-avatar" style="background:linear-gradient(135deg,#301060,#502090)">SC</div>
+        <div class="alumno-info">
+          <div class="alumno-info__nombre">Sofía Castro</div>
+          <div class="alumno-info__sub">Secretaria</div>
+        </div>
+        <span class="alumno-estado estado-inscripto">Secretaria</span>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>

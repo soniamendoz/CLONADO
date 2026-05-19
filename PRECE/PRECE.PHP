@@ -70,8 +70,8 @@
   <div class="usuario">
     <div class="usuario__avatar">MG</div>
     <div>
-      <div class="usuario__nombre">María García</div>
-      <div class="usuario__rol">Preceptora · Turno Mañ...</div>
+      <div class="usuario__nombre">Milena García</div>
+      <div class="usuario__rol">Preceptora</div>
     </div>
   </div>
 
@@ -96,18 +96,7 @@
   <div class="saludo-card">
     <div>
       <h2>¡Hola, María!</h2>
-      <p>Lunes, 23 de marzo de 2026 · Turno tarde</p>
-    </div>
-    <div class="filtros">
-      <select class="select-curso">
-        <option value="">Todos los cursos</option>
-        <option>1° Año</option>
-        <option>2° Año</option>
-        <option>3° Año</option>
-        <option>4° Año</option>
-        <option>5° Año</option>
-        <option>6° Año</option>
-      </select>
+      <p>Lunes, 23 de marzo de 2026</p>
     </div>
   </div>
 
@@ -461,7 +450,7 @@
       </svg>
     </div>
     <div class="modal-sesion-titulo">¿Cerrar sesión?</div>
-    <div class="modal-sesion-texto">¿Estás segura de que querés cerrar sesión? Tendrás que volver a ingresar tus datos para acceder.</div>
+    <div class="modal-sesion-texto">¿Estás seguro de que querés cerrar sesión? Tendrás que volver a ingresar tus datos para acceder.</div>
     <div class="modal-sesion-botones">
       <button class="btn-sesion-cancelar" onclick="cancelarCerrarSesion()">Cancelar</button>
       <button class="btn-sesion-confirmar" onclick="ejecutarCerrarSesion()">Sí, cerrar sesión</button>

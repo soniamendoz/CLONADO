@@ -1,0 +1,1385 @@
+/* ============================================================
+   RESET GLOBAL
+   Elimina márgenes, paddings y usa box-sizing: border-box
+   en todos los elementos para un layout más predecible.
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   BODY / FONDO GENERAL
+   Fuente base, color de fondo y layout flex para que la
+   barra lateral y el contenido principal queden en fila.
+   ============================================================ */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #99857b;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   BARRA LATERAL (sidebar)
+   Panel fijo a la izquierda con fondo oscuro. Contiene el
+   logo, la navegación y el bloque de usuario al pie.
+   ============================================================ */
+.barra-lateral {
+  width: 220px;
+  min-height: 100vh;
+  background: #140c08;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 0;
+  border-right: 1px solid #2a1a12;
+  position: fixed;
+  left: 0;
+  top: 0;
+}
+
+/* ------------------------------------------------------------
+   LOGO dentro de la barra lateral
+   Muestra imagen + nombre de la app. La línea decorativa
+   inferior se genera con el pseudo-elemento ::after.
+   ------------------------------------------------------------ */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 1.25rem 1.75rem;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.logo__imagen {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.logo__nombre {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f08a3c;
+}
+
+/* Línea degradada decorativa debajo del logo */
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #f08a3c, transparent);
+}
+
+/* ------------------------------------------------------------
+   NAVEGACIÓN — títulos de sección y grupos
+   ------------------------------------------------------------ */
+.nav__seccion-titulo {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #7a5a45;
+  padding: 0 1.25rem .5rem;
+}
+
+.nav__grupo {
+  margin-bottom: 1.25rem;
+}
+
+/* Ítem de navegación base */
+.nav__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 1.25rem;
+  font-size: 13.5px;
+  color: #c7a58c;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+/* Efecto hover: fondo más oscuro y desplazamiento leve */
+.nav__item:hover {
+  background: #1f120c;
+  color: #f3c3a3;
+  padding-left: 1.6rem;
+}
+
+/* Ítem activo (página actual): gradiente y sombra naranja */
+.nav__item.active {
+  background: linear-gradient(90deg, #2a1508, #3a1d0c);
+  color: #ff9b4a;
+  border-radius: 8px;
+  margin: 0 10px;
+  padding: 9px 14px;
+  box-shadow: 0 0 10px rgba(240, 138, 60, 0.15);
+}
+
+/* Variante peligro (ej: cerrar sesión) */
+.nav__item--peligro {
+  color: #d46a4a;
+}
+
+.nav__item--peligro:hover {
+  color: #ff8a65;
+}
+
+/* Ícono SVG dentro del ítem de navegación */
+.nav__icono {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: .2s;
+}
+
+.nav__item:hover .nav__icono {
+  opacity: 1;
+}
+
+/* Espacio flexible que empuja el bloque de usuario hacia abajo */
+.espaciador {
+  flex: 1;
+}
+
+/* ------------------------------------------------------------
+   BLOQUE DE USUARIO al pie de la barra lateral
+   Muestra avatar con iniciales, nombre y rol.
+   ------------------------------------------------------------ */
+.usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid #2a1a12;
+}
+
+.usuario__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #2a1a12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #f0b28a;
+}
+
+.usuario__nombre {
+  font-size: 13px;
+  font-weight: 500;
+  color: #f3c3a3;
+  line-height: 1.3;
+}
+
+.usuario__rol {
+  font-size: 11px;
+  color: #7a5a45;
+}
+
+/* ============================================================
+   SISTEMA DE PÁGINAS (tabs / vistas)
+   Solo la página con clase .active se muestra; el resto
+   permanece oculto con display: none.
+   ============================================================ */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ============================================================
+   CONTENIDO PRINCIPAL
+   Ocupa el espacio a la derecha de la barra lateral (margin-
+   left: 220px) y aplica el fondo degradado general.
+   ============================================================ */
+.main-content {
+  margin-left: 220px;
+  padding: 20px;
+  width: 100%;
+  color: white;
+  background: linear-gradient(to bottom, #1d160b, #3b2d21, #47362b);
+}
+
+/* ============================================================
+   SECCIÓN INICIO — HEADER de página
+   Contiene el título h1 y el botón de campana (notificaciones).
+   La línea decorativa inferior se genera con ::after.
+   ============================================================ */
+.header {
+  padding-bottom: 22px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.header h1 {
+  color: #ebb283;
+  font-size: 2em;
+}
+
+/* Línea degradada debajo del header */
+.header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, #f79042, #f08a3caf, #f08a3c50, transparent);
+}
+
+/* Botón campana (notificaciones): posicionado arriba a la derecha del header */
+.btn-campana {
+  position: absolute;
+  top: -4px;
+  right: 0;
+  background: #2a1508;
+  border: 1px solid #3a2010;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #c7a58c;
+  transition: background .2s;
+}
+
+.btn-campana:hover {
+  background: #3a1d0c;
+  color: #f08a3c;
+}
+
+/* Punto naranja indicador de notificaciones pendientes */
+.btn-campana__dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background: #f08a3c;
+  border-radius: 50%;
+  border: 1px solid #1a0f0a;
+}
+
+/* ------------------------------------------------------------
+   SECCIÓN INICIO — Tarjeta de saludo
+   Bienvenida al usuario con texto y posible acción a la derecha.
+   ------------------------------------------------------------ */
+.saludo-card {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.saludo-card h2 {
+  color: #f3c3a3;
+}
+
+.saludo-card p {
+  color: #7a5a45;
+}
+
+/* ------------------------------------------------------------
+   SECCIÓN INICIO — Filtros (selector de curso)
+   ------------------------------------------------------------ */
+.filtros {
+  display: flex;
+  gap: 10px;
+}
+
+.select-curso {
+  background: #2a1a12;
+  border: 1px solid #3a2418;
+  color: #c7a58c;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  outline: none;
+}
+
+.select-curso:hover {
+  background: #3a2418;
+}
+
+/* ------------------------------------------------------------
+   SECCIÓN INICIO — Grilla de tarjetas de estadísticas
+   4 columnas iguales con las métricas principales del panel.
+   ------------------------------------------------------------ */
+.grid-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* Tarjeta individual de estadística */
+.card {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: .2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(240, 138, 60, 0.08);
+}
+
+.titulo-card {
+  font-size: 12px;
+  color: #777;
+}
+
+.numero {
+  font-size: 20px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+/* Ícono circular de color dentro de cada tarjeta */
+.icono {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Variantes de color para los íconos */
+.azul   { background: #1a3a5c; color: #377cc7; }
+.rojo   { background: #3a1515; color: #d32f2f; }
+.verde  { background: #0f302a; color: #388e3c; }
+.violeta{ background: #30203a; color: #7b1fa2; }
+
+/* ------------------------------------------------------------
+   SECCIÓN INICIO — Grilla inferior de dos paneles
+   Panel izquierdo: materias recientes. Panel derecho: exámenes.
+   ------------------------------------------------------------ */
+.inicio-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Panel genérico reutilizable en varias secciones */
+.panel {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.panel__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.panel__titulo {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.panel__ver-todo {
+  font-size: 12px;
+  color: #f08a3c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.panel__ver-todo:hover {
+  text-decoration: underline;
+}
+
+.panel__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Fila de materia en el panel de inicio */
+.materia-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.materia-row:hover { background: #1f120c; }
+
+/* Barra lateral de color a la izquierda de cada materia */
+.materia-row__barra {
+  width: 3px;
+  height: 36px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.materia-row__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.materia-row__nombre {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.materia-row__sub {
+  font-size: 11px;
+  color: #7a5a45;
+}
+
+/* Fila de examen próximo en el panel de inicio */
+.examen-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+}
+
+/* Fecha destacada: número de día grande + mes pequeño */
+.examen-row__fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 34px;
+}
+
+.examen-row__dia {
+  font-size: 18px;
+  font-weight: 800;
+  color: #f08a3c;
+  line-height: 1;
+}
+
+.examen-row__mes {
+  font-size: 9px;
+  color: #7a5a45;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.examen-row__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.examen-row__nombre {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.examen-row__sub {
+  font-size: 11px;
+  color: #7a5a45;
+} 
+
+/* ------------------------------------------------------------
+   CHIPS / BADGES de estado
+   Etiquetas pequeñas con color para indicar el estado de
+   un ítem (pendiente, confirmado, aprobado, etc.)
+   ------------------------------------------------------------ */
+.chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chip--naranja { background: #3a1d0c; color: #f08a3c; border: 1px solid #5a2e10; }
+.chip--azul    { background: #0c1a3a; color: #4a8cf0; border: 1px solid #10295a; }
+.chip--verde   { background: #0c2a1a; color: #4acf7a; border: 1px solid #104a25; }
+.chip--gris    { background: #1e1e1e; color: #888;    border: 1px solid #2a2a2a; }
+
+/* Variante alternativa de ítem activo en nav (usada por JS) */
+.nav__item--activo {
+  background: linear-gradient(90deg, #2a1508, #3a1d0c) !important;
+  color: #ff9b4a !important;
+  border-radius: 8px;
+  margin: 0 10px;
+  padding: 9px 14px !important;
+  box-shadow: 0 0 10px rgba(240, 138, 60, 0.15);
+}
+
+
+
+
+
+
+
+/* ============================================================
+   ENCABEZADO GENÉRICO DE PÁGINA (page-header)
+   Reutilizado en Alumnos, Mesas, Perfil, etc.
+   Incluye la línea degradada decorativa inferior.
+   ============================================================ */
+.page-header {
+  position: relative;
+  padding: 1.4rem 0 0;
+  margin-bottom: 1.5rem;
+}
+
+.page-header__linea {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, #f79042, #f08a3caf, #f08a3c50, transparent);
+}
+
+/* ============================================================
+   SECCIÓN NOTAS — Fila de nota individual
+   Muestra avatar del alumno, nombre, materia y calificación.
+   ============================================================ */
+.nota-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+/* Avatar circular con iniciales y color de fondo variable */
+.nota-row__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.nota-row__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 2px;
+}
+
+.nota-row__nombre {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.nota-row__sub {
+  font-size: 11px;
+  color: #7a5a45;
+}
+
+/* ============================================================
+   SECCIÓN actividades — Fila de actividad individual
+   Muestra avatar del usuario, nombre, materia y estado.
+   ============================================================ */
+
+  .wrap { font-family: 'Segoe UI', sans-serif; background: transparent; padding: 0; color: #f3c3a3; }
+  .seccion-titulo-outer { font-size: 13px; font-weight: 700; color: #ebb283; margin: 0 0 12px; letter-spacing: .03em; display: flex; align-items: center; gap: 8px; }
+  .seccion-titulo-outer i { font-size: 16px; color: #f08a3c; }
+  .grilla-abajo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.panel-b {
+  width: 100%;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 1.1rem 1.3rem;
+}
+  .panel-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .panel-titulo { font-size: 13.5px; font-weight: 600; color: #f3c3a3; display: flex; align-items: center; gap: 7px; }
+  .panel-titulo i { font-size: 15px; color: #f08a3c; }
+  .ver-todo { font-size: 12px; color: #f08a3c; text-decoration: none; font-weight: 500; }
+  .ver-todo:hover { text-decoration: underline; }
+
+  /* Actividad */
+  .act-lista { display: flex; flex-direction: column; gap: 0; }
+  .act-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #2a1a12; position: relative; }
+  .act-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .act-icono-wrap { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .act-icono-wrap i { font-size: 15px; }
+  .act-icono-wrap.naranja { background: #3a1d0c; color: #f08a3c; }
+  .act-icono-wrap.rojo    { background: #3a1515; color: #d46a4a; }
+  .act-icono-wrap.verde   { background: #0f302a; color: #4acf7a; }
+  .act-icono-wrap.azul    { background: #0c1a3a; color: #4a8cf0; }
+  .act-icono-wrap.violeta { background: #30203a; color: #a870d4; }
+  .act-body { flex: 1; }
+  .act-texto { font-size: 13px; color: #e8cdb8; line-height: 1.4; }
+  .act-texto strong { color: #f3c3a3; font-weight: 600; }
+  .act-tiempo { font-size: 11px; color: #7a5a45; margin-top: 2px; }
+  .act-badge { font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+  .badge-naranja { background: #3a1d0c; color: #f08a3c; border: 1px solid #5a2e10; }
+  .badge-rojo    { background: #3a1515; color: #d46a4a; border: 1px solid #5a2e2e; }
+  .badge-verde   { background: #0c2a1a; color: #4acf7a; border: 1px solid #104a25; }
+  .badge-azul    { background: #0c1a3a; color: #4a8cf0; border: 1px solid #10295a; }
+  .badge-violeta { background: #2a1a3a; color: #a870d4; border: 1px solid #4a2a6a; }
+
+
+  /* ============================================================
+   SECCIÓN MESAS DE EXAMEN — Tabla principal
+   Muestra las mesas con columnas: materia, fecha, profesor,
+   aula, estado, etc.
+   ============================================================ */
+.mesas-tabla-wrap {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mesas-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+/* Encabezado de la tabla de mesas */
+.mesas-tabla thead tr { border-bottom: 1px solid #2a1a12; }
+
+.mesas-tabla th {
+  text-align: left;
+  color: #7a5a45;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 12px 16px;
+}
+
+/* Celdas del cuerpo de la tabla */
+.mesas-tabla td {
+  padding: 12px 16px;
+  color: #c7a58c;
+  border-bottom: 1px solid #1f130a;
+}
+
+.mesas-tabla tbody tr:last-child td { border-bottom: none; }
+.mesas-tabla tbody tr:hover td { background: #1f120c; }
+
+/* Celda con ícono + texto (nombre de materia) */
+.tabla-mesas-celda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3c3a3;
+  font-weight: 500;
+}
+
+/* Badge de estado "Confirmada" (verde) */
+.estado-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #0c2a1a;
+  color: #4acf7a;
+  border: 1px solid #104a25;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ------------------------------------------------------------
+   SECCIÓN MESAS DE EXAMEN — Paginación
+   Muestra "Página X de Y" y botones anterior/siguiente.
+   ------------------------------------------------------------ */
+.mesas-paginacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-top: 1px solid #2a1a12;
+}
+
+.paginacion-info {
+  font-size: 12px;
+  color: #7a5a45;
+}
+
+.paginacion-botones {
+  display: flex;
+  gap: 6px;
+}
+
+/* Botón de paginación base */
+.pag-btn {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  color: #c7a58c;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all .2s;
+}
+
+.pag-btn:hover:not(:disabled) { background: #2a1508; color: #f3c3a3; }
+/* Página activa resaltada en naranja */
+.pag-btn--activo { background: #f08a3c; border-color: #f08a3c; color: #fff; }
+/* Botón deshabilitado (primera/última página) */
+.pag-btn--dis, .pag-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Título grande reutilizable en varias páginas */
+.page-titulo {
+  color: #ebb283;
+  font-size: 2em;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   SECCIÓN MESAS DE EXAMEN — Barra de herramientas
+   Contiene filtros rápidos y el buscador de mesas.
+   ------------------------------------------------------------ */
+.mesas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mesas-filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Buscador de mesas con ícono de lupa */
+.mesas-buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 20px;
+  padding: 7px 14px;
+}
+
+.mesas-buscador .buscador-icono { color: #7a5a45; flex-shrink: 0; }
+
+.mesas-buscador .buscador-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f3c3a3;
+  font-size: 12px;
+  font-family: 'Segoe UI', sans-serif;
+  width: 180px;
+}
+
+.mesas-buscador .buscador-input::placeholder { color: #7a5a45; }
+
+/* Celda "nombre de materia" dentro de la tabla de mesas */
+.tabla-mesas-nombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3c3a3;
+  font-weight: 500;
+}
+
+/* Ícono cuadrado redondeado a la izquierda del nombre */
+.mesa-icono {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Celda de profesor con avatar + nombre */
+.prof-celda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prof-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   SECCIÓN ALUMNOS — Barra de herramientas
+   Filtros por estado/curso y buscador de alumnos.
+   ============================================================ */
+.alumnos-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.alumnos-filtros {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Botón de filtro tipo pill (pastilla) */
+.filtro-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  color: #c7a58c;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.filtro-btn:hover { background: #2a1508; color: #f3c3a3; }
+/* Filtro seleccionado */
+.filtro-btn--activo { background: #3a1d0c; color: #f08a3c; border-color: #5a2e10; }
+
+/* Buscador de alumnos con ícono de lupa */
+.alumnos-buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 20px;
+  padding: 7px 14px;
+}
+
+.buscador-icono { color: #7a5a45; flex-shrink: 0; }
+
+.buscador-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f3c3a3;
+  font-size: 12px;
+  font-family: 'Segoe UI', sans-serif;
+  width: 160px;
+}
+
+.buscador-input::placeholder { color: #7a5a45; }
+
+/* ------------------------------------------------------------
+   SECCIÓN ALUMNOS — Tabla de alumnos
+   Columnas: nombre, DNI, curso, promedio, estado, acciones.
+   ------------------------------------------------------------ */
+.alumnos-tabla-wrap {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.alumnos-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.alumnos-tabla thead tr { border-bottom: 1px solid #2a1a12; }
+
+.alumnos-tabla th {
+  text-align: left;
+  color: #7a5a45;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 12px 16px;
+}
+
+.alumnos-tabla td {
+  padding: 12px 16px;
+  color: #c7a58c;
+  border-bottom: 1px solid #1f130a;
+}
+
+.alumnos-tabla tbody tr:last-child td { border-bottom: none; }
+.alumnos-tabla tbody tr:hover td { background: #1f120c; }
+
+/* Celda con avatar + nombre del alumno */
+.tabla-alumno-celda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f3c3a3;
+  font-weight: 500;
+}
+
+/* Botón "Ver" para abrir el modal del alumno */
+.btn-ver {
+  background: transparent;
+  border: 1px solid #2a1a12;
+  color: #f08a3c;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all .2s;
+}
+
+.btn-ver:hover { background: #3a1d0c; border-color: #f08a3c; }
+
+/* Paginación de la tabla de alumnos */
+.alumnos-paginacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-top: 1px solid #2a1a12;
+}
+
+/* ============================================================
+   SECCIÓN ALUMNOS — Modal detalle de alumno
+   Overlay oscuro + tarjeta con datos completos del alumno
+   seleccionado (nombre, DNI, curso, nota, estado).
+   ============================================================ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.80);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clase agregada por JS para mostrar el modal */
+.modal-overlay--activo { display: flex; }
+
+.modal-card {
+  background: #140c08;
+  border: 1px solid #f08a3c;
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* Encabezado del modal: título + botón cerrar (X) */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.modal-titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #f3c3a3;
+}
+
+.modal-cerrar {
+  background: #2a1508;
+  border: 1px solid #3a2010;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #c7a58c;
+  transition: all .2s;
+}
+
+.modal-cerrar:hover { background: #3a1d0c; color: #f08a3c; }
+
+/* Avatar grande centrado con nombre y DNI debajo */
+.modal-avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1.5rem;
+}
+
+.modal-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.modal-nombre { font-size: 18px; font-weight: 700; color: #f3c3a3; }
+.modal-dni    { font-size: 12px; color: #7a5a45; }
+
+/* Lista de datos del alumno (curso, materia, nota, estado) */
+.modal-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+/* Fila individual: etiqueta a la izquierda, valor a la derecha */
+.modal-dato-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #2a1a12;
+}
+
+.modal-dato-row:last-child { border-bottom: none; }
+.modal-dato-label  { font-size: 13px; color: #7a5a45; }
+.modal-dato-valor  { font-size: 13px; font-weight: 600; color: #f3c3a3; }
+/* Nota numérica grande dentro del modal */
+.modal-nota        { font-size: 22px; font-weight: 800; }
+
+/* Footer del modal: botón "Cerrar" centrado */
+.modal-footer { display: flex; justify-content: center; }
+
+.modal-btn-cerrar {
+  background: transparent;
+  border: 1px solid #2a1a12;
+  color: #c7a58c;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all .2s;
+}
+
+.modal-btn-cerrar:hover { background: #2a1508; color: #f3c3a3; }
+
+/* ============================================================
+   EXTRAS / UTILIDADES varias
+   ============================================================ */
+
+/* Celda con ícono y cantidad de alumnos */
+.alumnos-celda {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c7a58c;
+  font-weight: 600;
+}
+
+/* Variante de grilla de estadísticas con 2 columnas (en lugar de 4) */
+.grid-estadisticas--dos { grid-template-columns: repeat(2, 1fr); }
+
+/* Tarjeta clickeable (ej: filtro por tipo de estadística) */
+.card--clickable {
+  cursor: pointer;
+  border: 1px solid #2a1a12;
+  transition: all .2s ease;
+}
+
+.card--clickable:hover {
+  border-color: #f08a3c55;
+  box-shadow: 0 0 18px rgba(240, 138, 60, 0.12);
+}
+
+/* Tarjeta seleccionada/activa */
+.card--activo {
+  border-color: #f08a3c !important;
+  box-shadow: 0 0 18px rgba(240, 138, 60, 0.2) !important;
+  background: #1f130a !important;
+}
+
+/* Badge de estado "Baja" (rojo) — variante del estado-badge verde */
+.estado-badge--baja {
+  background: #2a0e0e;
+  color: #e74c3c;
+  border-color: #4a1515;
+}
+
+/* Selector de materia con ícono personalizado (reemplaza el select nativo) */
+.select-materia-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 20px;
+  padding: 7px 14px;
+  transition: border-color .2s;
+}
+
+.select-materia-wrap:hover { border-color: #3a2a18; }
+.select-materia-icono { color: #7a5a45; flex-shrink: 0; }
+
+.select-materia {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f3c3a3;
+  font-size: 12px;
+  font-family: 'Segoe UI', sans-serif;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 4px;
+}
+
+.select-materia option { background: #1a1410; color: #f3c3a3; }
+/* Flecha decorativa a la derecha del select */
+.select-materia-flecha { color: #7a5a45; flex-shrink: 0; pointer-events: none; }
+
+/* ============================================================
+   MODAL CERRAR SESIÓN
+   Confirmación antes de cerrar sesión. Overlay de máxima
+   prioridad (z-index 9999) con tarjeta de advertencia roja.
+   ============================================================ */
+.modal-sesion-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.88);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Clase añadida por JS para mostrar el modal */
+.modal-sesion-overlay--activo { display: flex !important; }
+
+.modal-sesion-card {
+  background: #140c08;
+  border: 1px solid #d46a4a;
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+  text-align: center;
+  position: relative;
+  margin: auto;
+}
+
+/* Ícono circular de advertencia */
+.modal-sesion-icono {
+  width: 52px;
+  height: 52px;
+  background: #2a1010;
+  border: 1px solid #4a1515;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  color: #d46a4a;
+}
+
+.modal-sesion-titulo {
+  font-size: 17px;
+  font-weight: 700;
+  color: #f3c3a3;
+  margin-bottom: 0.5rem;
+}
+
+.modal-sesion-texto {
+  font-size: 13px;
+  color: #7a5a45;
+  margin-bottom: 1.75rem;
+  line-height: 1.5;
+}
+
+/* Botones del modal: Cancelar + Confirmar */
+.modal-sesion-botones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-sesion-cancelar {
+  background: transparent;
+  border: 1px solid #2a1a12;
+  color: #c7a58c;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all .2s;
+}
+
+.btn-sesion-cancelar:hover { background: #2a1508; color: #f3c3a3; }
+
+/* Botón de confirmación: estilo de peligro (rojo/naranja) */
+.btn-sesion-confirmar {
+  background: #3a1010;
+  border: 1px solid #d46a4a;
+  color: #ff8a65;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: all .2s;
+}
+
+.btn-sesion-confirmar:hover { background: #4a1515; color: #ffab91; }
+
+/* ============================================================
+   SECCIÓN MI PERFIL
+   Muestra los datos del usuario autenticado: avatar grande,
+   nombre, rol, y grilla con información de contacto/institución.
+   ============================================================ */
+
+/* Tarjeta principal con avatar + nombre + subtítulo */
+.perfil-card-principal {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Avatar grande naranja con iniciales */
+.perfil-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #f08a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.perfil-nombre {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f3c3a3;
+  margin-bottom: 4px;
+}
+
+.perfil-sub {
+  font-size: 13px;
+  color: #7a5a45;
+}
+
+/* Grilla de 2 columnas con tarjetas de datos (email, teléfono, etc.) */
+.perfil-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Tarjeta individual de dato del perfil */
+.perfil-dato {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Etiqueta pequeña en mayúsculas (ej: "EMAIL", "TELÉFONO") */
+.perfil-dato__label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #7a5a45;
+}
+
+/* Valor del dato en texto más grande */
+.perfil-dato__valor {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
