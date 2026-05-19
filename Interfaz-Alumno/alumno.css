@@ -125,10 +125,8 @@ body {
   transition: .2s;
 }
 
-<<<<<<< HEAD
-=======
 
->>>>>>> af37d16 (Materias Previas)
+
 /* ESPACIADOR */
 .espaciador {
   flex: 1;
@@ -197,9 +195,8 @@ body {
   background: linear-gradient(to right, #f79042, #f08a3caf, #f08a3c50, transparent);
 }
 
-<<<<<<< HEAD
+
 /* CAMPANITA */
-=======
 /* ========== SALUDO CARD ========== */
 .saludo-card {
   background: #1a1410;
@@ -432,7 +429,6 @@ body {
 /* ========== SECCIÓN INICIO ========== */
 /* ========== CAMPANITA ========== */
 
->>>>>>> af37d16 (Materias Previas)
 .btn-campana {
   top: 1.2rem;
   right: 0;
@@ -463,8 +459,6 @@ body {
   background: #f08a3c;
   border-radius: 50%;
   border: 1px solid #1a0f0a;
-<<<<<<< HEAD
-=======
 }
 
 /* ========== FILA 2 DE GRILLA (Notas Recientes ancho completo) ========== */
@@ -899,5 +893,5 @@ body {
 
 .btn-inscribirse:hover {
   background: #104a25;
->>>>>>> af37d16 (Materias Previas)
+  color: #4acf7a;
 }
