@@ -224,35 +224,31 @@
       </div>
     </div>
 
-  </div><!-- fin .inicio-grilla -->
-
-</div><!-- fin #page-inicio -->
+  </div>
+</div>
 
 
 
 <!-- ========== SECCIÓN MATERIAS PREVIAS ========== -->
 <div class="main-content page" id="page-materias-previas">
 
-  <!-- HEADER: título + campanita + botón inscribirse -->
   <div class="page-header">
-    <h1 class="page-titulo">Materias Previas</h1>
-    <div class="page-header__linea"></div>
-    <div class="page-header__acciones">
-      <button class="btn-campana" title="Notificaciones">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-        </svg>
-        <span class="btn-campana__dot"></span>
-      </button>
-      <button class="btn-primario">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
-          <path d="M8 2v12M2 8h12"/>
-        </svg>
-        Inscribirme a Previa
-      </button>
-    </div>
-  </div>
+  <h1 class="page-titulo">Materias Previas</h1>
+  <div class="page-header__linea"></div>
+  <button class="btn-campana" title="Notificaciones">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+    </svg>
+    <span class="btn-campana__dot"></span>
+  </button>
+  <button class="btn-nuevo-tema" style="right: 50px;">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" style="vertical-align:middle; margin-right:4px;">
+      <path d="M8 2v12M2 8h12"/>
+    </svg>
+    Inscribirme a Previa
+  </button>
+</div>
 
   <!-- BANNER INFORMATIVO -->
   <div class="banner-info">

@@ -444,6 +444,7 @@ body {
 }
 
 .btn-campana {
+  position: absolute;
   top: 1.2rem;
   right: 0;
   background: #2a1508;
@@ -457,7 +458,6 @@ body {
   cursor: pointer;
   color: #c7a58c;
   transition: background .2s;
-  position: absolute;
 }
 
 .btn-campana:hover {
@@ -474,6 +474,27 @@ body {
   background: #f08a3c;
   border-radius: 50%;
   border: 1px solid #1a0f0a;
+}
+
+
+.btn-nuevo-tema {
+  position: absolute;
+  top: 1.2rem;
+  right: 50px;
+  background: #f08a3c;
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background .2s;
+}
+
+.btn-nuevo-tema:hover {
+  background: #e07830;
 }
 
 /* ========== FILA 2 DE GRILLA (Notas Recientes ancho completo) ========== */
