@@ -564,10 +564,10 @@
 
   <!-- CARD PRINCIPAL -->
   <div class="perfil-card-principal">
-    <div class="perfil-avatar">PP</div>
+    <div class="perfil-avatar">LR</div>
     <div class="perfil-info">
-      <h2 class="perfil-nombre">Profe Perea</h2>
-      <p class="perfil-sub">Profesor · EduPrevias</p>
+      <h2 class="perfil-nombre">Lucía Rodríguez</h2>
+      <p class="perfil-sub">Estudiante · EduPrevias</p>
     </div>
   </div>
 
@@ -576,7 +576,7 @@
 
     <div class="perfil-dato">
       <span class="perfil-dato__label">Nombre Completo</span>
-      <span class="perfil-dato__valor">Profe Perea</span>
+      <span class="perfil-dato__valor">Lucía Rodríguez</span>
     </div>
 
     <div class="perfil-dato">
@@ -586,7 +586,7 @@
 
     <div class="perfil-dato">
       <span class="perfil-dato__label">Correo Electrónico</span>
-      <span class="perfil-dato__valor">profe.perea@escuela.edu</span>
+      <span class="perfil-dato__valor">lucia.rodriguez@gmail.com</span>
     </div>
 
     <div class="perfil-dato">
