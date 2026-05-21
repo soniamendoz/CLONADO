@@ -920,3 +920,224 @@ body {
 .btn-inscribirse:hover {
   background: #104a25;
 }
+
+.btn-autorizacion {
+  background: #1f1208;
+  color: #f08a3c;
+  border: 1px solid #3a2010;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: auto;
+  width: 100%;
+  text-align: center;
+  transition: background .2s;
+}
+
+.btn-autorizacion:hover {
+  background: #2a1a0a;
+}
+
+
+
+
+/* ============== SECCIÓN EXÁMENES ============== */
+.examenes-tabla-header {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr 80px 90px 80px;
+  gap: 0 12px;
+  padding: 0 1rem 0.6rem;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7a5a45;
+  border-bottom: 1px solid #2a1a12;
+  margin-bottom: 0.75rem;
+}
+
+.examen-tabla-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr 80px 90px 80px;
+  gap: 0 12px;
+  align-items: center;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+}
+
+.examen-row__dia-bold {
+  font-size: 13px;
+  font-weight: 700;
+  color: #f08a3c;
+}
+
+.examen-tabla-row__nombre {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.examen-tabla-row__sub {
+  font-size: 12px;
+  color: #7a5a45;
+}
+
+
+
+
+/* ============== SECCIÓN RESULTADOS ============== */
+.resultado-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: #140c08;
+  border: 1px solid #2a1a12;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.resultado-row__info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.resultado-row__nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
+
+.resultado-row__sub {
+  font-size: 11px;
+  color: #7a5a45;
+}
+
+.resultado-row__fecha {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #7a5a45;
+  margin-top: 2px;
+}
+
+.resultado-row__derecha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.resultado-nota {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.resultado-nota--aprobado   { color: #4acf7a; }
+.resultado-nota--desaprobado { color: #cf4a4a; }
+.resultado-nota--pendiente  { color: #7a5a45; }
+
+.resultado-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.resultado-badge--aprobado {
+  background: #0c2a1a;
+  color: #4acf7a;
+  border: 1px solid #104a25;
+}
+
+.resultado-badge--desaprobado {
+  background: #2a0c0c;
+  color: #cf4a4a;
+  border: 1px solid #4a1010;
+}
+
+.resultado-badge--pendiente {
+  background: #2a1a12;
+  color: #7a5a45;
+  border: 1px solid #3a2412;
+}
+
+
+
+
+/* ========== SECCIÓN MI PERFIL ========== */
+.perfil-card-principal {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 12px;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.25rem;
+}
+
+.perfil-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #f08a3c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.perfil-nombre {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f3c3a3;
+  margin-bottom: 4px;
+}
+
+.perfil-sub {
+  font-size: 13px;
+  color: #7a5a45;
+}
+
+.perfil-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.perfil-dato {
+  background: #1a1410;
+  border: 1px solid #2a1a12;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perfil-dato__label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #7a5a45;
+}
+
+.perfil-dato__valor {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3c3a3;
+}
